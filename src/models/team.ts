@@ -1,4 +1,4 @@
-import type { Confederation } from "../types/Confederation.ts";
+import type { Confederation } from "../types/enums.ts";
 
 export interface Team {
   id: number;
