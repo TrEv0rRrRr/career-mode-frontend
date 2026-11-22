@@ -1,1 +1,89 @@
+@import "@fontsource/geist-sans";
+@import "@fontsource/geist-mono";
 @import "tailwindcss";
+
+/* Design tokens */
+@theme inline {
+  --font-sans: "Geist Sans Variable", sans-serif;
+  --font-mono: "Geist Mono Variable", monospace;
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-border: var(--border);
+
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+}
+
+/* Dark theme — default */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #111815;
+  --surface: #19221e;
+  --elevated: #222d27;
+  --border: #303d35;
+
+  --foreground: #f0f5f1;
+  --muted: #9baaa0;
+
+  --primary: #059669;
+  --primary-foreground: #ffffff;
+
+  --success: #22c55e;
+  --warning: #eab308;
+  --danger: #ef4444;
+  --info: #3b82f6;
+}
+
+/* Light theme */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --background: #f5f7f5;
+  --surface: #ffffff;
+  --elevated: #edf2ee;
+  --border: #dce5de;
+
+  --foreground: #17231b;
+  --muted: #66756a;
+
+  --primary: #059669;
+  --primary-foreground: #ffffff;
+
+  --success: #16a34a;
+  --warning: #ca8a04;
+  --danger: #dc2626;
+  --info: #2563eb;
+}
+
+/* Base styles */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
