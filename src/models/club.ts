@@ -1,6 +1,6 @@
 import type { Confederation } from "../types/enums.ts";
 
-export interface Team {
+export interface Club {
   id: number;
   name: string;
   logo: string | null;
@@ -10,3 +10,5 @@ export interface Team {
   stadium: string;
   league: string;
 }
+
+export type ClubSummary = Omit<Club, "manager" | "stadium" | "league">;
