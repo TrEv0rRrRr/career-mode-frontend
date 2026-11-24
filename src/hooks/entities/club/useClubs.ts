@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { clubKeys } from './club-keys.ts';
 
 export const useClubs = () => {
-  useQuery({
+  return useQuery({
     queryKey: clubKeys.all,
     queryFn: ClubsService.getClubs,
   });
