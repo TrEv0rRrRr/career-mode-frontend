@@ -1,7 +1,7 @@
+import { Header } from "@/components/Header";
+import { Sidebar } from "@/components/Sidebar";
 import { useEffect, useState } from "react";
 import { Outlet } from "react-router";
-import { Header } from "../components/Header";
-import { Sidebar } from "../components/Sidebar";
 
 export function MainLayout() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);

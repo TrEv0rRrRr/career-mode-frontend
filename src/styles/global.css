@@ -1,11 +1,11 @@
-@import "@fontsource/geist-sans";
-@import "@fontsource/geist-mono";
-@import "tailwindcss";
+@import '@fontsource/geist-sans';
+@import '@fontsource/geist-mono';
+@import 'tailwindcss';
 
 /* Design tokens */
 @theme inline {
-  --font-sans: "Geist Sans Variable", sans-serif;
-  --font-mono: "Geist Mono Variable", monospace;
+  --font-sans: 'Geist Sans Variable', sans-serif;
+  --font-mono: 'Geist Mono Variable', monospace;
 
   --color-background: var(--background);
   --color-surface: var(--surface);
@@ -26,7 +26,7 @@
 
 /* Dark theme — default */
 :root,
-:root[data-theme="dark"] {
+:root[data-theme='dark'] {
   color-scheme: dark;
 
   --background: #111815;
@@ -47,7 +47,7 @@
 }
 
 /* Light theme */
-:root[data-theme="light"] {
+:root[data-theme='light'] {
   color-scheme: light;
 
   --background: #f5f7f5;
