@@ -1,9 +1,6 @@
+import DashboardPage from '@/components/dashboard/DashboardPage';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { MainLayout } from '../layouts/MainLayout';
-
-function DashboardPage() {
-  return <h2 className='text-2xl font-semibold'>Dashboard</h2>;
-}
 
 function TeamsPage() {
   return <h2 className='text-2xl font-semibold'>Teams</h2>;
