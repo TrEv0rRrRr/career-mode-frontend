@@ -16,4 +16,11 @@ export class CompetitionEditionsService {
     );
     return data;
   }
+
+  static async getEditionById(editionId: number): Promise<CompetitionEdition> {
+    const { data } = await api.get<CompetitionEdition>(
+      `/competitions/editions/${editionId}`,
+    );
+    return data;
+  }
 }
