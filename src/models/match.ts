@@ -3,12 +3,12 @@ import type {
   MatchLeg,
   MatchStatus,
   MatchType,
-} from "../types/enums.ts";
-import type { ClubSummary } from "./club.ts";
-import type { NationalTeamSummary } from "./national-team.ts";
-import type { StadiumSummary } from "./stadium.ts";
+} from '../types/enums.ts';
+import type { ClubSummary } from './club.ts';
+import type { NationalTeamSummary } from './national-team.ts';
+import type { StadiumSummary } from './stadium.ts';
 
-export interface MatchResponseDto {
+export interface Match {
   id: number;
   date: Date;
   homeGoals: number;
@@ -35,8 +35,8 @@ export interface MatchResponseDto {
   finishType: MatchFinishType | null;
 }
 
-export interface MatchesWithTieResponseDto {
+export interface MatchWithTie {
   tieId: number;
   knockoutRoundId: number;
-  matches: MatchResponseDto[];
+  matches: Match[];
 }
