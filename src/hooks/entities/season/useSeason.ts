@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { seasonKeys } from './season-keys.ts';
 
 export const useSeasons = () => {
-  return useQuery({
+  useQuery({
     queryKey: seasonKeys.current(),
     queryFn: SeasonsService.getCurrent,
   });

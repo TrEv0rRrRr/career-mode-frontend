@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { playerKeys } from './player-keys.ts';
 
 export const usePlayers = () => {
-  return useQuery({
+  useQuery({
     queryKey: playerKeys.all,
     queryFn: PlayersService.getPlayers,
   });
