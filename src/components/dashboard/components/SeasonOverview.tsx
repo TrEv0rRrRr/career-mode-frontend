@@ -1,15 +1,15 @@
-import { useClubs } from '@/hooks/entities/club/useClub.ts';
-import { useCompetition } from '@/hooks/entities/competition/useCompetition.ts';
-import { usePlayers } from '@/hooks/entities/player/usePlayer.ts';
-import { useSeasons } from '@/hooks/entities/season/useSeason.ts';
+import { useClubs } from '@/hooks/entities/club/useClubs.ts';
+import { useCompetitions } from '@/hooks/entities/competition/useCompetitions.ts';
+import { usePlayers } from '@/hooks/entities/player/usePlayers.ts';
+import { useSeasons } from '@/hooks/entities/season/useSeasons.ts';
 import { Shield, Trophy, Users } from 'lucide-react';
 import SeasonCountCardData from '../ui/SeasonCountCardData.tsx';
 
 const SeasonOverview = () => {
-  const { allClubs } = useClubs();
-  const { allPlayers } = usePlayers();
-  const { currentSeason } = useSeasons();
-  const { allCompetitions } = useCompetition();
+  const { data: allClubs } = useClubs();
+  const { data: allPlayers } = usePlayers();
+  const { data: currentSeason } = useSeasons();
+  const { data: allCompetitions } = useCompetitions();
 
   return (
     <div className='flex flex-col gap-3 w-full'>
