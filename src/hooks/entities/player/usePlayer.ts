@@ -1,4 +1,4 @@
-import { PlayersService } from '@/services/models/players.service.ts';
+import { PlayersService } from '@/services/entities/players.service.ts';
 import { useQuery } from '@tanstack/react-query';
 import { playerKeys } from './player-keys.ts';
 

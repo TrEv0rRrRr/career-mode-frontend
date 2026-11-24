@@ -1,4 +1,4 @@
-import type { Match } from '@/models/match.ts';
+import type { Match } from '@/entities/match.ts';
 import { api } from '../api.ts';
 
 export class MatchesService {

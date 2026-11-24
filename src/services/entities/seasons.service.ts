@@ -1,4 +1,4 @@
-import type { Season } from '@/models/season.ts';
+import type { Season } from '@/entities/season.ts';
 import { api } from '../api.ts';
 
 export class SeasonsService {

@@ -1,4 +1,4 @@
-import type { Player } from '@/models/player.ts';
+import type { Player } from '@/entities/player.ts';
 import { api } from '../api.ts';
 
 export class PlayersService {

@@ -1,5 +1,5 @@
-import type { CompetitionEdition } from '@/models/competitions/competition-edition.ts';
-import type { Match } from '@/models/match.ts';
+import type { CompetitionEdition } from '@/entities/competitions/competition-edition.ts';
+import type { Match } from '@/entities/match.ts';
 import { api } from '../api.ts';
 
 export class CompetitionEditionsService {

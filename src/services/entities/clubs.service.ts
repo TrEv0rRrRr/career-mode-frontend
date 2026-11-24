@@ -1,4 +1,4 @@
-import type { Club } from '@/models/club';
+import type { Club } from '@/entities/club';
 import { api } from '../api';
 
 export class ClubsService {
