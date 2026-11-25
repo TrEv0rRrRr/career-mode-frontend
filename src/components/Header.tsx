@@ -1,3 +1,5 @@
+import { useCareer } from '@/hooks/entities/career/useCareer.ts';
+import { useClub } from '@/hooks/entities/club/useClub.ts';
 import { Moon, Sun } from 'lucide-react';
 import { useLocation } from 'react-router';
 
@@ -18,6 +20,9 @@ const pageTitles: Record<string, string> = {
 };
 
 export function Header({ theme, onToggleTheme }: HeaderProps) {
+  const { selectedClubId } = useCareer(1);
+  const { data: c } = useClub(selectedClubId!);
+
   const location = useLocation();
 
   const title = pageTitles[location.pathname] ?? 'Career Mode';
@@ -27,9 +32,20 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
       <h1 className='text-base font-semibold'>{title}</h1>
 
       <div className='flex items-center gap-3'>
-        <span className='hidden text-xs text-muted sm:block'>
-          Season 2026/27
-        </span>
+        <div className='flex gap-2 items-center'>
+          <img
+            src={c?.logo}
+            alt={c?.name}
+            style={
+              {
+                '--fromColor': c?.primaryColor,
+                '--toColor': c?.secondaryColor,
+              } as React.CSSProperties
+            }
+            className={`h-8 w-8 object-contain bg-linear-to-b from-(--fromColor) to-(--toColor) rounded-lg p-1`}
+          />
+          <p>{c?.name}</p>
+        </div>
 
         <button
           type='button'
