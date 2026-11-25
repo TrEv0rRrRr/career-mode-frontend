@@ -7,7 +7,7 @@ interface SeasonCountCardDataProps {
   icon: LucideIcon;
   data: Competition[] | Club[] | Player[] | undefined;
   text: string;
-};
+}
 
 const SeasonCountCardData = ({
   icon: Icon,
@@ -15,11 +15,16 @@ const SeasonCountCardData = ({
   text,
 }: SeasonCountCardDataProps) => {
   return (
-    <div className='flex flex-col gap-3'>
-      <Icon color='#059669' />
+    <div className='flex min-w-0 flex-1 items-center gap-4'>
+      <div className='flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10'>
+        <Icon size={21} className='text-primary' />
+      </div>
+
       <div className='flex flex-col'>
-        {data?.length || '--'}
-        <span className='text-[.9rem] text-muted'>{text}</span>
+        <span className='font-mono text-2xl font-semibold text-foreground'>
+          {data?.length ?? '--'}
+        </span>
+        <span className='text-sm text-muted'>{text}</span>
       </div>
     </div>
   );

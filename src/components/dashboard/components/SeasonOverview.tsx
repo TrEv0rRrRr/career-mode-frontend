@@ -12,29 +12,32 @@ const SeasonOverview = () => {
   const { data: allCompetitions } = useCompetitions();
 
   return (
-    <div className='flex flex-col gap-3 w-full'>
-      <h1>Season {currentSeason?.code} - Overview</h1>
-      <div className='flex gap-20'>
-        <SeasonCountCardData
-          key={`C-${allCompetitions?.length}`}
-          icon={Trophy}
-          data={allCompetitions}
-          text='Competitions'
-        />
-        <SeasonCountCardData
-          key={`T-${allClubs?.length}`}
-          icon={Shield}
-          data={allClubs}
-          text='Teams'
-        />
-        <SeasonCountCardData
-          key={`P-${allPlayers?.length}`}
-          icon={Users}
-          data={allPlayers}
-          text='Players'
-        />
+    <section className='flex flex-col gap-4'>
+      <div>
+        <p className='text-sm font-medium text-primary'>Career overview</p>
+        <h1 className='text-2xl font-semibold tracking-tight'>
+          Season {currentSeason?.code ?? '--'}
+        </h1>
       </div>
-    </div>
+
+      <div className='grid grid-cols-3 overflow-hidden rounded-xl border border-border bg-surface'>
+        <div className='border-r border-border p-5'>
+          <SeasonCountCardData
+            icon={Trophy}
+            data={allCompetitions}
+            text='Competitions'
+          />
+        </div>
+
+        <div className='border-r border-border p-5'>
+          <SeasonCountCardData icon={Shield} data={allClubs} text='Clubs' />
+        </div>
+
+        <div className='p-5'>
+          <SeasonCountCardData icon={Users} data={allPlayers} text='Players' />
+        </div>
+      </div>
+    </section>
   );
 };
 

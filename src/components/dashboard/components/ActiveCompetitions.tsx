@@ -1,8 +1,10 @@
 import { useCompetitionEditions } from '@/hooks/entities/competition-edition/useCompetitionEditions.ts';
+import { ChevronRight, Trophy } from 'lucide-react';
 import { useState } from 'react';
 
 const ActiveCompetitions = () => {
   const { data: activeEditions, isLoading, isError } = useCompetitionEditions();
+
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
   const handleClick = (id: number) => {
@@ -10,34 +12,66 @@ const ActiveCompetitions = () => {
   };
 
   return (
-    <div className='flex flex-col gap-3 border border-border rounded-lg p-3'>
-      <h2 className='text-2xl'>Active competitions</h2>
-      {isLoading && <p>Loading...</p>}
-      {isError && (
-        <p className='text-danger'>
-          There was an error while trying to load the active competitions
-        </p>
+    <section className='flex flex-col overflow-hidden rounded-xl border border-border bg-surface'>
+      <div className='flex items-center justify-between border-b border-border px-5 py-4'>
+        <div>
+          <h2 className='text-lg font-semibold'>Active competitions</h2>
+          <p className='text-sm text-muted'>
+            Competitions from the current season
+          </p>
+        </div>
+
+        <Trophy size={20} className='text-primary' />
+      </div>
+
+      {isLoading && (
+        <div className='px-5 py-8 text-center text-sm text-muted'>
+          Loading competitions...
+        </div>
       )}
+
+      {isError && (
+        <div className='px-5 py-8 text-center text-sm text-danger'>
+          There was an error while loading the active competitions.
+        </div>
+      )}
+
       {!isLoading && !isError && (
-        <ul className='flex flex-col gap-2'>
-          {activeEditions?.map((e) => (
+        <ul className='divide-y divide-border'>
+          {activeEditions?.map((edition) => (
             <li
-              key={e.id}
-              onClick={() => handleClick(e.id)}
-              className='flex gap-3 items-center cursor-pointer hover:bg-elevated p-2 hover:transition-all rounded-lg'
-              title={e.competition.name}
+              key={edition.id}
+              onClick={() => handleClick(edition.id)}
+              className='group flex cursor-pointer items-center gap-4 px-5 py-3 transition-colors hover:bg-elevated'
+              title={edition.competition.name}
             >
-              <img
-                src={`${e.competition.logo}`}
-                alt={e.competition.name}
-                className='w-10 h-10 object-cover rounded-xl bg-white'
+              <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white p-1.5'>
+                <img
+                  src={edition.competition.logo ?? ''}
+                  alt={edition.competition.name}
+                  className='h-full w-full object-contain'
+                />
+              </div>
+
+              <div className='min-w-0 flex-1'>
+                <p className='truncate text-sm font-medium text-foreground'>
+                  {edition.competition.name}
+                </p>
+
+                <p className='text-xs text-muted'>
+                  {edition.competition.format.replaceAll('_', ' ')}
+                </p>
+              </div>
+
+              <ChevronRight
+                size={17}
+                className='text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-foreground'
               />
-              <p className='text-md'>{e.competition.name}</p>
             </li>
           ))}
         </ul>
       )}
-    </div>
+    </section>
   );
 };
 

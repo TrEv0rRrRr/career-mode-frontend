@@ -1,21 +1,39 @@
 import { useCareer } from '@/hooks/entities/career/useCareer.ts';
 import { MatchStatus } from '@/types/enums.ts';
+import { Shield } from 'lucide-react';
 import ActiveCompetitions from './components/ActiveCompetitions.tsx';
 import DashboardMatches from './components/DashboardMatches.tsx';
 import SeasonOverview from './components/SeasonOverview.tsx';
 
 const DashboardPage = () => {
   const { selectedClubId } = useCareer(1);
+
+  if (!selectedClubId) {
+    return (
+      <div className='flex min-h-[60vh] items-center justify-center'>
+        <div className='text-center'>
+          <Shield size={32} className='mx-auto mb-3 text-muted' />
+          <h2 className='font-semibold'>No club selected</h2>
+          <p className='mt-1 text-sm text-muted'>
+            Select a club to view your dashboard.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className='flex flex-col gap-10'>
+    <div className='flex flex-col gap-8'>
       <SeasonOverview />
-      <div className='flex justify-between items-center'>
+
+      <div className='grid grid-cols-1 gap-6 xl:grid-cols-2'>
         <DashboardMatches
           clubId={selectedClubId}
           title='Upcoming matches'
           matchesStatus={MatchStatus.SCHEDULED}
           notFoundMessage='This team has no match scheduled yet'
         />
+
         <DashboardMatches
           clubId={selectedClubId}
           title='Recent results'
@@ -23,6 +41,7 @@ const DashboardPage = () => {
           notFoundMessage='This team has not played any match yet'
         />
       </div>
+
       <ActiveCompetitions />
     </div>
   );
