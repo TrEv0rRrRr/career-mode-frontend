@@ -13,4 +13,9 @@ export class ClubsService {
     const { data } = await api.get<Match[]>(`/clubs/${clubId}/matches`);
     return data;
   }
+
+  static async getClubById(clubId: number): Promise<Club> {
+    const { data } = await api.get<Club>(`/clubs/${clubId}`);
+    return data;
+  }
 }
