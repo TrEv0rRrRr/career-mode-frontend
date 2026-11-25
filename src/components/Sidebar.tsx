@@ -46,7 +46,7 @@ const navigation = [
 export function Sidebar({ collapsed, onToggle }: SidebarProps) {
   return (
     <aside
-      className={`relative flex h-screen shrink-0 flex-col border-r border-border bg-surface transition-[width] duration-200 ${
+      className={`sticky top-0 flex h-screen shrink-0 flex-col border-r border-border bg-surface transition-[width] duration-200 ${
         collapsed ? 'w-18' : 'w-60'
       }`}
     >
