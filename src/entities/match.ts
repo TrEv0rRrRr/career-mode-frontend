@@ -5,6 +5,7 @@ import type {
   MatchType,
 } from '../types/enums.ts';
 import type { ClubSummary } from './club.ts';
+import type { CompetitionSummary } from './competitions/competition.ts';
 import type { NationalTeamSummary } from './national-team.ts';
 import type { StadiumSummary } from './stadium.ts';
 
@@ -15,6 +16,7 @@ export interface Match {
   awayGoals: number;
   status: MatchStatus;
   stadium: StadiumSummary;
+  competition: CompetitionSummary;
   matchday: number | null;
   homePenaltyGoals: number | null;
   awayPenaltyGoals: number | null;
