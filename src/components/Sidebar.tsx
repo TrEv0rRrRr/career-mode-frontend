@@ -22,7 +22,7 @@ const navigation = [
     title: 'GENERAL',
     items: [
       { label: 'Dashboard', path: '/', icon: LayoutDashboard },
-      { label: 'Teams', path: '/teams', icon: Shield },
+      { label: 'Clubs', path: '/clubs', icon: Shield },
       { label: 'Players', path: '/players', icon: Users },
       { label: 'Managers', path: '/managers', icon: UserRound },
     ],

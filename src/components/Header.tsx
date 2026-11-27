@@ -20,7 +20,7 @@ const pageTitles: Record<string, string> = {
 };
 
 export function Header({ theme, onToggleTheme }: HeaderProps) {
-  const { selectedClubId } = useCareer(1);
+  const { selectedClubId } = useCareer();
   const { data: c } = useClub(selectedClubId!);
 
   const location = useLocation();
