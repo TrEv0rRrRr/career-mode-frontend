@@ -1,5 +1,4 @@
 import type { Club } from '@/entities/club.ts';
-import { lowercaseString } from '@/helpers/lowercaseString.ts';
 
 type ClubElementProps = {
   club: Club;
@@ -21,7 +20,7 @@ const ClubElement = ({ club }: ClubElementProps) => {
 
         <div className='mt-1 flex items-center gap-2 text-sm text-muted'>
           <img
-            src={`src/images/flags/${lowercaseString(club.country)}.png`}
+            src={`src/images/flags/${club.country.toLowerCase()}.png`}
             alt={`${club.country}'s flag`}
             className='size-5 rounded-full object-cover'
           />
