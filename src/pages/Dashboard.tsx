@@ -1,11 +1,11 @@
+import ActiveCompetitions from '@/components/dashboard/components/ActiveCompetitions.tsx';
+import DashboardMatches from '@/components/dashboard/components/DashboardMatches.tsx';
+import SeasonOverview from '@/components/dashboard/components/SeasonOverview.tsx';
 import { useCareer } from '@/hooks/entities/career/useCareer.ts';
 import { MatchStatus } from '@/types/enums.ts';
 import { Shield } from 'lucide-react';
-import ActiveCompetitions from './components/ActiveCompetitions.tsx';
-import DashboardMatches from './components/DashboardMatches.tsx';
-import SeasonOverview from './components/SeasonOverview.tsx';
 
-const DashboardPage = () => {
+const Dashboard = () => {
   const { selectedClubId } = useCareer(1);
 
   if (!selectedClubId) {
@@ -47,4 +47,4 @@ const DashboardPage = () => {
   );
 };
 
-export default DashboardPage;
+export default Dashboard;
