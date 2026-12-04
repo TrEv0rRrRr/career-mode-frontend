@@ -1,7 +1,12 @@
+import { CareerProvider } from './contexts/career-context/CareerProvider.tsx';
 import { AppRoutes } from './routes';
 
 function App() {
-  return <AppRoutes />;
+  return (
+    <CareerProvider>
+      <AppRoutes />
+    </CareerProvider>
+  );
 }
 
 export default App;
