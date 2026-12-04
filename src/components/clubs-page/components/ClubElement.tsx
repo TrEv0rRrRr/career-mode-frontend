@@ -7,7 +7,15 @@ type ClubElementProps = {
 const ClubElement = ({ club }: ClubElementProps) => {
   return (
     <div className='flex items-center gap-4 p-4'>
-      <div className='flex size-16 shrink-0 items-center justify-center rounded-lg bg-white p-2'>
+      <div
+        style={
+          {
+            '--fromColor': club.primaryColor,
+            '--toColor': club.secondaryColor,
+          } as React.CSSProperties
+        }
+        className='flex size-16 shrink-0 items-center justify-center rounded-lg bg-linear-to-b from-(--fromColor) to-(--toColor) p-2'
+      >
         <img
           src={club.logo}
           alt={club.name}
