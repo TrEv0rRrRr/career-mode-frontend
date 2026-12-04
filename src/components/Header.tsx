@@ -1,4 +1,5 @@
 import { useCareer } from '@/hooks/entities/career/useCareer.ts';
+import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
 import { useClub } from '@/hooks/entities/club/useClub.ts';
 import { Moon, Sun } from 'lucide-react';
 import { useLocation } from 'react-router';
@@ -20,7 +21,7 @@ const pageTitles: Record<string, string> = {
 };
 
 export function Header({ theme, onToggleTheme }: HeaderProps) {
-  const { selectedClubId } = useCareer();
+  const { selectedClubId } = useCareer(1);
   const { data: c } = useClub(selectedClubId!);
 
   const location = useLocation();
