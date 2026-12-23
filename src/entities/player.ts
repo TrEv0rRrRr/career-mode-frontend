@@ -5,16 +5,14 @@ export interface Player {
   name: string;
   face: string | null;
   nationality: string;
-  birthDate: Date;
+  birthDate: string;
   preferredFoot: PreferredFoot;
   overall: number;
   height: number;
   weight: number;
-  currentClub: string | null;
-  nationalTeam: string | null;
 }
 
 export type PlayerSummary = Pick<
   Player,
-  'id' | 'name' | 'face' | 'nationality' | 'currentClub' | 'nationalTeam'
+  'id' | 'name' | 'face' | 'nationality'
 >;
