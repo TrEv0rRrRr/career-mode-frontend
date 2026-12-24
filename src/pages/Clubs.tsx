@@ -43,12 +43,13 @@ const Clubs = () => {
   const name = watch('name');
   const league = watch('league');
 
+  const normalizedName = name.toLowerCase().trim();
+
   const filteredClubs = clubs?.filter((club) => {
-    const matchesName = club.name
-      .toLowerCase()
-      .includes(name.toLowerCase().trim());
+    const matchesName = club.name.toLowerCase().includes(normalizedName);
 
     const selectedLeague = leagues.find((item) => item.name === league);
+
     const matchesLeague =
       !league || club.initialLeagueId === selectedLeague?.id;
 
