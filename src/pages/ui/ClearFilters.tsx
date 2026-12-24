@@ -17,7 +17,7 @@ const ClearFilters = ({ hasFilters, reset }: ClearFiltersProps) => {
         <button
           type='button'
           onClick={() => reset()}
-          className='flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground'
+          className='flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground cursor-pointer'
         >
           <X size={14} />
           Clear filters
