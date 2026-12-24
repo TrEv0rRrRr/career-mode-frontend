@@ -3,7 +3,7 @@ import { api } from '../api.ts';
 
 export class ImagesService {
   static async getImagesByEntityType(entityType: ImageEntityType) {
-    const { data } = await api.get(`/images/many?entityType=${entityType}`);
+    const { data } = await api.get('/images/many', { params: entityType });
 
     return data;
   }
