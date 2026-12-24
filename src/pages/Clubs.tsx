@@ -7,7 +7,7 @@ import { z } from 'zod';
 
 const searchSchema = z.object({
   name: z.string(),
-  league: z.string(),
+  league: z.number(),
 });
 
 type SearchForm = z.infer<typeof searchSchema>;
@@ -15,13 +15,13 @@ type SearchForm = z.infer<typeof searchSchema>;
 const Clubs = () => {
   const { data: clubs, isLoading, isError } = useClubs();
 
-  const leagues = [...new Set(clubs?.map((club) => club.league))];
+  const leagues = [...new Set(clubs?.map((club) => club.initialLeagueId))];
 
   const { register, watch, reset } = useForm<SearchForm>({
     resolver: zodResolver(searchSchema),
     defaultValues: {
       name: '',
-      league: '',
+      league: 0,
     },
   });
 
@@ -33,12 +33,12 @@ const Clubs = () => {
       .toLowerCase()
       .includes(name.toLowerCase().trim());
 
-    const matchesLeague = !league || club.league === league;
+    const matchesLeague = !league || club.initialLeagueId === league;
 
     return matchesName && matchesLeague;
   });
 
-  const hasFilters = name.trim() !== '' || league !== '';
+  const hasFilters = name.trim() !== '' || league !== 0;
 
   return (
     <div className='flex flex-col gap-8'>
