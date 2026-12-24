@@ -60,3 +60,24 @@ export enum Confederation {
   CAF = 'CAF',
   OFC = 'OFC',
 }
+
+export enum ImageEntityType {
+  PLAYERS = 'PLAYERS',
+  CLUBS = 'CLUBS',
+  NATIONAL_TEAMS = 'NATIONAL_TEAMS',
+  COMPETITIONS = 'COMPETITIONS',
+  STADIUMS = 'STADIUMS',
+  MANAGERS = 'MANAGERS',
+  COUNTRIES = 'COUNTRIES',
+}
+
+export enum UserRole {
+  ADMIN = 'ADMIN',
+  USER = 'USER',
+}
+
+export enum PlayerPositionLearningProgress {
+  STARTING = 'STARTING',
+  IN_PROGRESS = 'IN_PROGRESS',
+  COMPLETED = 'COMPLETED',
+}
