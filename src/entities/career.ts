@@ -4,4 +4,5 @@ export interface Career {
   clubId: number;
   startDate: Date;
   endDate: Date | null;
+  completed: boolean;
 }

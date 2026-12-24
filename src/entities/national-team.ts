@@ -1,8 +1,10 @@
-import type { Confederation } from "../types/enums.ts";
+import type { Confederation } from '../types/enums.ts';
 
-export type NationalTeamSummary = {
+export type NationalTeam = {
   id: number;
   name: string;
-  logo: string | null;
+  stadium: string;
   confederation: Confederation;
 };
+
+export type NationalTeamSummary = Omit<NationalTeam, 'stadium'>;

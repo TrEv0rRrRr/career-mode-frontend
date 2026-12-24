@@ -3,8 +3,7 @@ import type { PreferredFoot } from '@/types/enums.ts';
 export interface Player {
   id: number;
   name: string;
-  face: string | null;
-  nationality: string;
+  countryId: number;
   birthDate: string;
   preferredFoot: PreferredFoot;
   overall: number;
@@ -14,5 +13,5 @@ export interface Player {
 
 export type PlayerSummary = Pick<
   Player,
-  'id' | 'name' | 'face' | 'nationality'
+  'id' | 'name' | 'countryId' | 'overall'
 >;

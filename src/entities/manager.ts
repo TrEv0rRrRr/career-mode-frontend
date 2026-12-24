@@ -7,25 +7,19 @@ interface ManagerTeam {
   endDate: Date | null;
 }
 
-interface ManagerClubResponseDto extends ManagerTeam {
+export interface ManagerClubResponseDto extends ManagerTeam {
   club: Omit<ClubSummary, 'confederation'>;
 }
 
-interface ManagerNationalTeamResponseDto extends ManagerTeam {
+export interface ManagerNationalTeamResponseDto extends ManagerTeam {
   nationalTeam: Omit<NationalTeamSummary, 'confederation'>;
 }
 
 export interface Manager {
   id: number;
   name: string;
-  face: string | null;
-  nationality: string;
+  countryId: number;
   birthDate: Date;
-  currentClub: Omit<ManagerClubResponseDto, 'id'> | null;
-  currentNationalTeam: Omit<ManagerNationalTeamResponseDto, 'id'> | null;
 }
 
-export type ManagerSummary = Omit<
-  Manager,
-  'birthDate' | 'currentClub' | 'currentNationalTeam'
->;
+export type ManagerSummary = Omit<Manager, 'birthDate'>;

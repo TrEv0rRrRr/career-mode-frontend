@@ -1,11 +1,10 @@
-import type { ClubSummary } from "./club.ts";
-import type { NationalTeamSummary } from "./national-team.ts";
+import type { ClubSummary } from './club.ts';
+import type { NationalTeamSummary } from './national-team.ts';
 
 export interface StadiumResponseDto {
   id: number;
   name: string;
-  country: string;
-  image: string | null;
+  countryId: number;
   capacity: number;
   openingDate: Date;
   homeClub: ClubSummary;
@@ -14,5 +13,5 @@ export interface StadiumResponseDto {
 
 export type StadiumSummary = Omit<
   StadiumResponseDto,
-  "capacity" | "openingDate" | "homeClub" | "homeNationalTeam"
+  'capacity' | 'openingDate' | 'homeClub' | 'homeNationalTeam'
 >;
