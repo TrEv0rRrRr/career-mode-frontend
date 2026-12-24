@@ -1,27 +1,42 @@
 import ClubsList from '@/components/clubs-page/components/ClubsList';
 import { useClubs } from '@/hooks/entities/club/useClubs.ts';
+import { useCompetitions } from '@/hooks/entities/competition/useCompetitions.ts';
+import { CompetitionType } from '@/types/enums.ts';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
+import ClearFilters from './ui/ClearFilters.tsx';
 
 const searchSchema = z.object({
   name: z.string(),
-  league: z.number(),
+  league: z.string(),
 });
 
 type SearchForm = z.infer<typeof searchSchema>;
 
 const Clubs = () => {
+  const { data: competitions } = useCompetitions(
+    undefined,
+    CompetitionType.LEAGUE,
+  );
+
   const { data: clubs, isLoading, isError } = useClubs();
 
-  const leagues = [...new Set(clubs?.map((club) => club.initialLeagueId))];
+  const leagues = [
+    ...new Set(
+      competitions?.map((c) => ({
+        id: c.id,
+        name: c.name,
+      })),
+    ),
+  ];
 
   const { register, watch, reset } = useForm<SearchForm>({
     resolver: zodResolver(searchSchema),
     defaultValues: {
       name: '',
-      league: 0,
+      league: '',
     },
   });
 
@@ -33,12 +48,14 @@ const Clubs = () => {
       .toLowerCase()
       .includes(name.toLowerCase().trim());
 
-    const matchesLeague = !league || club.initialLeagueId === league;
+    const selectedLeague = leagues.find((item) => item.name === league);
+    const matchesLeague =
+      !league || club.initialLeagueId === selectedLeague?.id;
 
     return matchesName && matchesLeague;
   });
 
-  const hasFilters = name.trim() !== '' || league !== 0;
+  const hasFilters = name.trim() !== '' || league !== '';
 
   return (
     <div className='flex flex-col gap-8'>
@@ -52,23 +69,7 @@ const Clubs = () => {
 
       {/* Filters */}
       <section className='rounded-xl border border-border bg-surface p-4'>
-        <div className='mb-4 flex items-center justify-between'>
-          <div className='flex items-center gap-2'>
-            <SlidersHorizontal size={18} className='text-primary' />
-            <h2 className='font-semibold'>Filters</h2>
-          </div>
-
-          {hasFilters && (
-            <button
-              type='button'
-              onClick={() => reset()}
-              className='flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground'
-            >
-              <X size={14} />
-              Clear filters
-            </button>
-          )}
-        </div>
+        <ClearFilters hasFilters={hasFilters} reset={reset} />
 
         <div className='grid grid-cols-1 gap-3 md:grid-cols-2'>
           {/* Name */}
@@ -94,8 +95,8 @@ const Clubs = () => {
             <option value=''>All leagues</option>
 
             {leagues.map((league) => (
-              <option key={league} value={league}>
-                {league}
+              <option key={league.id} value={league.name}>
+                {league.name}
               </option>
             ))}
           </select>
