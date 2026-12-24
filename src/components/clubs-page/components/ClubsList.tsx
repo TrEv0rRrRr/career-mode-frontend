@@ -16,7 +16,7 @@ const ClubsList = ({ clubs, isLoading, isError }: ClubsListProps) => {
     );
   }
 
-  if (!clubs?.length) {
+  if (!clubs?.length)
     return (
       <div className='rounded-xl border border-border bg-surface px-6 py-10 text-center'>
         <p className='font-medium'>No clubs found</p>
@@ -25,7 +25,6 @@ const ClubsList = ({ clubs, isLoading, isError }: ClubsListProps) => {
         </p>
       </div>
     );
-  }
 
   return (
     <section>
