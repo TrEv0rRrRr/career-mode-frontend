@@ -1,10 +1,13 @@
 import type { Club } from '@/entities/club.ts';
+import { useCompetition } from '@/hooks/entities/competition/useCompetition.ts';
 
 type ClubElementProps = {
   club: Club;
 };
 
 const ClubElement = ({ club }: ClubElementProps) => {
+  const { data: league } = useCompetition(club.initialLeagueId);
+
   return (
     <div className='flex items-center gap-4 p-4'>
       <div
@@ -37,9 +40,7 @@ const ClubElement = ({ club }: ClubElementProps) => {
 
         <div>
           <p className='text-xs text-muted'>League</p>
-          <p className='mt-0.5 font-medium text-foreground'>
-            {club.initialLeagueId}
-          </p>
+          <p className='mt-0.5 font-medium text-foreground'>{league?.name}</p>
         </div>
       </div>
     </div>
