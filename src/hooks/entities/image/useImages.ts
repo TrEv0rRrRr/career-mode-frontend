@@ -5,7 +5,7 @@ import { imageKeys } from './image-keys.ts';
 
 export const useImages = (entityType: ImageEntityType) => {
   return useQuery({
-    queryKey: imageKeys.detail(entityType),
+    queryKey: imageKeys.byType(entityType),
     queryFn: () => ImagesService.getImagesByEntityType(entityType),
   });
 };
