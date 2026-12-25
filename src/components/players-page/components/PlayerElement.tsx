@@ -21,9 +21,7 @@ const PlayerElement = ({ player }: PlayerElementProps) => {
     ({ entityId }) => entityId === player.countryId,
   );
 
-  const playerImg = playerImgs?.find(
-    ({ entityId }) => entityId === player.countryId,
-  );
+  const playerImg = playerImgs?.find(({ entityId }) => entityId === player.id);
 
   const playerPreferredFoot = `${capitalizeString(player.preferredFoot)} foot`;
   const playerHeight = `${player.height} m`;
