@@ -1,17 +1,21 @@
 import type { Player } from '@/entities/player.ts';
 import EntityList from '@/shared/components/EntityList.tsx';
+import type { EntityListProps } from '@/types/entity.ts';
 import PlayerElement from './PlayerElement.tsx';
 
-interface PlayersListProps {
+type PlayersListProps = EntityListProps & {
   players: Player[] | undefined;
-  isLoading: boolean;
-  isError: boolean;
-}
+};
 
-const PlayersList = ({ players, isLoading, isError }: PlayersListProps) => {
+const PlayersList = ({
+  players,
+  isLoading,
+  isError,
+  entityName,
+}: PlayersListProps) => {
   return (
     <EntityList
-      entityName='players'
+      entityName={entityName}
       entityArr={players}
       isLoading={isLoading}
       isError={isError}

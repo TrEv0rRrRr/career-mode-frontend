@@ -238,6 +238,7 @@ const Players = () => {
         isError={isError}
       >
         <PlayersList
+          entityName={entityName}
           players={filteredPlayers}
           isLoading={isLoading}
           isError={isError}

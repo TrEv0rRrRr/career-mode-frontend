@@ -96,6 +96,7 @@ const Clubs = () => {
         isError={isError}
       >
         <ClubsList
+          entityName={entityName}
           clubs={filteredClubs}
           isError={isError}
           isLoading={isLoading}
