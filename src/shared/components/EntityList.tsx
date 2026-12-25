@@ -1,4 +1,4 @@
-import type { EntityArr } from '@/types/entity-array.ts';
+import type { EntityArr } from '@/types/entity';
 import type { ReactNode } from 'react';
 
 interface EntityListProps {
