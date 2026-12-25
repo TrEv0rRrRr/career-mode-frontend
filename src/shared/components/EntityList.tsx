@@ -21,7 +21,7 @@ const EntityList = ({
   if (isError) {
     return (
       <p className='text-danger'>
-        There was an error while loading the {entityName}
+        There was an error while loading the {entityName.toLowerCase()}
       </p>
     );
   }
@@ -29,7 +29,7 @@ const EntityList = ({
   if (!entityArr?.length)
     return (
       <div className='rounded-xl border border-border bg-surface px-6 py-10 text-center'>
-        <p className='font-medium'>No {entityName} found</p>
+        <p className='font-medium'>No {entityName.toLowerCase()} found</p>
         <p className='mt-1 text-sm text-muted'>
           Try changing your search or filters.
         </p>
