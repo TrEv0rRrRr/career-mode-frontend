@@ -1,7 +1,7 @@
 import type { Club } from '@/entities/club.ts';
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { useCompetition } from '@/hooks/entities/competition/useCompetition.ts';
-import { useCountry } from '@/hooks/entities/country/useCountry.ts';
+import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
 import CountryImg from '@/shared/ui/CountryImg';
 import { ImageEntityType } from '@/types/enums.ts';
@@ -11,7 +11,11 @@ type ClubElementProps = {
 };
 
 const ClubElement = ({ club }: ClubElementProps) => {
-  const { data: country } = useCountry(club.countryId);
+  const { data: countriesData } = useCountries();
+
+  const countries = new Map<number, string>(
+    countriesData?.map((c) => [c.id, c.name]),
+  );
 
   const { data: countryImgs } = useImages(ImageEntityType.COUNTRIES);
 
@@ -22,6 +26,10 @@ const ClubElement = ({ club }: ClubElementProps) => {
   const clubImg = getEntityImage(clubImgs, club.id);
 
   const { data: league } = useCompetition(club.initialLeagueId);
+
+  const country = countries.get(club.countryId);
+
+  const placeholderImg = '/src/images/placeholders/club.png';
 
   return (
     <div className='flex items-center gap-4 p-4'>
@@ -35,7 +43,7 @@ const ClubElement = ({ club }: ClubElementProps) => {
         className='flex size-16 shrink-0 items-center justify-center rounded-lg bg-linear-to-b from-(--fromColor) to-(--toColor) p-2'
       >
         <img
-          src={clubImg?.url}
+          src={clubImg?.url ?? placeholderImg}
           alt={`${club.name} logo`}
           className='size-full object-contain'
         />
@@ -46,7 +54,7 @@ const ClubElement = ({ club }: ClubElementProps) => {
 
         <CountryImg
           countryImg={countryImg}
-          countryName={country?.name}
+          countryName={country}
           withMarginTop
         />
       </div>

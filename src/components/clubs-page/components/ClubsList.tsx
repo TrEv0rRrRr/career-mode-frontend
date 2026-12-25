@@ -20,14 +20,16 @@ const ClubsList = ({
       isLoading={isLoading}
       isError={isError}
     >
-      {clubs?.map((club) => (
-        <li
-          key={club.id}
-          className='cursor-pointer transition-colors hover:bg-elevated'
-        >
-          <ClubElement club={club} />
-        </li>
-      ))}
+      <ul className='flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface'>
+        {clubs?.map((club) => (
+          <li
+            key={club.id}
+            className='cursor-pointer transition-colors hover:bg-elevated'
+          >
+            <ClubElement club={club} />
+          </li>
+        ))}
+      </ul>
     </EntityList>
   );
 };
