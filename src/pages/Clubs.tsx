@@ -1,12 +1,14 @@
 import ClubsList from '@/components/clubs-page/components/ClubsList';
 import { useClubs } from '@/hooks/entities/club/useClubs.ts';
 import { useCompetitions } from '@/hooks/entities/competition/useCompetitions.ts';
+import FiltersSection from '@/shared-ui/FiltersSection.tsx';
+import NameInput from '@/shared-ui/NameInput.tsx';
+import PageHeader from '@/shared-ui/PageHeader.tsx';
+import { ResultsSection } from '@/shared-ui/ResultsSection.tsx';
 import { CompetitionType } from '@/types/enums.ts';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Search } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import ClearFilters from '../shared-ui/ClearFilters.tsx';
 
 const searchSchema = z.object({
   name: z.string(),
@@ -61,67 +63,45 @@ const Clubs = () => {
   return (
     <div className='flex flex-col gap-8'>
       {/* Header */}
-      <div>
-        <h1 className='text-2xl font-semibold'>Clubs</h1>
-        <p className='mt-1 text-sm text-muted'>
-          Browse and search through all available clubs.
-        </p>
-      </div>
+      <PageHeader pageTitle='Clubs' />
 
       {/* Filters */}
-      <section className='rounded-xl border border-border bg-surface p-4'>
-        <ClearFilters hasFilters={hasFilters} reset={reset} />
+      <FiltersSection
+        hasFilters={hasFilters}
+        reset={reset}
+        className='grid grid-cols-1 gap-3 md:grid-cols-2'
+      >
+        {/* Name */}
+        <NameInput register={register} placeholderEntity='club' />
 
-        <div className='grid grid-cols-1 gap-3 md:grid-cols-2'>
-          {/* Name */}
-          <div className='relative'>
-            <Search
-              size={17}
-              className='pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted'
-            />
+        {/* League */}
+        <select
+          {...register('league')}
+          className='h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition-colors focus:border-primary'
+        >
+          <option value=''>All leagues</option>
 
-            <input
-              {...register('name')}
-              type='text'
-              placeholder='Search by club name...'
-              className='h-10 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-sm outline-none transition-colors placeholder:text-muted focus:border-primary'
-            />
-          </div>
-
-          {/* League */}
-          <select
-            {...register('league')}
-            className='h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition-colors focus:border-primary'
-          >
-            <option value=''>All leagues</option>
-
-            {leagues.map((league) => (
-              <option key={league.id} value={league.name}>
-                {league.name}
-              </option>
-            ))}
-          </select>
-        </div>
-      </section>
+          {leagues.map((league) => (
+            <option key={league.id} value={league.name}>
+              {league.name}
+            </option>
+          ))}
+        </select>
+      </FiltersSection>
 
       {/* Results */}
-      <div className='flex flex-col gap-4'>
-        <div className='flex items-center justify-between'>
-          <h2 className='text-lg font-semibold'>All Clubs</h2>
-
-          {!isLoading && !isError && (
-            <span className='rounded-full bg-elevated px-2.5 py-1 text-xs font-medium text-muted'>
-              {filteredClubs?.length ?? 0}
-            </span>
-          )}
-        </div>
-
+      <ResultsSection
+        pageTitle='Clubs'
+        filteredArr={filteredClubs}
+        isLoading={isLoading}
+        isError={isError}
+      >
         <ClubsList
           clubs={filteredClubs}
           isError={isError}
           isLoading={isLoading}
         />
-      </div>
+      </ResultsSection>
     </div>
   );
 };
