@@ -1,10 +1,10 @@
 import PlayersList from '@/components/players-page/components/PlayersList.tsx';
 import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { usePlayers } from '@/hooks/entities/player/usePlayers.ts';
-import FiltersSection from '@/shared-ui/FiltersSection.tsx';
-import NameInput from '@/shared-ui/NameInput.tsx';
-import PageHeader from '@/shared-ui/PageHeader.tsx';
-import { ResultsSection } from '@/shared-ui/ResultsSection.tsx';
+import FiltersSection from '@/shared/ui/FiltersSection';
+import NameInput from '@/shared/ui/NameInput';
+import PageHeader from '@/shared/ui/PageHeader';
+import { ResultsSection } from '@/shared/ui/ResultsSection';
 import { PreferredFoot } from '@/types/enums.ts';
 import { useForm } from 'react-hook-form';
 

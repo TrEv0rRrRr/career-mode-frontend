@@ -1,5 +1,7 @@
+import CompetitionsList from '@/components/competitions-page/components/CompetitionsList.tsx';
+
 const Competitions = () => {
-  return <h2 className='text-2xl font-semibold'>Competitions</h2>;
+  return <CompetitionsList />;
 };
 
 export default Competitions;

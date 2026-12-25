@@ -1,10 +1,10 @@
 import ClubsList from '@/components/clubs-page/components/ClubsList';
 import { useClubs } from '@/hooks/entities/club/useClubs.ts';
 import { useCompetitions } from '@/hooks/entities/competition/useCompetitions.ts';
-import FiltersSection from '@/shared-ui/FiltersSection.tsx';
-import NameInput from '@/shared-ui/NameInput.tsx';
-import PageHeader from '@/shared-ui/PageHeader.tsx';
-import { ResultsSection } from '@/shared-ui/ResultsSection.tsx';
+import FiltersSection from '@/shared/ui/FiltersSection';
+import NameInput from '@/shared/ui/NameInput';
+import PageHeader from '@/shared/ui/PageHeader';
+import { ResultsSection } from '@/shared/ui/ResultsSection';
 import { CompetitionType } from '@/types/enums.ts';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';

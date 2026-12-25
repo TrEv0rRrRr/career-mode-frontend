@@ -1,9 +1,9 @@
 import ManagersList from '@/components/managers-page/components/ManagersList.tsx';
 import { useManagers } from '@/hooks/entities/manager/useManagers.ts';
-import FiltersSection from '@/shared-ui/FiltersSection.tsx';
-import NameInput from '@/shared-ui/NameInput.tsx';
-import PageHeader from '@/shared-ui/PageHeader.tsx';
-import { ResultsSection } from '@/shared-ui/ResultsSection.tsx';
+import FiltersSection from '@/shared/ui/FiltersSection';
+import NameInput from '@/shared/ui/NameInput';
+import PageHeader from '@/shared/ui/PageHeader';
+import { ResultsSection } from '@/shared/ui/ResultsSection';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -12,12 +12,12 @@ const searchSchema = z.object({
   name: z.string(),
 });
 
-type SeachForm = z.infer<typeof searchSchema>;
+type SearchForm = z.infer<typeof searchSchema>;
 
 const Managers = () => {
   const { data: managers, isLoading, isError } = useManagers();
 
-  const { register, watch, reset } = useForm<SeachForm>({
+  const { register, watch, reset } = useForm<SearchForm>({
     resolver: zodResolver(searchSchema),
     defaultValues: {
       name: '',
