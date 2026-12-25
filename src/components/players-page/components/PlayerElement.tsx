@@ -13,9 +13,15 @@ type PlayerElementProps = {
 const PlayerElement = ({ player }: PlayerElementProps) => {
   const { data: country } = useCountry(player.countryId);
 
-  const { data: imgs } = useImages(ImageEntityType.COUNTRIES);
+  const { data: playerImgs } = useImages(ImageEntityType.PLAYERS);
 
-  const countryImg = imgs?.find(
+  const { data: countryImgs } = useImages(ImageEntityType.COUNTRIES);
+
+  const countryImg = countryImgs?.find(
+    ({ entityId }) => entityId === player.countryId,
+  );
+
+  const playerImg = playerImgs?.find(
     ({ entityId }) => entityId === player.countryId,
   );
 
@@ -29,7 +35,11 @@ const PlayerElement = ({ player }: PlayerElementProps) => {
     <div className='group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-card-hover'>
       {/* Player image */}
       <div className='flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1'>
-        {/* acá irá la img del jugador */}
+        <img
+          src={playerImg?.url}
+          alt={`${player.name} photo`}
+          className='size-full object-contain'
+        />
       </div>
 
       {/* Player information */}
