@@ -41,7 +41,7 @@ const PlayerElement = ({ player }: PlayerElementProps) => {
           />
         ) : (
           <img
-            src='/src/images/placeholders/player.png'
+            src='/src/images/placeholders/person.png'
             alt={`${player.name} photo`}
             className='size-full object-contain'
           />
