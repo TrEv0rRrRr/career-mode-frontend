@@ -50,7 +50,7 @@ const PlayerElement = ({ player }: PlayerElementProps) => {
         <div className='mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted'>
           <CountryImg countryImg={countryImg} countryName={country?.name} />
 
-          <span className='text-border'>·</span>
+          <span className='size-1 rounded-full bg-border' />
 
           <span>
             {/* posteriormente mostrará la posición correcta de cada jugador */}
