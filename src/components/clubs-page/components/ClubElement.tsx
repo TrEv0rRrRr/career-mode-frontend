@@ -1,11 +1,14 @@
 import type { Club } from '@/entities/club.ts';
 import { useCompetition } from '@/hooks/entities/competition/useCompetition.ts';
+import { useCountry } from '@/hooks/entities/country/useCountry.ts';
 
 type ClubElementProps = {
   club: Club;
 };
 
 const ClubElement = ({ club }: ClubElementProps) => {
+  const { data: country } = useCountry(club.countryId);
+
   const { data: league } = useCompetition(club.initialLeagueId);
 
   return (
@@ -26,9 +29,13 @@ const ClubElement = ({ club }: ClubElementProps) => {
         <h3 className='truncate font-semibold'>{club.name}</h3>
 
         <div className='mt-1 flex items-center gap-2 text-sm text-muted'>
-          {/* acá irá la img de la bandera */}
+          <img
+            src='/src/images/flags/spain.png'
+            alt=''
+            className='size-4 rounded-full object-cover'
+          />
 
-          {/* <span>{club.country}</span> */}
+          <span>{country?.name}</span>
         </div>
       </div>
 

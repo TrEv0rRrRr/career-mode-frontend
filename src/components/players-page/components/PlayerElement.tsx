@@ -1,12 +1,15 @@
 import type { Player } from '@/entities/player.ts';
 import { capitalizeString } from '@/helpers/capitalizeString.ts';
 import { determineOverallTextColor } from '@/helpers/determineOverallTextColor.ts';
+import { useCountry } from '@/hooks/entities/country/useCountry.ts';
 
-export type PlayerElementProps = {
+type PlayerElementProps = {
   player: Player;
 };
 
 const PlayerElement = ({ player }: PlayerElementProps) => {
+  const { data: country } = useCountry(player.countryId);
+
   const playerPreferredFoot = `${capitalizeString(player.preferredFoot)} foot`;
   const playerHeight = `${player.height} m`;
   const playerWeight = `${player.weight} kg`;
@@ -34,7 +37,7 @@ const PlayerElement = ({ player }: PlayerElementProps) => {
               alt=''
               className='size-4 rounded-full object-cover'
             />
-            <span>Spain</span>
+            <span>{country?.name}</span>
           </div>
 
           <span className='text-border'>·</span>
