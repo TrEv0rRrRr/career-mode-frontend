@@ -5,14 +5,8 @@ import { api } from '../api.ts';
 export class ImagesService {
   static async getImagesByEntityType(entityType: ImageEntityType) {
     const { data } = await api.get<Image[]>('/images/many', {
-      params: entityType,
+      params: { entityType },
     });
-
-    return data;
-  }
-
-  static async getCountryImage(countryId: number) {
-    const { data } = await api.get<Image>(`/images/countries/${countryId}`);
 
     return data;
   }
