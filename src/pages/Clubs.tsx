@@ -1,6 +1,7 @@
 import ClubsList from '@/components/clubs-page/components/ClubsList';
 import { useClubs } from '@/hooks/entities/club/useClubs.ts';
 import { useCompetitions } from '@/hooks/entities/competition/useCompetitions.ts';
+import EntityPage from '@/shared/pages/EntityPage.tsx';
 import FiltersSection from '@/shared/ui/FiltersSection';
 import NameInput from '@/shared/ui/NameInput';
 import PageHeader from '@/shared/ui/PageHeader';
@@ -42,6 +43,8 @@ const Clubs = () => {
     },
   });
 
+  const entityName = 'Clubs';
+
   const name = watch('name');
   const league = watch('league');
 
@@ -61,10 +64,7 @@ const Clubs = () => {
   const hasFilters = name.trim() !== '' || league !== '';
 
   return (
-    <div className='flex flex-col gap-8'>
-      {/* Header */}
-      <PageHeader pageTitle='Clubs' />
-
+    <EntityPage entityName={entityName}>
       {/* Filters */}
       <FiltersSection
         hasFilters={hasFilters}
@@ -91,7 +91,7 @@ const Clubs = () => {
 
       {/* Results */}
       <ResultsSection
-        pageTitle='Clubs'
+        pageTitle={entityName}
         filteredArr={filteredClubs}
         isLoading={isLoading}
         isError={isError}
@@ -102,7 +102,7 @@ const Clubs = () => {
           isLoading={isLoading}
         />
       </ResultsSection>
-    </div>
+    </EntityPage>
   );
 };
 

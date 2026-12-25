@@ -1,9 +1,9 @@
 import PlayersList from '@/components/players-page/components/PlayersList.tsx';
 import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { usePlayers } from '@/hooks/entities/player/usePlayers.ts';
+import EntityPage from '@/shared/pages/EntityPage.tsx';
 import FiltersSection from '@/shared/ui/FiltersSection';
 import NameInput from '@/shared/ui/NameInput';
-import PageHeader from '@/shared/ui/PageHeader';
 import { ResultsSection } from '@/shared/ui/ResultsSection';
 import { PreferredFoot } from '@/types/enums.ts';
 import { useForm } from 'react-hook-form';
@@ -43,6 +43,8 @@ const Players = () => {
       height: { order: '', min: undefined, max: undefined },
     },
   });
+
+  const entityName = 'Players';
 
   const name = watch('name');
   const country = watch('country');
@@ -111,10 +113,7 @@ const Players = () => {
     height.order !== '';
 
   return (
-    <div className='flex flex-col gap-8'>
-      {/* Header */}
-      <PageHeader pageTitle='Players' />
-
+    <EntityPage entityName={entityName}>
       {/* Filters */}
       <FiltersSection
         hasFilters={hasFilters}
@@ -233,7 +232,7 @@ const Players = () => {
 
       {/* Results */}
       <ResultsSection
-        pageTitle='Players'
+        pageTitle={entityName}
         filteredArr={filteredPlayers}
         isLoading={isLoading}
         isError={isError}
@@ -244,7 +243,7 @@ const Players = () => {
           isError={isError}
         />
       </ResultsSection>
-    </div>
+    </EntityPage>
   );
 };
 

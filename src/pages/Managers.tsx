@@ -1,8 +1,8 @@
 import ManagersList from '@/components/managers-page/components/ManagersList.tsx';
 import { useManagers } from '@/hooks/entities/manager/useManagers.ts';
+import EntityPage from '@/shared/pages/EntityPage.tsx';
 import FiltersSection from '@/shared/ui/FiltersSection';
 import NameInput from '@/shared/ui/NameInput';
-import PageHeader from '@/shared/ui/PageHeader';
 import { ResultsSection } from '@/shared/ui/ResultsSection';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
@@ -24,6 +24,8 @@ const Managers = () => {
     },
   });
 
+  const entityName = 'Managers';
+
   const name = watch('name');
 
   const normalizedName = name.toLowerCase().trim();
@@ -35,10 +37,7 @@ const Managers = () => {
   const hasFilters = name.trim() !== '';
 
   return (
-    <div className='flex flex-col gap-8'>
-      {/* Header */}
-      <PageHeader pageTitle='Managers' />
-
+    <EntityPage entityName={entityName}>
       {/* Filters */}
       <FiltersSection
         hasFilters={hasFilters}
@@ -51,7 +50,7 @@ const Managers = () => {
 
       {/* Results */}
       <ResultsSection
-        pageTitle='Managers'
+        pageTitle={entityName}
         filteredArr={filteredManagers}
         isLoading={isLoading}
         isError={isError}
@@ -62,7 +61,7 @@ const Managers = () => {
           isError={isError}
         />
       </ResultsSection>
-    </div>
+    </EntityPage>
   );
 };
 
