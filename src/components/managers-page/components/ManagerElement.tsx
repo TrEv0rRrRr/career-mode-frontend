@@ -1,0 +1,59 @@
+import type { Manager } from '@/entities/manager.ts';
+import { getEntityImage } from '@/helpers/getEntityImage.ts';
+import { useCountry } from '@/hooks/entities/country/useCountry.ts';
+import { useImages } from '@/hooks/entities/image/useImages.ts';
+import CountryImg from '@/shared-ui/CountryImg.tsx';
+import PersonImage from '@/shared-ui/PersonImage.tsx';
+import { ImageEntityType } from '@/types/enums.ts';
+import { differenceInYears } from 'date-fns';
+
+type ManagerElementProps = {
+  manager: Manager;
+};
+
+export const ManagerElement = ({ manager }: ManagerElementProps) => {
+  const { data: country } = useCountry(manager.countryId);
+
+  const { data: managerImgs } = useImages(ImageEntityType.MANAGERS);
+
+  const { data: countryImgs } = useImages(ImageEntityType.COUNTRIES);
+
+  const countryImg = getEntityImage(countryImgs, manager.countryId);
+
+  const managerImg = getEntityImage(managerImgs, manager.id);
+
+  const managerBirthDate = new Date(manager.birthDate);
+
+  const now = new Date();
+
+  const managerAge = `${differenceInYears(now, managerBirthDate).toString()} years`;
+
+  return (
+    <div
+      key={manager.id}
+      className='group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-card-hover'
+    >
+      {/* Manager image */}
+      <PersonImage
+        personImg={managerImg}
+        placeholderImgName='manager'
+        entityName={manager.name}
+      />
+
+      {/* Manager information */}
+      <div className='min-w-0 flex-1'>
+        <h3 className='truncate text-base font-semibold text-foreground'>
+          {manager.name}
+        </h3>
+
+        <div className='mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted'>
+          <CountryImg countryImg={countryImg} countryName={country?.name} />
+
+          <span className='size-1 rounded-full bg-border' />
+
+          <span>{managerAge}</span>
+        </div>
+      </div>
+    </div>
+  );
+};
