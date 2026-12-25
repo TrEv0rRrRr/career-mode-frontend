@@ -11,21 +11,14 @@ const PersonImage = ({
   placeholderImgName,
   entityName,
 }: PersonImageProps) => {
+  const placeholderImg = `/src/images/placeholders/${placeholderImgName}.png`;
   return (
     <div className='flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1'>
-      {personImg ? (
-        <img
-          src={personImg?.url}
-          alt={`${entityName} photo`}
-          className='size-full object-contain'
-        />
-      ) : (
-        <img
-          src={`/src/images/placeholders/${placeholderImgName}.png`}
-          alt={`${entityName} photo`}
-          className='size-full object-contain'
-        />
-      )}
+      <img
+        src={personImg?.url ?? placeholderImg}
+        alt={`${entityName} photo`}
+        className='size-full object-contain'
+      />
     </div>
   );
 };
