@@ -4,7 +4,7 @@ import { usePlayers } from '@/hooks/entities/player/usePlayers.ts';
 import { PreferredFoot } from '@/types/enums.ts';
 import { Search } from 'lucide-react';
 import { useForm } from 'react-hook-form';
-import ClearFilters from './ui/ClearFilters.tsx';
+import ClearFilters from '../shared-ui/ClearFilters.tsx';
 
 type PlayerFilters = {
   name: string;

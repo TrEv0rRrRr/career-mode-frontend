@@ -6,7 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Search } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-import ClearFilters from './ui/ClearFilters.tsx';
+import ClearFilters from '../shared-ui/ClearFilters.tsx';
 
 const searchSchema = z.object({
   name: z.string(),
