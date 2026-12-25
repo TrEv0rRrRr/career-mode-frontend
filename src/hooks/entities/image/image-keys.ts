@@ -5,7 +5,4 @@ export const imageKeys = {
 
   byType: (entityType: ImageEntityType) =>
     [...imageKeys.all, entityType] as const,
-
-  byId: (id: number, entityType: ImageEntityType) =>
-    [...imageKeys.byType(entityType), id] as const,
 };
