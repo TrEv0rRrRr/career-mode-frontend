@@ -45,14 +45,22 @@ const CompetitionElement = ({ competition }: CompetitionElementProps) => {
           {competition.name}
         </span>
 
-        <div className='flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted'>
+        <div className='flex flex-wrap items-center gap-x-1 gap-y-1 text-sm text-muted'>
           <span>
-            {competition.countryId
-              ? countries.get(competition.countryId)
-              : competition.confederation}
+            {competition.countryId ? (
+              <div className='flex gap-1 items-center'>
+                <span>{countries.get(competition.countryId)}</span>
+                <span className='size-1 rounded-full bg-border' />
+              </div>
+            ) : (
+              competition.confederation && (
+                <div className='flex gap-1 items-center'>
+                  <span>{competition.confederation}</span>
+                  <span className='size-1 rounded-full bg-border' />
+                </div>
+              )
+            )}
           </span>
-
-          <span className='size-1 shrink-0 rounded-full bg-border' />
 
           <span>{competitionFormat}</span>
         </div>
