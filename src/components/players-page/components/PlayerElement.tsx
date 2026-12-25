@@ -2,7 +2,8 @@ import type { Player } from '@/entities/player.ts';
 import { capitalizeString } from '@/helpers/capitalizeString.ts';
 import { determineOverallTextColor } from '@/helpers/determineOverallTextColor.ts';
 import { useCountry } from '@/hooks/entities/country/useCountry.ts';
-import { useCountryImage } from '@/hooks/entities/image/useCountryImage.ts';
+import { useImages } from '@/hooks/entities/image/useImages.ts';
+import { ImageEntityType } from '@/types/enums.ts';
 
 type PlayerElementProps = {
   player: Player;
@@ -11,8 +12,11 @@ type PlayerElementProps = {
 const PlayerElement = ({ player }: PlayerElementProps) => {
   const { data: country } = useCountry(player.countryId);
 
-  // ! Por ahora, luego se tendrá q usar el otro endpoint para traer todas las imágenes y guardarlas en caché
-  const { data: img } = useCountryImage(player.countryId);
+  const { data: imgs } = useImages(ImageEntityType.COUNTRIES);
+
+  const countryImg = imgs?.find(
+    ({ entityId }) => entityId === player.countryId,
+  );
 
   const playerPreferredFoot = `${capitalizeString(player.preferredFoot)} foot`;
   const playerHeight = `${player.height} m`;
@@ -36,11 +40,13 @@ const PlayerElement = ({ player }: PlayerElementProps) => {
         <div className='mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted'>
           <div className='flex items-center gap-2'>
             {/* acá irá la img de la bandera */}
-            <img
-              src={`${img?.url}`}
-              alt={`${country?.name} flag`}
-              className='size-4 rounded-full object-cover'
-            />
+            {countryImg && (
+              <img
+                src={countryImg.url}
+                alt={`${country?.name ?? 'Country'} flag`}
+                className='size-4 rounded-full object-cover'
+              />
+            )}
             <span>{country?.name}</span>
           </div>
 
