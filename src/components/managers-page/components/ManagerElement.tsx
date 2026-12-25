@@ -2,8 +2,8 @@ import type { Manager } from '@/entities/manager.ts';
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { useCountry } from '@/hooks/entities/country/useCountry.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
-import CountryImg from '@/shared-ui/CountryImg.tsx';
-import PersonImage from '@/shared-ui/PersonImage.tsx';
+import CountryImg from '@/shared/ui/CountryImg';
+import PersonImage from '@/shared/ui/PersonImage';
 import { ImageEntityType } from '@/types/enums.ts';
 import { differenceInYears } from 'date-fns';
 

@@ -3,7 +3,7 @@ import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { useCompetition } from '@/hooks/entities/competition/useCompetition.ts';
 import { useCountry } from '@/hooks/entities/country/useCountry.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
-import CountryImg from '@/shared-ui/CountryImg.tsx';
+import CountryImg from '@/shared/ui/CountryImg';
 import { ImageEntityType } from '@/types/enums.ts';
 
 type ClubElementProps = {

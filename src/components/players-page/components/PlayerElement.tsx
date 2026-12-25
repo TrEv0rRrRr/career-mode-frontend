@@ -4,8 +4,9 @@ import { determineOverallTextColor } from '@/helpers/determineOverallTextColor.t
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { useCountry } from '@/hooks/entities/country/useCountry.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
-import CountryImg from '@/shared-ui/CountryImg.tsx';
-import PersonImage from '@/shared-ui/PersonImage.tsx';
+import EntityElement from '@/shared/components/EntityElement.tsx';
+import CountryImg from '@/shared/ui/CountryImg';
+import PersonImage from '@/shared/ui/PersonImage';
 import { ImageEntityType } from '@/types/enums.ts';
 
 type PlayerElementProps = {
@@ -30,10 +31,7 @@ const PlayerElement = ({ player }: PlayerElementProps) => {
   const overallTextColor = determineOverallTextColor(player.overall);
 
   return (
-    <div
-      key={player.id}
-      className='group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-card-hover'
-    >
+    <EntityElement entity={player}>
       {/* Player image */}
       <PersonImage
         personImg={playerImg}
@@ -79,7 +77,7 @@ const PlayerElement = ({ player }: PlayerElementProps) => {
           GLB
         </span>
       </div>
-    </div>
+    </EntityElement>
   );
 };
 
