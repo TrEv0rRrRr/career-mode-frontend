@@ -3,8 +3,8 @@ import type { NationalTeamSummary } from './national-team.ts';
 
 interface ManagerTeam {
   id: number;
-  startDate: Date;
-  endDate: Date | null;
+  startDate: string;
+  endDate: string | null;
 }
 
 export interface ManagerClubResponseDto extends ManagerTeam {
@@ -19,7 +19,7 @@ export interface Manager {
   id: number;
   name: string;
   countryId: number;
-  birthDate: Date;
+  birthDate: string;
 }
 
 export type ManagerSummary = Omit<Manager, 'birthDate'>;
