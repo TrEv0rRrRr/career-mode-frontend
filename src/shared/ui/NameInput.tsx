@@ -10,6 +10,8 @@ const NameInput = <T extends FieldValues>({
   register,
   placeholderEntity,
 }: NameInputProps<T>) => {
+  const finalPlaceholderEntity = `${placeholderEntity.replace('s', '').toLowerCase()}`;
+
   return (
     <div className='relative'>
       <Search
@@ -20,7 +22,7 @@ const NameInput = <T extends FieldValues>({
       <input
         {...register('name' as import('react-hook-form').Path<T>)}
         type='text'
-        placeholder={`Search by ${placeholderEntity} name...`}
+        placeholder={`Search by ${finalPlaceholderEntity} name...`}
         className='h-10 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-sm outline-none transition-colors placeholder:text-muted focus:border-primary'
       />
     </div>
