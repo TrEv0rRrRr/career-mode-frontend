@@ -20,15 +20,17 @@ const CompetitionsList = ({
       isLoading={isLoading}
       isError={isError}
     >
-      {competitions?.map((competition) => (
-        <li
-          key={competition.id}
-          className='cursor-pointer transition-colors hover:bg-elevated'
-        >
-          <CompetitionElement competition={competition} />
-        </li>
-      ))}
-    </EntityList>
+      <ul className='grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3'>
+        {competitions?.map((competition) => (
+          <li
+            key={competition.id}
+            className='min-w-0 cursor-pointer rounded-xl transition-transform duration-200 hover:-translate-y-0.5'
+          >
+            <CompetitionElement competition={competition} />
+          </li>
+        ))}
+      </ul>
+    </EntityList> 
   );
 };
 
