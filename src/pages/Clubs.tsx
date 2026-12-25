@@ -4,7 +4,6 @@ import { useCompetitions } from '@/hooks/entities/competition/useCompetitions.ts
 import EntityPage from '@/shared/pages/EntityPage.tsx';
 import FiltersSection from '@/shared/ui/FiltersSection';
 import NameInput from '@/shared/ui/NameInput';
-import PageHeader from '@/shared/ui/PageHeader';
 import { ResultsSection } from '@/shared/ui/ResultsSection';
 import { CompetitionType } from '@/types/enums.ts';
 import { zodResolver } from '@hookform/resolvers/zod';
