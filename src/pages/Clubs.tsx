@@ -71,7 +71,7 @@ const Clubs = () => {
         className='grid grid-cols-1 gap-3 md:grid-cols-2'
       >
         {/* Name */}
-        <NameInput register={register} placeholderEntity='club' />
+        <NameInput register={register} placeholderEntity={entityName} />
 
         {/* League */}
         <select

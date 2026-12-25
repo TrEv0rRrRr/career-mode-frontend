@@ -12,7 +12,7 @@ const searchSchema = z.object({
   name: z.string(),
 });
 
-type SearchForm = z.infer<typeof searchSchema>;
+export type SearchForm = z.infer<typeof searchSchema>;
 
 const Managers = () => {
   const { data: managers, isLoading, isError } = useManagers();
@@ -45,7 +45,7 @@ const Managers = () => {
         className='grid grid-cols-1'
       >
         {/* Name */}
-        <NameInput register={register} placeholderEntity='manager' />
+        <NameInput register={register} placeholderEntity={entityName} />
       </FiltersSection>
 
       {/* Results */}

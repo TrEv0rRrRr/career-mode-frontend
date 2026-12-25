@@ -120,7 +120,7 @@ const Players = () => {
         reset={reset}
         className='grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3'
       >
-        <NameInput register={register} placeholderEntity='player' />
+        <NameInput register={register} placeholderEntity={entityName} />
 
         <select
           {...register('country')}
