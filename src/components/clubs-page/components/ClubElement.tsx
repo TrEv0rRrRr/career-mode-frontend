@@ -1,6 +1,7 @@
 import type { Club } from '@/entities/club.ts';
 import { useCompetition } from '@/hooks/entities/competition/useCompetition.ts';
 import { useCountry } from '@/hooks/entities/country/useCountry.ts';
+import { useCountryImage } from '@/hooks/entities/image/useCountryImage.ts';
 
 type ClubElementProps = {
   club: Club;
@@ -8,6 +9,9 @@ type ClubElementProps = {
 
 const ClubElement = ({ club }: ClubElementProps) => {
   const { data: country } = useCountry(club.countryId);
+
+  // ! Por ahora, luego se tendrá q usar el otro endpoint para traer todas las imágenes y guardarlas en caché
+  const { data: img } = useCountryImage(club.countryId);
 
   const { data: league } = useCompetition(club.initialLeagueId);
 
@@ -30,8 +34,8 @@ const ClubElement = ({ club }: ClubElementProps) => {
 
         <div className='mt-1 flex items-center gap-2 text-sm text-muted'>
           <img
-            src='/src/images/flags/spain.png'
-            alt=''
+            src={`${img?.url}`}
+            alt={`${country?.name} flag`}
             className='size-4 rounded-full object-cover'
           />
 

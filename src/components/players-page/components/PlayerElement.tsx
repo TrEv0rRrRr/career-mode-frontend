@@ -2,6 +2,7 @@ import type { Player } from '@/entities/player.ts';
 import { capitalizeString } from '@/helpers/capitalizeString.ts';
 import { determineOverallTextColor } from '@/helpers/determineOverallTextColor.ts';
 import { useCountry } from '@/hooks/entities/country/useCountry.ts';
+import { useCountryImage } from '@/hooks/entities/image/useCountryImage.ts';
 
 type PlayerElementProps = {
   player: Player;
@@ -9,6 +10,9 @@ type PlayerElementProps = {
 
 const PlayerElement = ({ player }: PlayerElementProps) => {
   const { data: country } = useCountry(player.countryId);
+
+  // ! Por ahora, luego se tendrá q usar el otro endpoint para traer todas las imágenes y guardarlas en caché
+  const { data: img } = useCountryImage(player.countryId);
 
   const playerPreferredFoot = `${capitalizeString(player.preferredFoot)} foot`;
   const playerHeight = `${player.height} m`;
@@ -33,8 +37,8 @@ const PlayerElement = ({ player }: PlayerElementProps) => {
           <div className='flex items-center gap-2'>
             {/* acá irá la img de la bandera */}
             <img
-              src='/src/images/flags/spain.png'
-              alt=''
+              src={`${img?.url}`}
+              alt={`${country?.name} flag`}
               className='size-4 rounded-full object-cover'
             />
             <span>{country?.name}</span>
