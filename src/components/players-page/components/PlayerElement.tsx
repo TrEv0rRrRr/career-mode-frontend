@@ -5,6 +5,7 @@ import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { useCountry } from '@/hooks/entities/country/useCountry.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
 import CountryImg from '@/shared-ui/CountryImg.tsx';
+import PersonImage from '@/shared-ui/PersonImage.tsx';
 import { ImageEntityType } from '@/types/enums.ts';
 
 type PlayerElementProps = {
@@ -29,23 +30,16 @@ const PlayerElement = ({ player }: PlayerElementProps) => {
   const overallTextColor = determineOverallTextColor(player.overall);
 
   return (
-    <div className='group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-card-hover'>
+    <div
+      key={player.id}
+      className='group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-card-hover'
+    >
       {/* Player image */}
-      <div className='flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1'>
-        {playerImg ? (
-          <img
-            src={playerImg?.url}
-            alt={`${player.name} photo`}
-            className='size-full object-contain'
-          />
-        ) : (
-          <img
-            src='/src/images/placeholders/person.png'
-            alt={`${player.name} photo`}
-            className='size-full object-contain'
-          />
-        )}
-      </div>
+      <PersonImage
+        personImg={playerImg}
+        placeholderImgName='player'
+        entityName={player.name}
+      />
 
       {/* Player information */}
       <div className='min-w-0 flex-1'>
