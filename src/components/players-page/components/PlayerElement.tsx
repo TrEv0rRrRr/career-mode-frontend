@@ -33,11 +33,19 @@ const PlayerElement = ({ player }: PlayerElementProps) => {
     <div className='group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-card-hover'>
       {/* Player image */}
       <div className='flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1'>
-        <img
-          src={playerImg?.url}
-          alt={`${player.name} photo`}
-          className='size-full object-contain'
-        />
+        {playerImg ? (
+          <img
+            src={playerImg?.url}
+            alt={`${player.name} photo`}
+            className='size-full object-contain'
+          />
+        ) : (
+          <img
+            src='/src/images/placeholders/player.png'
+            alt={`${player.name} photo`}
+            className='size-full object-contain'
+          />
+        )}
       </div>
 
       {/* Player information */}
