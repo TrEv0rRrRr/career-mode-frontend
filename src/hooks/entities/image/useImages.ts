@@ -7,5 +7,6 @@ export const useImages = (entityType: ImageEntityType) => {
   return useQuery({
     queryKey: imageKeys.byType(entityType),
     queryFn: () => ImagesService.getImagesByEntityType(entityType),
+    staleTime: 1000 * 60 * 60,
   });
 };
