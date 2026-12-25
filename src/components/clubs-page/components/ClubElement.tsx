@@ -1,7 +1,9 @@
 import type { Club } from '@/entities/club.ts';
 import { useCompetition } from '@/hooks/entities/competition/useCompetition.ts';
 import { useCountry } from '@/hooks/entities/country/useCountry.ts';
-import { useCountryImage } from '@/hooks/entities/image/useCountryImage.ts';
+import { useImages } from '@/hooks/entities/image/useImages.ts';
+import CountryImg from '@/shared-ui/CountryImg.tsx';
+import { ImageEntityType } from '@/types/enums.ts';
 
 type ClubElementProps = {
   club: Club;
@@ -11,7 +13,9 @@ const ClubElement = ({ club }: ClubElementProps) => {
   const { data: country } = useCountry(club.countryId);
 
   // ! Por ahora, luego se tendrá q usar el otro endpoint para traer todas las imágenes y guardarlas en caché
-  const { data: img } = useCountryImage(club.countryId);
+  const { data: imgs } = useImages(ImageEntityType.COUNTRIES);
+
+  const countryImg = imgs?.find(({ entityId }) => entityId === club.countryId);
 
   const { data: league } = useCompetition(club.initialLeagueId);
 
@@ -32,15 +36,11 @@ const ClubElement = ({ club }: ClubElementProps) => {
       <div className='min-w-0 flex-1'>
         <h3 className='truncate font-semibold'>{club.name}</h3>
 
-        <div className='mt-1 flex items-center gap-2 text-sm text-muted'>
-          <img
-            src={`${img?.url}`}
-            alt={`${country?.name} flag`}
-            className='size-4 rounded-full object-cover'
-          />
-
-          <span>{country?.name}</span>
-        </div>
+        <CountryImg
+          countryImg={countryImg}
+          countryName={country?.name}
+          withMarginTop
+        />
       </div>
 
       <div className='hidden items-center gap-8 text-sm text-muted md:flex'>

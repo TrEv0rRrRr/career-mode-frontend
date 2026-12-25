@@ -3,6 +3,7 @@ import { capitalizeString } from '@/helpers/capitalizeString.ts';
 import { determineOverallTextColor } from '@/helpers/determineOverallTextColor.ts';
 import { useCountry } from '@/hooks/entities/country/useCountry.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
+import CountryImg from '@/shared-ui/CountryImg.tsx';
 import { ImageEntityType } from '@/types/enums.ts';
 
 type PlayerElementProps = {
@@ -38,17 +39,7 @@ const PlayerElement = ({ player }: PlayerElementProps) => {
         </h3>
 
         <div className='mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted'>
-          <div className='flex items-center gap-2'>
-            {/* acá irá la img de la bandera */}
-            {countryImg && (
-              <img
-                src={countryImg.url}
-                alt={`${country?.name ?? 'Country'} flag`}
-                className='size-4 rounded-full object-cover'
-              />
-            )}
-            <span>{country?.name}</span>
-          </div>
+          <CountryImg countryImg={countryImg} countryName={country?.name} />
 
           <span className='text-border'>·</span>
 
