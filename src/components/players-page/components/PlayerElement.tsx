@@ -1,6 +1,7 @@
 import type { Player } from '@/entities/player.ts';
 import { capitalizeString } from '@/helpers/capitalizeString.ts';
 import { determineOverallTextColor } from '@/helpers/determineOverallTextColor.ts';
+import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { useCountry } from '@/hooks/entities/country/useCountry.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
 import CountryImg from '@/shared-ui/CountryImg.tsx';
@@ -17,11 +18,9 @@ const PlayerElement = ({ player }: PlayerElementProps) => {
 
   const { data: countryImgs } = useImages(ImageEntityType.COUNTRIES);
 
-  const countryImg = countryImgs?.find(
-    ({ entityId }) => entityId === player.countryId,
-  );
+  const countryImg = getEntityImage(countryImgs, player.countryId);
 
-  const playerImg = playerImgs?.find(({ entityId }) => entityId === player.id);
+  const playerImg = getEntityImage(playerImgs, player.id);
 
   const playerPreferredFoot = `${capitalizeString(player.preferredFoot)} foot`;
   const playerHeight = `${player.height} m`;

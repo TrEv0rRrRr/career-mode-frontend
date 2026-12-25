@@ -1,4 +1,5 @@
 import type { Club } from '@/entities/club.ts';
+import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { useCompetition } from '@/hooks/entities/competition/useCompetition.ts';
 import { useCountry } from '@/hooks/entities/country/useCountry.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
@@ -16,11 +17,9 @@ const ClubElement = ({ club }: ClubElementProps) => {
 
   const { data: clubImgs } = useImages(ImageEntityType.CLUBS);
 
-  const countryImg = countryImgs?.find(
-    ({ entityId }) => entityId === club.countryId,
-  );
+  const countryImg = getEntityImage(countryImgs, club.countryId);
 
-  const clubImg = clubImgs?.find(({ entityId }) => entityId === club.id);
+  const clubImg = getEntityImage(clubImgs, club.id);
 
   const { data: league } = useCompetition(club.initialLeagueId);
 
