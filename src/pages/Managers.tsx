@@ -56,6 +56,7 @@ const Managers = () => {
         isError={isError}
       >
         <ManagersList
+          entityName={entityName}
           managers={filteredManagers}
           isLoading={isLoading}
           isError={isError}

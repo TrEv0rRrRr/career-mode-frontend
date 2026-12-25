@@ -1,17 +1,21 @@
 import type { Manager } from '@/entities/manager.ts';
 import EntityList from '@/shared/components/EntityList.tsx';
+import type { EntityListProps } from '@/types/entity.ts';
 import { ManagerElement } from './ManagerElement.tsx';
 
-interface ManagersListProps {
+type ManagersListProps = EntityListProps & {
   managers: Manager[] | undefined;
-  isLoading: boolean;
-  isError: boolean;
-}
+};
 
-const ManagersList = ({ managers, isLoading, isError }: ManagersListProps) => {
+const ManagersList = ({
+  managers,
+  isLoading,
+  isError,
+  entityName,
+}: ManagersListProps) => {
   return (
     <EntityList
-      entityName='managers'
+      entityName={entityName}
       entityArr={managers}
       isLoading={isLoading}
       isError={isError}
