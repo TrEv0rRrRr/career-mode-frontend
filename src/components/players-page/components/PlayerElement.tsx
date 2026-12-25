@@ -2,7 +2,7 @@ import type { Player } from '@/entities/player.ts';
 import { capitalizeString } from '@/helpers/capitalizeString.ts';
 import { determineOverallTextColor } from '@/helpers/determineOverallTextColor.ts';
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
-import { useCountry } from '@/hooks/entities/country/useCountry.ts';
+import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
 import EntityElement from '@/shared/components/EntityElement.tsx';
 import CountryImg from '@/shared/ui/CountryImg';
@@ -14,7 +14,11 @@ type PlayerElementProps = {
 };
 
 const PlayerElement = ({ player }: PlayerElementProps) => {
-  const { data: country } = useCountry(player.countryId);
+  const { data: countriesData } = useCountries();
+
+  const countries = new Map<number, string>(
+    countriesData?.map((c) => [c.id, c.name]),
+  );
 
   const { data: playerImgs } = useImages(ImageEntityType.PLAYERS);
 
@@ -29,6 +33,8 @@ const PlayerElement = ({ player }: PlayerElementProps) => {
   const playerWeight = `${player.weight} kg`;
 
   const overallTextColor = determineOverallTextColor(player.overall);
+
+  const country = countries.get(player.countryId);
 
   return (
     <EntityElement entity={player}>
@@ -46,7 +52,7 @@ const PlayerElement = ({ player }: PlayerElementProps) => {
         </h3>
 
         <div className='mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted'>
-          <CountryImg countryImg={countryImg} countryName={country?.name} />
+          <CountryImg countryImg={countryImg} countryName={country} />
 
           <span className='size-1 rounded-full bg-border' />
 
