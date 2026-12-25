@@ -12,10 +12,15 @@ type ClubElementProps = {
 const ClubElement = ({ club }: ClubElementProps) => {
   const { data: country } = useCountry(club.countryId);
 
-  // ! Por ahora, luego se tendrá q usar el otro endpoint para traer todas las imágenes y guardarlas en caché
-  const { data: imgs } = useImages(ImageEntityType.COUNTRIES);
+  const { data: countryImgs } = useImages(ImageEntityType.COUNTRIES);
 
-  const countryImg = imgs?.find(({ entityId }) => entityId === club.countryId);
+  const { data: clubImgs } = useImages(ImageEntityType.CLUBS);
+
+  const countryImg = countryImgs?.find(
+    ({ entityId }) => entityId === club.countryId,
+  );
+
+  const clubImg = clubImgs?.find(({ entityId }) => entityId === club.id);
 
   const { data: league } = useCompetition(club.initialLeagueId);
 
@@ -30,7 +35,11 @@ const ClubElement = ({ club }: ClubElementProps) => {
         }
         className='flex size-16 shrink-0 items-center justify-center rounded-lg bg-linear-to-b from-(--fromColor) to-(--toColor) p-2'
       >
-        {/* acá irá la img del club */}
+        <img
+          src={clubImg?.url}
+          alt={`${club.name} logo`}
+          className='size-full object-contain'
+        />
       </div>
 
       <div className='min-w-0 flex-1'>
