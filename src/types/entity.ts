@@ -1,0 +1,13 @@
+import type { Club } from '@/entities/club.ts';
+import type { Competition } from '@/entities/competitions/competition.ts';
+import type { Manager } from '@/entities/manager.ts';
+import type { Player } from '@/entities/player.ts';
+
+export type Entity = Player | Club | Competition | Manager;
+
+export type EntityArr =
+  | Player[]
+  | Club[]
+  | Competition[]
+  | Manager[]
+  | undefined;
