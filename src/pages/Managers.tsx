@@ -1,5 +1,12 @@
+import ManagersList from '@/components/managers-page/components/ManagersList.tsx';
+import { useManagers } from '@/hooks/entities/manager/useManagers.ts';
+
 const Managers = () => {
-  return <h2 className='text-2xl font-semibold'>Managers</h2>;
+  const { data: managers, isLoading, isError } = useManagers();
+
+  return (
+    <ManagersList managers={managers} isLoading={isLoading} isError={isError} />
+  );
 };
 
 export default Managers;
