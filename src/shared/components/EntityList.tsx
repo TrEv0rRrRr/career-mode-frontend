@@ -36,13 +36,7 @@ const EntityList = ({
       </div>
     );
 
-  return (
-    <section>
-      <ul className='flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface'>
-        {children}
-      </ul>
-    </section>
-  );
+  return <section>{children}</section>;
 };
 
 export default EntityList;
