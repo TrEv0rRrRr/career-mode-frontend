@@ -1,10 +1,32 @@
 import PlayersList from '@/components/players-page/components/PlayersList.tsx';
 import { usePlayers } from '@/hooks/entities/player/usePlayers.ts';
+import type { PreferredFoot } from '@/types/enums.ts';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Search } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import ClearFilters from './ui/ClearFilters.tsx';
+
+type PlayerFilters = {
+  name: string;
+  country: string;
+  preferredFoot: PreferredFoot | '';
+  overall: {
+    order: 'asc' | 'desc' | 'range' | '';
+    min: number | undefined;
+    max: number | undefined;
+  };
+  weight: {
+    order: 'asc' | 'desc' | 'range' | '';
+    min: number | undefined;
+    max: number | undefined;
+  };
+  height: {
+    order: 'asc' | 'desc' | 'range' | '';
+    min: number | undefined;
+    max: number | undefined;
+  };
+};
 
 const searchSchema = z.object({
   name: z.string(),
@@ -55,7 +77,7 @@ const Players = () => {
           <input
             {...register('name')}
             type='text'
-            placeholder='Search by club name...'
+            placeholder='Search by player name...'
             className='h-10 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-sm outline-none transition-colors placeholder:text-muted focus:border-primary'
           />
         </div>
@@ -63,7 +85,7 @@ const Players = () => {
 
       <div className='flex flex-col gap-4'>
         <div className='flex items-center justify-between'>
-          <h2 className='text-lg font-semibold'>All Clubs</h2>
+          <h2 className='text-lg font-semibold'>All Players</h2>
 
           {!isLoading && !isError && (
             <span className='rounded-full bg-elevated px-2.5 py-1 text-xs font-medium text-muted'>
