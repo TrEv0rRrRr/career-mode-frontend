@@ -20,14 +20,16 @@ const ManagersList = ({
       isLoading={isLoading}
       isError={isError}
     >
-      {managers?.map((manager) => (
-        <li
-          key={manager.id}
-          className='cursor-pointer transition-colors hover:bg-elevated'
-        >
-          <ManagerElement manager={manager} />
-        </li>
-      ))}
+      <ul className='flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface'>
+        {managers?.map((manager) => (
+          <li
+            key={manager.id}
+            className='cursor-pointer transition-colors hover:bg-elevated'
+          >
+            <ManagerElement manager={manager} />
+          </li>
+        ))}
+      </ul>
     </EntityList>
   );
 };
