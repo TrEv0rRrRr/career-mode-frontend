@@ -11,3 +11,9 @@ export type EntityArr =
   | Competition[]
   | Manager[]
   | undefined;
+
+export type EntityListProps = {
+  isLoading: boolean;
+  isError: boolean;
+  entityName: string;
+};
