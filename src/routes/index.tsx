@@ -12,11 +12,18 @@ import Players from '@/pages/Players.tsx';
 import Register from '@/pages/Register.tsx';
 import Settings from '@/pages/Settings.tsx';
 import Transfers from '@/pages/Transfers.tsx';
+import ErrorPage from '@/shared/components/ErrorPage.tsx';
 import { Route, Routes } from 'react-router';
 import { MainLayout } from '../layouts/MainLayout';
 
 function NotFoundPage() {
-  return <h2 className='text-2xl font-semibold'>404 - Not Found</h2>;
+  return (
+    <ErrorPage
+      statusCode={404}
+      title='Page not found'
+      description='The page you are looking for does not exist or was moved.'
+    />
+  );
 }
 
 export function AppRoutes() {
