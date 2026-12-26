@@ -2,6 +2,7 @@ import Calendar from '@/pages/Calendar.tsx';
 import Clubs from '@/pages/Clubs.tsx';
 import Competitions from '@/pages/Competitions.tsx';
 import Dashboard from '@/pages/Dashboard.tsx';
+import ForgotPassword from '@/pages/ForgotPassword.tsx';
 import Login from '@/pages/Login.tsx';
 import Managers from '@/pages/Managers.tsx';
 import Players from '@/pages/Players.tsx';
@@ -32,7 +33,7 @@ export function AppRoutes() {
 
         <Route path='/login' element={<Login />} />
         <Route path='/register' element={<Register />} />
-        <Route path='/forgot-password' element={<NotFoundPage />} />
+        <Route path='/forgot-password' element={<ForgotPassword />} />
 
         <Route path='*' element={<NotFoundPage />} />
       </Routes>
