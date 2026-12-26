@@ -2,7 +2,7 @@ import CompetitionsList from '@/components/competitions-page/components/Competit
 import { useCompetitions } from '@/hooks/entities/competition/useCompetitions.ts';
 import EntityPage from '@/shared/pages/EntityPage.tsx';
 import FiltersSection from '@/shared/ui/FiltersSection.tsx';
-import NameInput from '@/shared/ui/NameInput.tsx';
+import NameInput from '@/shared/ui/inputs/NameInput';
 import { ResultsSection } from '@/shared/ui/ResultsSection.tsx';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
