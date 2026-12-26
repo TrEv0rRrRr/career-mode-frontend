@@ -1,5 +1,6 @@
 import type { EntityArr } from '@/types/entity';
 import type { ReactNode } from 'react';
+import Loading from './Loading.tsx';
 
 interface EntityListProps {
   entityName: string;
@@ -16,7 +17,7 @@ const EntityList = ({
   isError,
   children,
 }: EntityListProps) => {
-  if (isLoading) return <p>Loading...</p>;
+  if (isLoading) return <Loading />;
 
   if (isError) {
     return (
