@@ -5,8 +5,10 @@ import {
   type RegisterFormData,
 } from '@/schemas/auth.schema.ts';
 import type { RegisterLoginDto } from '@/services/dto/auth/login-register.dto.ts';
+import EmailInput from '@/shared/ui/inputs/EmailInput.tsx';
+import PasswordInput from '@/shared/ui/inputs/PasswordInput.tsx';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
+import { Lock } from 'lucide-react';
 import { useState } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { Link } from 'react-router';
@@ -70,20 +72,7 @@ const Register = () => {
               Email
             </label>
 
-            <div className='relative'>
-              <Mail
-                size={18}
-                className='pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted'
-              />
-              <input
-                id='email'
-                {...register('email')}
-                type='email'
-                autoComplete='email'
-                placeholder='email@gmail.com'
-                className='h-12 w-full rounded-xl border border-border bg-background pl-11 pr-4 text-sm outline-none transition-colors placeholder:text-muted focus:border-primary'
-              />
-            </div>
+            <EmailInput register={register} />
 
             {errors.email && (
               <p className='text-xs text-red-500'>{errors.email.message}</p>
@@ -98,31 +87,14 @@ const Register = () => {
               Password
             </label>
 
-            <div className='relative'>
-              <Lock
-                size={18}
-                className='pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted'
-              />
-              <input
-                id='password'
-                {...register('password')}
-                type={isPasswordVisible ? 'text' : 'password'}
-                autoComplete='new-password'
-                placeholder='Enter your password'
-                className='h-12 w-full rounded-xl border border-border bg-background pl-11 pr-12 text-sm outline-none transition-colors placeholder:text-muted focus:border-primary'
-              />
-
-              <button
-                type='button'
-                onClick={() => setIsPasswordVisible((prev) => !prev)}
-                aria-label={
-                  isPasswordVisible ? 'Hide password' : 'Show password'
-                }
-                className='absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted transition-colors hover:text-foreground'
-              >
-                {isPasswordVisible ? <EyeOff size={20} /> : <Eye size={20} />}
-              </button>
-            </div>
+            <PasswordInput
+              id='password'
+              register={register}
+              handleClick={() => setIsPasswordVisible((prev) => !prev)}
+              isPasswordVisible={isPasswordVisible}
+              autoComplete='new-password'
+              placeholder='Enter your password'
+            />
 
             {errors.password && (
               <p className='text-xs text-red-500'>{errors.password.message}</p>
@@ -137,35 +109,14 @@ const Register = () => {
               Confirm password
             </label>
 
-            <div className='relative'>
-              <Lock
-                size={18}
-                className='pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted'
-              />
-              <input
-                id='confirmPassword'
-                {...register('confirmPassword')}
-                type={isConfirmPasswordVisible ? 'text' : 'password'}
-                autoComplete='new-password'
-                placeholder='Confirm your password'
-                className='h-12 w-full rounded-xl border border-border bg-background pl-11 pr-12 text-sm outline-none transition-colors placeholder:text-muted focus:border-primary'
-              />
-
-              <button
-                type='button'
-                onClick={() => setIsConfirmPasswordVisible((prev) => !prev)}
-                aria-label={
-                  isConfirmPasswordVisible ? 'Hide password' : 'Show password'
-                }
-                className='absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted transition-colors hover:text-foreground'
-              >
-                {isConfirmPasswordVisible ? (
-                  <EyeOff size={20} />
-                ) : (
-                  <Eye size={20} />
-                )}
-              </button>
-            </div>
+            <PasswordInput
+              id='confirmPassword'
+              register={register}
+              handleClick={() => setIsConfirmPasswordVisible((prev) => !prev)}
+              isPasswordVisible={isConfirmPasswordVisible}
+              autoComplete='new-password'
+              placeholder='Confirm your password'
+            />
 
             {errors.confirmPassword && (
               <p className='text-xs text-red-500'>
