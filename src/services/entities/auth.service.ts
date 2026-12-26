@@ -17,13 +17,13 @@ export class AuthService {
     return data;
   }
 
-  static async forgotPassword(email: string) {
+  static async forgotPassword(email: string): Promise<void> {
     const { data } = await api.post<void>(`/auth/forgot-password/${email}`);
 
     return data;
   }
 
-  static async resetPassword(body: ResetPasswordDto) {
+  static async resetPassword(body: ResetPasswordDto): Promise<void> {
     const { data } = await api.post<void>('/auth/reset-password', body);
 
     return data;
