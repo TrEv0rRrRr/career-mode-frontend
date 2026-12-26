@@ -40,7 +40,11 @@ const PasswordInput = <T extends FieldValues>({
           aria-label={isPasswordVisible ? 'Hide password' : 'Show password'}
           className='absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted transition-colors hover:text-foreground'
         >
-          {isPasswordVisible ? <EyeOff size={20} /> : <Eye size={20} />}
+          {isPasswordVisible ? (
+            <EyeOff size={20} className='cursor-pointer' />
+          ) : (
+            <Eye size={20} className='cursor-pointer' />
+          )}
         </button>
       </div>
     </>
