@@ -10,7 +10,7 @@ const EntityElement = ({ entity, children }: EntityElementProps) => {
   return (
     <div
       key={entity.id}
-      className='group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-card-hover'
+      className='group flex items-center gap-4 border border-border bg-card p-4 transition-colors hover:bg-card-hover'
     >
       {children}
     </div>
