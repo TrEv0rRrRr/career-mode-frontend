@@ -1,5 +1,5 @@
 const Preferences = () => {
-  return <>Preferences</>;
+  return <div>Preferences</div>;
 };
 
 export default Preferences;
