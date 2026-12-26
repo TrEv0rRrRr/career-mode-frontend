@@ -10,4 +10,10 @@ export class ImagesService {
 
     return data;
   }
+
+  static async getClubImage(clubId: number | undefined) {
+    const { data } = await api.get<Image>(`/images/clubs/${clubId}'`);
+
+    return data;
+  }
 }
