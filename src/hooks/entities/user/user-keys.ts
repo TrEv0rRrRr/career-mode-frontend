@@ -1,5 +1,5 @@
 export const userKeys = {
   all: ['users'] as const,
 
-  byEmail: (email: string) => [...userKeys.all, email] as const,
+  byEmail: (email: string | undefined) => [...userKeys.all, email] as const,
 };
