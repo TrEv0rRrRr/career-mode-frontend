@@ -1,8 +1,9 @@
+import type { AuthUserSummary } from '@/entities/user.ts';
 import type { RegisterLoginDto } from '@/services/dto/auth/login-register.dto.ts';
 import { createContext } from 'react';
 
 export type AuthContextProps = {
-  userId: number | undefined;
+  user: AuthUserSummary;
   token: string | null;
   isLoading: boolean;
   register: (data: RegisterLoginDto) => void;

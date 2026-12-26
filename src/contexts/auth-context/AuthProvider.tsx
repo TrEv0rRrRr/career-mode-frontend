@@ -1,3 +1,4 @@
+import type { AuthUserSummary } from '@/entities/user.ts';
 import { useForgotPassword } from '@/hooks/auth/useForgotPassword.ts';
 import { useLogin } from '@/hooks/auth/useLogin.ts';
 import { useRegister } from '@/hooks/auth/useRegister.ts';
@@ -18,10 +19,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const { mutate: registerMutate, isPending: isRegisterLoading } =
     useRegister();
 
-  const {
-    mutate: forgotPasswordMutate,
-    isPending: isForgotPasswordLoading,
-  } = useForgotPassword();
+  const { mutate: forgotPasswordMutate, isPending: isForgotPasswordLoading } =
+    useForgotPassword();
 
   const register = (data: RegisterLoginDto) => {
     registerMutate(data);
@@ -47,15 +46,20 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     forgotPasswordMutate(email);
   };
 
+  const user: AuthUserSummary = {
+    id: authUser?.user.id,
+    email: authUser?.user.email,
+    role: authUser?.user.role,
+  };
+
   const value = {
-    userId: authUser?.user.id,
+    user,
     token,
     register,
     login,
     forgotPassword,
     logout,
-    isLoading:
-      isLoginLoading || isRegisterLoading || isForgotPasswordLoading,
+    isLoading: isLoginLoading || isRegisterLoading || isForgotPasswordLoading,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
