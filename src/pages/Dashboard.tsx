@@ -3,7 +3,7 @@ import DashboardMatches from '@/components/dashboard/components/DashboardMatches
 import SeasonOverview from '@/components/dashboard/components/SeasonOverview.tsx';
 import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
 import { MatchStatus } from '@/types/enums.ts';
-import Login from './Login.tsx';
+import { Shield } from 'lucide-react';
 
 const Dashboard = () => {
   const { career } = useCareerContext();
@@ -11,19 +11,17 @@ const Dashboard = () => {
   const selectedClubId = career?.clubId;
 
   if (!selectedClubId) {
-    // return (
-    //   <div className='flex min-h-[60vh] items-center justify-center'>
-    //     <div className='text-center'>
-    //       <Shield size={32} className='mx-auto mb-3 text-muted' />
-    //       <h2 className='font-semibold'>No club selected</h2>
-    //       <p className='mt-1 text-sm text-muted'>
-    //         Select a club to view your dashboard.
-    //       </p>
-    //     </div>
-    //   </div>
-    // );
-
-    return <Login />;
+    return (
+      <div className='flex min-h-[60vh] items-center justify-center'>
+        <div className='text-center'>
+          <Shield size={32} className='mx-auto mb-3 text-muted' />
+          <h2 className='font-semibold'>No club selected</h2>
+          <p className='mt-1 text-sm text-muted'>
+            Select a club to view your dashboard.
+          </p>
+        </div>
+      </div>
+    );
   }
 
   return (
