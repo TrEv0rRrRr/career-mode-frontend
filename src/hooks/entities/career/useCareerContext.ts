@@ -6,8 +6,9 @@ import { useContext } from 'react';
 
 export const useCareerContext = (): CareerContextProps => {
   const context = useContext(CareerContext);
-  if (!context) throw new Error('useTasks must be used within a TasksProvider');
-  
+  if (!context)
+    throw new Error('useCareerContext must be used within a CareerProvider');
+
   return context;
 };
 
