@@ -1,4 +1,5 @@
 import type { UserRole } from '@/types/enums.ts';
+import type { Optional } from '@/types/optional.ts';
 
 export interface User {
   id: number;
@@ -14,3 +15,5 @@ export interface AuthUser {
   createdAt: string;
   role: UserRole;
 }
+
+export type AuthUserSummary = Optional<Omit<AuthUser, 'createdAt'>>;
