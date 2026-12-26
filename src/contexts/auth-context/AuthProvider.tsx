@@ -14,7 +14,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const [authUser, setAuthUser] = useState<LoginResponse | null>(null);
 
-  const { mutate: loginMutate, isPending: isLoginLoading } = useLogin();
+  const { mutateAsync: loginMutate, isPending: isLoginLoading } = useLogin();
 
   const { mutate: registerMutate, isPending: isRegisterLoading } =
     useRegister();
@@ -26,14 +26,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     registerMutate(data);
   };
 
-  const login = (data: RegisterLoginDto) => {
-    loginMutate(data, {
-      onSuccess: (response) => {
-        setToken(response.accessToken);
-        setAuthUser(response);
-        localStorage.setItem('token', response.accessToken);
-      },
-    });
+  const login = async (data: RegisterLoginDto) => {
+    const response = await loginMutate(data);
+    setToken(response.accessToken);
+    setAuthUser(response);
+    localStorage.setItem('token', response.accessToken);
   };
 
   const logout = () => {

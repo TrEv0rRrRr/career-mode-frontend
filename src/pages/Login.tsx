@@ -5,12 +5,14 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import { useState } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 
 const Login = () => {
   const [isPasswordVisible, setIsPasswordVisible] = useState<boolean>(false);
+  const [loginError, setLoginError] = useState<string | null>(null);
 
-  const { login } = useAuthContext();
+  const { login, isLoading } = useAuthContext();
+  const navigate = useNavigate();
 
   const {
     register,
@@ -33,9 +35,18 @@ const Login = () => {
   }) => {
     const data: RegisterLoginDto = { email, password };
 
-    await login(data);
-
-    reset();
+    setLoginError(null);
+    try {
+      await login(data);
+      reset();
+      navigate('/', { replace: true });
+    } catch (error) {
+      setLoginError(
+        error instanceof Error
+          ? error.message
+          : 'Unable to log in. Please check your credentials and try again.',
+      );
+    }
   };
 
   return (
@@ -130,11 +141,18 @@ const Login = () => {
             )}
           </div>
 
+          {loginError && (
+            <p role='alert' className='text-sm text-red-500'>
+              {loginError}
+            </p>
+          )}
+
           <button
             type='submit'
+            disabled={isLoading}
             className='mt-2 flex h-12 cursor-pointer items-center justify-center rounded-xl bg-primary font-semibold text-primary-foreground transition-all hover:brightness-110 active:scale-[0.98]'
           >
-            Login
+            {isLoading ? 'Logging in...' : 'Login'}
           </button>
         </form>
 

@@ -7,7 +7,7 @@ export type AuthContextProps = {
   token: string | null;
   isLoading: boolean;
   register: (data: RegisterLoginDto) => void;
-  login: (data: RegisterLoginDto) => void;
+  login: (data: RegisterLoginDto) => Promise<void>;
   forgotPassword: (email: string) => void;
   logout: () => void;
 };
