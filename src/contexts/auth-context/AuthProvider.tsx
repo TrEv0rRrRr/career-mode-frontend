@@ -1,6 +1,6 @@
 import { useLogin } from '@/hooks/auth/useLogin.ts';
-import { useUser } from '@/hooks/entities/user/useUser.ts';
 import type { RegisterLoginDto } from '@/services/dto/auth/login-register.dto.ts';
+import type { LoginResponse } from '@/services/dto/auth/login-response.dto.ts';
 import { useState, type ReactNode } from 'react';
 import { AuthContext } from './AuthContext.tsx';
 
@@ -9,17 +9,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     localStorage.getItem('token'),
   );
 
-  const [userEmail, setUserEmail] = useState<string | undefined>(undefined);
+  const [authUser, setAuthUser] = useState<LoginResponse | null>(null);
 
   const { mutate } = useLogin();
-
-  const { data: user } = useUser(userEmail);
 
   const login = (data: RegisterLoginDto) => {
     mutate(data, {
       onSuccess: (response) => {
         setToken(response.accessToken);
-        setUserEmail(response.user.email);
+        setAuthUser(response);
         localStorage.setItem('token', response.accessToken);
       },
     });
@@ -31,7 +29,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const value = {
-    userId: user?.id,
+    userId: authUser?.user.id,
     token,
     login,
     logout,
