@@ -1,3 +1,4 @@
+import { useForgotPassword } from '@/hooks/auth/useForgotPassword.ts';
 import { useLogin } from '@/hooks/auth/useLogin.ts';
 import { useRegister } from '@/hooks/auth/useRegister.ts';
 import type { RegisterLoginDto } from '@/services/dto/auth/login-register.dto.ts';
@@ -15,6 +16,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const { mutate: loginMutate } = useLogin();
 
   const { mutate: registerMutate } = useRegister();
+
+  const { mutate: forgotPasswordMutate } = useForgotPassword();
 
   const register = (data: RegisterLoginDto) => {
     registerMutate(data);
@@ -35,11 +38,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     localStorage.removeItem('token');
   };
 
+  const forgotPassword = (email: string) => {
+    forgotPasswordMutate(email);
+  };
+
   const value = {
     userId: authUser?.user.id,
     token,
     register,
     login,
+    forgotPassword,
     logout,
   };
 
