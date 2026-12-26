@@ -2,8 +2,10 @@ import Calendar from '@/pages/Calendar.tsx';
 import Clubs from '@/pages/Clubs.tsx';
 import Competitions from '@/pages/Competitions.tsx';
 import Dashboard from '@/pages/Dashboard.tsx';
+import Login from '@/pages/Login.tsx';
 import Managers from '@/pages/Managers.tsx';
 import Players from '@/pages/Players.tsx';
+import Register from '@/pages/Register.tsx';
 import Settings from '@/pages/Settings.tsx';
 import Transfers from '@/pages/Transfers.tsx';
 import { BrowserRouter, Route, Routes } from 'react-router';
@@ -27,6 +29,10 @@ export function AppRoutes() {
           <Route path='/transfers' element={<Transfers />} />
           <Route path='/settings' element={<Settings />} />
         </Route>
+
+        <Route path='/login' element={<Login />} />
+        <Route path='/register' element={<Register />} />
+        <Route path='/forgot-password' element={<NotFoundPage />} />
 
         <Route path='*' element={<NotFoundPage />} />
       </Routes>
