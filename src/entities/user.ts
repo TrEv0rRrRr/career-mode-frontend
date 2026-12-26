@@ -7,3 +7,9 @@ export interface User {
   role: UserRole;
   createdAt: string;
 }
+
+export interface AuthUser {
+  email: string;
+  createdAt: string;
+  role: UserRole;
+}
