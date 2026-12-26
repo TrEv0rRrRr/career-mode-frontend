@@ -9,6 +9,7 @@ export interface User {
 }
 
 export interface AuthUser {
+  id: number;
   email: string;
   createdAt: string;
   role: UserRole;
