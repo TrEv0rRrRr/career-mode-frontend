@@ -1,7 +1,7 @@
 import type { ClubSummary } from './club.ts';
 import type { NationalTeamSummary } from './national-team.ts';
 
-export interface StadiumResponseDto {
+export interface Stadium {
   id: number;
   name: string;
   countryId: number;
@@ -12,6 +12,6 @@ export interface StadiumResponseDto {
 }
 
 export type StadiumSummary = Omit<
-  StadiumResponseDto,
+  Stadium,
   'capacity' | 'openingDate' | 'homeClub' | 'homeNationalTeam'
 >;
