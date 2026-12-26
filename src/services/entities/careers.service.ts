@@ -17,4 +17,9 @@ export class CareersService {
     const { data } = await api.post<Career>('/careers', body);
     return data;
   }
+
+  static async completeCareer(careerId: number) {
+    const { data } = await api.patch<void>(`/careers/${careerId}/complete`);
+    return data;
+  }
 }
