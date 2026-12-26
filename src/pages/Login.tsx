@@ -1,8 +1,9 @@
 import useAuthContext from '@/hooks/auth/useAuthContext.ts';
 import { loginSchema, type LoginFormData } from '@/schemas/auth.schema.ts';
 import type { RegisterLoginDto } from '@/services/dto/auth/login-register.dto.ts';
-import EmailInput from '@/shared/ui/inputs/EmailInput.tsx';
-import PasswordInput from '@/shared/ui/inputs/PasswordInput.tsx';
+import EmailInput from '@/shared/ui/form-ui/inputs/EmailInput';
+import PasswordInput from '@/shared/ui/form-ui/inputs/PasswordInput';
+import SubmitButton from '@/shared/ui/form-ui/SubmitButton.tsx';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Lock } from 'lucide-react';
 import { useState } from 'react';
@@ -119,13 +120,11 @@ const Login = () => {
             </p>
           )}
 
-          <button
-            type='submit'
-            disabled={isLoading}
-            className='mt-2 flex h-12 cursor-pointer items-center justify-center rounded-xl bg-primary font-semibold text-primary-foreground transition-all hover:brightness-110 active:scale-[0.98]'
-          >
-            {isLoading ? 'Logging in...' : 'Login'}
-          </button>
+          <SubmitButton
+            isLoading={isLoading}
+            loadingMsg='Logging in...'
+            defaultMsg='Login'
+          />
         </form>
 
         <div className='mt-7 border-t border-border pt-5 text-center text-sm text-muted'>
