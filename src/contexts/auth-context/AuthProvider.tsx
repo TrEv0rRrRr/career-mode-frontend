@@ -1,4 +1,5 @@
 import { useLogin } from '@/hooks/auth/useLogin.ts';
+import { useRegister } from '@/hooks/auth/useRegister.ts';
 import type { RegisterLoginDto } from '@/services/dto/auth/login-register.dto.ts';
 import type { LoginResponse } from '@/services/dto/auth/login-response.dto.ts';
 import { useState, type ReactNode } from 'react';
@@ -11,10 +12,16 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const [authUser, setAuthUser] = useState<LoginResponse | null>(null);
 
-  const { mutate } = useLogin();
+  const { mutate: loginMutate } = useLogin();
+
+  const { mutate: registerMutate } = useRegister();
+
+  const register = (data: RegisterLoginDto) => {
+    registerMutate(data);
+  };
 
   const login = (data: RegisterLoginDto) => {
-    mutate(data, {
+    loginMutate(data, {
       onSuccess: (response) => {
         setToken(response.accessToken);
         setAuthUser(response);
@@ -31,6 +38,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const value = {
     userId: authUser?.user.id,
     token,
+    register,
     login,
     logout,
   };
