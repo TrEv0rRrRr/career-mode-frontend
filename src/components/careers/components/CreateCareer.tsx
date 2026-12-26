@@ -31,7 +31,8 @@ const CreateCareer = () => {
 
   const { data: clubs = [], isLoading: isClubsLoading } = useClubs();
   const { data: images = [] } = useImages(ImageEntityType.CLUBS);
-  const { mutate: createCareer, isPending } = useCreateCareer();
+  const { mutate: createCareer, isPending, isError, error } =
+    useCreateCareer();
 
   const {
     register,
@@ -234,6 +235,14 @@ const CreateCareer = () => {
             {isPending ? 'Creating career...' : 'Create career'}
           </button>
         </div>
+
+        {isError && (
+          <p role='alert' className='mt-4 text-right text-sm text-danger'>
+            {error instanceof Error
+              ? error.message
+              : 'Could not create the career. Please try again.'}
+          </p>
+        )}
       </form>
     </main>
   );
