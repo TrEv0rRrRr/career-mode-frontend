@@ -1,11 +1,14 @@
+import { AuthProvider } from './contexts/auth-context/AuthProvider.tsx';
 import { CareerProvider } from './contexts/career-context/CareerProvider.tsx';
 import { AppRoutes } from './routes';
 
 function App() {
   return (
-    <CareerProvider>
-      <AppRoutes />
-    </CareerProvider>
+    <AuthProvider>
+      <CareerProvider>
+        <AppRoutes />
+      </CareerProvider>
+    </AuthProvider>
   );
 }
 
