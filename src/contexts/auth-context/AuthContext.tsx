@@ -4,6 +4,7 @@ import { createContext } from 'react';
 export type AuthContextProps = {
   userId: number | undefined;
   token: string | null;
+  isLoading: boolean;
   register: (data: RegisterLoginDto) => void;
   login: (data: RegisterLoginDto) => void;
   forgotPassword: (email: string) => void;
