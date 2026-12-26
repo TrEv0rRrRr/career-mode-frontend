@@ -2,7 +2,7 @@ import ManagersList from '@/components/managers-page/components/ManagersList.tsx
 import { useManagers } from '@/hooks/entities/manager/useManagers.ts';
 import EntityPage from '@/shared/pages/EntityPage.tsx';
 import FiltersSection from '@/shared/ui/FiltersSection';
-import NameInput from '@/shared/ui/inputs/NameInput';
+import NameInput from '@/shared/ui/form-ui/inputs/NameInput';
 import { ResultsSection } from '@/shared/ui/ResultsSection';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';

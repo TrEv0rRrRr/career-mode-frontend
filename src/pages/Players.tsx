@@ -3,7 +3,7 @@ import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { usePlayers } from '@/hooks/entities/player/usePlayers.ts';
 import EntityPage from '@/shared/pages/EntityPage.tsx';
 import FiltersSection from '@/shared/ui/FiltersSection';
-import NameInput from '@/shared/ui/inputs/NameInput';
+import NameInput from '@/shared/ui/form-ui/inputs/NameInput';
 import { ResultsSection } from '@/shared/ui/ResultsSection';
 import { PreferredFoot } from '@/types/enums.ts';
 import { useForm } from 'react-hook-form';
