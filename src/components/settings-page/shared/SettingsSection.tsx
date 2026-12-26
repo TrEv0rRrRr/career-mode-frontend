@@ -54,7 +54,7 @@ const SettingsSection = ({
           isExpanded ? 'mt-5 grid-rows-[1fr]' : 'mt-0 grid-rows-[0fr]'
         }`}
       >
-        {children}
+        <div className='min-h-0 overflow-hidden'>{children}</div>
       </div>
     </section>
   );
