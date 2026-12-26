@@ -2,6 +2,7 @@ import type { Manager } from '@/entities/manager.ts';
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
+import EntityElement from '@/shared/components/EntityElement.tsx';
 import CountryImg from '@/shared/ui/CountryImg';
 import PersonImage from '@/shared/ui/PersonImage';
 import { ImageEntityType } from '@/types/enums.ts';
@@ -35,10 +36,7 @@ export const ManagerElement = ({ manager }: ManagerElementProps) => {
   const country = countries.get(manager.countryId);
 
   return (
-    <div
-      key={manager.id}
-      className='group flex items-center gap-4 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-card-hover'
-    >
+    <EntityElement entity={manager}>
       {/* Manager image */}
       <PersonImage
         personImg={managerImg}
@@ -60,6 +58,6 @@ export const ManagerElement = ({ manager }: ManagerElementProps) => {
           <span>{managerAge}</span>
         </div>
       </div>
-    </div>
+    </EntityElement>
   );
 };
