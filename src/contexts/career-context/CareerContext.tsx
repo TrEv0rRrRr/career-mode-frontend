@@ -4,7 +4,7 @@ import { createContext } from 'react';
 export type CareerContextProps = {
   careerId: number | undefined;
   careers: Career[] | undefined;
-  setCareerId: (id: number | undefined) => void;
+  setCareerId: (id: number) => void;
   career: Career | undefined;
   isLoading: boolean;
   isCareersError: boolean;
