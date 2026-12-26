@@ -1,12 +1,14 @@
 import ActiveCompetitions from '@/components/dashboard/components/ActiveCompetitions.tsx';
 import DashboardMatches from '@/components/dashboard/components/DashboardMatches.tsx';
 import SeasonOverview from '@/components/dashboard/components/SeasonOverview.tsx';
-import { useCareer } from '@/hooks/entities/career/useCareer.ts';
+import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
 import { MatchStatus } from '@/types/enums.ts';
 import { Shield } from 'lucide-react';
 
 const Dashboard = () => {
-  const { selectedClubId } = useCareer(1);
+  const { career } = useCareerContext();
+
+  const selectedClubId = career?.clubId;
 
   if (!selectedClubId) {
     return (

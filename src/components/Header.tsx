@@ -1,3 +1,6 @@
+import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
+import { useClub } from '@/hooks/entities/club/useClub.ts';
+import { useClubImage } from '@/hooks/entities/image/useClubImage.ts';
 import { Moon, Sun } from 'lucide-react';
 
 interface HeaderProps {
@@ -6,17 +9,22 @@ interface HeaderProps {
 }
 
 export function Header({ theme, onToggleTheme }: HeaderProps) {
-  // const { selectedClubId } = useCareer(1);
-  // const { data: c } = useClub(selectedClubId!);
+  const { career } = useCareerContext();
+
+  const selectedClubId = career?.clubId;
+
+  const { data: c } = useClub(selectedClubId!);
+
+  const { data: image } = useClubImage(c?.id);
 
   return (
     <header className='flex h-16 shrink-0 items-center justify-between border-b border-border bg-surface px-6'>
       <h1 className='text-base font-semibold'>Career Mode</h1>
 
       <div className='flex items-center gap-3'>
-        {/* <div className='flex gap-2 items-center'>
+        <div className='flex gap-2 items-center'>
           <img
-            src={c?.logo}
+            src={image?.url}
             alt={c?.name}
             style={
               {
@@ -27,7 +35,7 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
             className={`h-8 w-8 object-contain bg-linear-to-b from-(--fromColor) to-(--toColor) rounded-lg p-1`}
           />
           <p>{c?.name}</p>
-        </div> */}
+        </div>
 
         <button
           type='button'
