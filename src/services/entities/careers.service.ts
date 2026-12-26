@@ -1,5 +1,6 @@
 import type { Career } from '@/entities/career.ts';
 import { api } from '../api.ts';
+import type { CreateCareerDto } from '../dto/career/create-career.dto.ts';
 
 export class CareersService {
   static async getCareers(): Promise<Career[]> {
@@ -9,6 +10,11 @@ export class CareersService {
 
   static async getCareerById(careerId: number): Promise<Career> {
     const { data } = await api.get<Career>(`/careers/${careerId}`);
+    return data;
+  }
+
+  static async createCareer(body: CreateCareerDto) {
+    const { data } = await api.post<Career>('/careers', body);
     return data;
   }
 }
