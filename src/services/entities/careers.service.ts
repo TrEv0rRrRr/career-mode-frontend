@@ -18,7 +18,8 @@ export class CareersService {
     return data;
   }
 
-  static async completeCareer(careerId: number) {
+  static async completeCareer(careerId: number | undefined) {
+    if (careerId === undefined) throw new Error('Career ID is required');
     const { data } = await api.patch<void>(`/careers/${careerId}/complete`);
     return data;
   }
