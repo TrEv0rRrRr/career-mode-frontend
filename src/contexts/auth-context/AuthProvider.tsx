@@ -13,11 +13,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const [authUser, setAuthUser] = useState<LoginResponse | null>(null);
 
-  const { mutate: loginMutate } = useLogin();
+  const { mutate: loginMutate, isPending: isLoginLoading } = useLogin();
 
-  const { mutate: registerMutate } = useRegister();
+  const { mutate: registerMutate, isPending: isRegisterLoading } =
+    useRegister();
 
-  const { mutate: forgotPasswordMutate } = useForgotPassword();
+  const {
+    mutate: forgotPasswordMutate,
+    isPending: isForgotPasswordLoading,
+  } = useForgotPassword();
 
   const register = (data: RegisterLoginDto) => {
     registerMutate(data);
@@ -50,6 +54,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     login,
     forgotPassword,
     logout,
+    isLoading:
+      isLoginLoading || isRegisterLoading || isForgotPasswordLoading,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
