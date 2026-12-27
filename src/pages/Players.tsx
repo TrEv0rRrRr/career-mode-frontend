@@ -6,7 +6,7 @@ import FiltersSection from '@/shared/ui/FiltersSection';
 import NameInput from '@/shared/ui/form-ui/inputs/NameInput';
 import { ResultsSection } from '@/shared/ui/ResultsSection';
 import { PreferredFoot } from '@/types/enums.ts';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 
 type PlayerFilters = {
   name: string;
@@ -33,7 +33,7 @@ const Players = () => {
   const { data: players, isLoading, isError } = usePlayers();
   const { data: countries } = useCountries();
 
-  const { register, watch, reset } = useForm<PlayerFilters>({
+  const { control, register, reset } = useForm<PlayerFilters>({
     defaultValues: {
       name: '',
       country: '',
@@ -46,12 +46,12 @@ const Players = () => {
 
   const entityName = 'Players';
 
-  const name = watch('name');
-  const country = watch('country');
-  const preferredFoot = watch('preferredFoot');
-  const overall = watch('overall');
-  const weight = watch('weight');
-  const height = watch('height');
+  const name = useWatch({ control, name: 'name' });
+  const country = useWatch({ control, name: 'country' });
+  const preferredFoot = useWatch({ control, name: 'preferredFoot' });
+  const overall = useWatch({ control, name: 'overall' });
+  const weight = useWatch({ control, name: 'weight' });
+  const height = useWatch({ control, name: 'height' });
 
   const normalizedName = name.trim().toLowerCase();
 

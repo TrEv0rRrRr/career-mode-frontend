@@ -7,7 +7,7 @@ import NameInput from '@/shared/ui/form-ui/inputs/NameInput';
 import { ResultsSection } from '@/shared/ui/ResultsSection';
 import { CompetitionType } from '@/types/enums.ts';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 
 const searchSchema = z.object({
@@ -34,7 +34,7 @@ const Clubs = () => {
     ),
   ];
 
-  const { register, watch, reset } = useForm<SearchForm>({
+  const { control, register, reset } = useForm<SearchForm>({
     resolver: zodResolver(searchSchema),
     defaultValues: {
       name: '',
@@ -44,8 +44,8 @@ const Clubs = () => {
 
   const entityName = 'Clubs';
 
-  const name = watch('name');
-  const league = watch('league');
+  const name = useWatch({ control, name: 'name' });
+  const league = useWatch({ control, name: 'league' });
 
   const normalizedName = name.toLowerCase().trim();
 

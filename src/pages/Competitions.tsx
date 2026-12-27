@@ -5,7 +5,7 @@ import FiltersSection from '@/shared/ui/FiltersSection.tsx';
 import NameInput from '@/shared/ui/form-ui/inputs/NameInput';
 import { ResultsSection } from '@/shared/ui/ResultsSection.tsx';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 
 const searchSchema = z.object({
@@ -17,7 +17,7 @@ type SearchForm = z.infer<typeof searchSchema>;
 const Competitions = () => {
   const { data: competitions, isLoading, isError } = useCompetitions();
 
-  const { register, watch, reset } = useForm<SearchForm>({
+  const { control, register, reset } = useForm<SearchForm>({
     resolver: zodResolver(searchSchema),
     defaultValues: {
       name: '',
@@ -26,7 +26,7 @@ const Competitions = () => {
 
   const entityName = 'Competitions';
 
-  const name = watch('name');
+  const name = useWatch({ control, name: 'name' });
 
   const normalizedName = name.toLowerCase().trim();
 
