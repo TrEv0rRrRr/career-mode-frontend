@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import useAuthContext from '@/hooks/auth/useAuthContext.ts';
 import {
   registerSchema,
@@ -38,7 +37,6 @@ const Register = () => {
   const onSubmit: SubmitHandler<RegisterFormData> = async ({
     email,
     password,
-    confirmPassword,
   }) => {
     const finalData: RegisterLoginDto = { email, password };
 
