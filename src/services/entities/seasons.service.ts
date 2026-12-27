@@ -8,7 +8,7 @@ export class SeasonsService {
   }
 
   static async getSeasons(careerId: number): Promise<Season[]> {
-    const { data } = await api.get<Season[]>(`/season/${careerId}`);
+    const { data } = await api.get<Season[]>(`/seasons/${careerId}`);
     return data;
   }
 }
