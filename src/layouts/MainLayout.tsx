@@ -1,11 +1,17 @@
 import { Header } from '@/components/header/components/Header';
 import { Sidebar } from '@/components/Sidebar';
+import { applyAccentColor, getStoredAccentColor } from '@/helpers/accentColor';
 import { useEffect, useState } from 'react';
 import { Outlet } from 'react-router';
 
 export function MainLayout() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+
+  useEffect(() => {
+    const accentColor = getStoredAccentColor();
+    if (accentColor) applyAccentColor(accentColor);
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
