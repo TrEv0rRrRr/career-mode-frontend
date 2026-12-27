@@ -4,6 +4,7 @@ import { usePlayers } from '@/hooks/entities/player/usePlayers.ts';
 import EntityPage from '@/shared/pages/EntityPage.tsx';
 import FiltersSection from '@/shared/ui/FiltersSection';
 import NameInput from '@/shared/ui/form-ui/inputs/NameInput';
+import SelectInput from '@/shared/ui/form-ui/inputs/SelectInput.tsx';
 import { ResultsSection } from '@/shared/ui/ResultsSection';
 import { PreferredFoot } from '@/types/enums.ts';
 import { useForm, useWatch } from 'react-hook-form';
@@ -122,37 +123,38 @@ const Players = () => {
       >
         <NameInput register={register} placeholderEntity={entityName} />
 
-        <select
-          {...register('country')}
-          className='h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition-colors focus:border-primary'
+        <SelectInput
+          register={register}
+          defOption='All countries'
+          registerId='country'
         >
-          <option value=''>All countries</option>
           {countries?.map((item) => (
             <option key={item.id} value={String(item.id)}>
               {item.name}
             </option>
           ))}
-        </select>
+        </SelectInput>
 
-        <select
-          {...register('preferredFoot')}
-          className='h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition-colors focus:border-primary'
+        <SelectInput
+          register={register}
+          defOption='Any preferred foot'
+          registerId='preferredFoot'
         >
-          <option value=''>Any preferred foot</option>
           <option value={PreferredFoot.RIGHT}>Right foot</option>
           <option value={PreferredFoot.LEFT}>Left foot</option>
-        </select>
+        </SelectInput>
 
         <div className='grid grid-cols-2 gap-2'>
-          <select
-            {...register('overall.order')}
-            className='h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition-colors focus:border-primary'
+          <SelectInput
+            register={register}
+            defOption='Overall'
+            registerId='overall.order'
           >
-            <option value=''>Overall</option>
             <option value='desc'>Highest overall</option>
             <option value='asc'>Lowest overall</option>
             <option value='range'>Overall range</option>
-          </select>
+          </SelectInput>
+
           {overall.order === 'range' && (
             <>
               <input
@@ -172,15 +174,16 @@ const Players = () => {
         </div>
 
         <div className='grid grid-cols-2 gap-2'>
-          <select
-            {...register('weight.order')}
-            className='h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition-colors focus:border-primary'
+          <SelectInput
+            register={register}
+            defOption='Weight'
+            registerId='weight.order'
           >
-            <option value=''>Weight</option>
             <option value='desc'>Highest weight</option>
             <option value='asc'>Lowest weight</option>
             <option value='range'>Weight range</option>
-          </select>
+          </SelectInput>
+
           {weight.order === 'range' && (
             <>
               <input
@@ -200,15 +203,16 @@ const Players = () => {
         </div>
 
         <div className='grid grid-cols-2 gap-2'>
-          <select
-            {...register('height.order')}
-            className='h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none transition-colors focus:border-primary'
+          <SelectInput
+            register={register}
+            defOption='Height'
+            registerId='height.order'
           >
-            <option value=''>Height</option>
             <option value='desc'>Highest height</option>
             <option value='asc'>Lowest height</option>
             <option value='range'>Height range</option>
-          </select>
+          </SelectInput>
+
           {height.order === 'range' && (
             <>
               <input
