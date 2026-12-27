@@ -37,7 +37,7 @@ const PlayerElement = ({ player }: PlayerElementProps) => {
   const country = countries.get(player.countryId);
 
   return (
-    <EntityElement entity={player}>
+    <EntityElement entity={player} entityName='players'>
       {/* Player image */}
       <PersonImage
         personImg={playerImg}

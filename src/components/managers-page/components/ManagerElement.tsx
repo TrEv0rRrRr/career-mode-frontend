@@ -36,7 +36,7 @@ export const ManagerElement = ({ manager }: ManagerElementProps) => {
   const country = countries.get(manager.countryId);
 
   return (
-    <EntityElement entity={manager}>
+    <EntityElement entity={manager} entityName='managers'>
       {/* Manager image */}
       <PersonImage
         personImg={managerImg}
