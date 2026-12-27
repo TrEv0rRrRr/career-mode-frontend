@@ -8,6 +8,7 @@ import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
 import { usePlayers } from '@/hooks/entities/player/usePlayers.ts';
 import { useSeasons } from '@/hooks/entities/season/useSeasons.ts';
+import axios from 'axios';
 import { ArrowLeftRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { ImageEntityType } from '@/types/enums.ts';
@@ -17,9 +18,10 @@ const TRANSFERS_PER_PAGE = 10;
 const Transfers = () => {
   const { career, careerId, isLoading: isCareerLoading } = useCareerContext();
   const {
-    data: season,
-    isLoading: isSeasonLoading,
-    isError: isSeasonError,
+    data: seasons,
+    isLoading: isSeasonsLoading,
+    isError: isSeasonsError,
+    error: seasonsError,
   } = useSeasons(careerId);
   const { data: players, isLoading: isPlayersLoading } = usePlayers();
   const { data: countries } = useCountries();
@@ -34,17 +36,20 @@ const Transfers = () => {
 
   const transfers = useMemo(
     () =>
-      (season?.transfers ?? []).map((transfer) => ({
-        ...transfer,
-        seasonId: season?.id ?? 0,
-      })),
-    [season],
+      (seasons ?? []).flatMap((season) =>
+        season.transfers.map((transfer) => ({
+          ...transfer,
+          seasonId: season.id,
+          seasonCode: season.code,
+        })),
+      ),
+    [seasons],
   );
   const seasonLabels = useMemo(() => {
-    return season
-      ? new Map<number, string>([[season.id, season.code]])
-      : new Map<number, string>();
-  }, [season]);
+    return new Map(
+      (seasons ?? []).map((season) => [season.id, season.code] as const),
+    );
+  }, [seasons]);
 
   const seasonOptions = useMemo(
     () =>
@@ -97,8 +102,14 @@ const Transfers = () => {
     (safeCurrentPage - 1) * TRANSFERS_PER_PAGE,
     safeCurrentPage * TRANSFERS_PER_PAGE,
   );
-  const isLoading =
-    isCareerLoading || isSeasonLoading || isPlayersLoading;
+  const isLoading = isCareerLoading || isSeasonsLoading || isPlayersLoading;
+  const seasonErrorMessage = axios.isAxiosError<{ message?: string }>(
+    seasonsError,
+  )
+    ? seasonsError.response?.data?.message ?? seasonsError.message
+    : seasonsError instanceof Error
+      ? seasonsError.message
+      : 'Unable to load transfers. Please try again.';
 
   const updateDirection = (value: TransferDirection) => {
     setDirection(value);
@@ -152,22 +163,22 @@ const Transfers = () => {
         </div>
       )}
 
-      {!isLoading && (isSeasonError || !career) && (
+      {!isLoading && (isSeasonsError || !career) && (
         <p
           role='alert'
           className='rounded-xl border border-danger/20 bg-danger/5 px-5 py-8 text-center text-sm text-danger'
         >
           {!career
             ? 'Select a career to see its transfers.'
-            : 'Unable to load transfers. Please try again.'}
+            : seasonErrorMessage}
         </p>
       )}
 
-      {!isLoading && !isSeasonError && career && (
+      {!isLoading && !isSeasonsError && career && (
         <>
           <div className='flex items-center justify-between'>
             <h2 className='text-lg font-semibold text-foreground'>
-              {season?.code ? `Season ${season.code}` : 'Transfer history'}
+              Transfer history
             </h2>
             <span className='rounded-full bg-elevated px-3 py-1 text-xs font-medium text-muted'>
               {filteredTransfers.length}{' '}
@@ -177,7 +188,6 @@ const Transfers = () => {
 
           <TransferList
             transfers={visibleTransfers}
-            seasonLabels={seasonLabels}
             playerById={playerById}
             countryNames={countryNames}
             clubImages={clubImages}

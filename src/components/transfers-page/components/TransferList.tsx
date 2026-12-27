@@ -1,13 +1,10 @@
 import type { Image } from '@/entities/image.ts';
-import type { Season } from '@/entities/season.ts';
 import { ArrowLeftRight } from 'lucide-react';
 import TransferCard from '../shared/TransferCard.tsx';
-
-type TransferRecord = Season['transfers'][number] & { seasonId: number };
+import type { TransferRecord } from '../shared/transfer-record.ts';
 
 interface TransferListProps {
   transfers: TransferRecord[];
-  seasonLabels: Map<number, string>;
   playerById: Map<
     number,
     { overall: number; birthDate: string; countryId: number }
@@ -20,7 +17,6 @@ interface TransferListProps {
 
 const TransferList = ({
   transfers,
-  seasonLabels,
   playerById,
   countryNames,
   clubImages,
@@ -52,7 +48,6 @@ const TransferList = ({
           <li key={transfer.id}>
             <TransferCard
               transfer={transfer}
-              seasonLabel={seasonLabels.get(transfer.seasonId) ?? `Season ${transfer.seasonId}`}
               clubImages={clubImages}
               playerImages={playerImages}
               countryImages={countryImages}

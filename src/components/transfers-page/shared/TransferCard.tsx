@@ -1,17 +1,18 @@
-import type { Season } from '@/entities/season.ts';
 import type { Image } from '@/entities/image.ts';
+import {
+  TRANSFER_TYPE_COLORS,
+  TRANSFER_TYPE_LABELS,
+} from '@/constants/transfer-type.constants.ts';
 import { determineOverallTextColor } from '@/helpers/determineOverallTextColor.ts';
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { formatDate } from '@/helpers/formatDate.ts';
 import playerPlaceholder from '@/images/placeholders/player.png';
 import { TransferType } from '@/types/enums.ts';
 import { ArrowRight, ArrowRightLeft } from 'lucide-react';
-
-type TransferRecord = Season['transfers'][number] & { seasonId: number };
+import type { TransferRecord } from './transfer-record.ts';
 
 interface TransferCardProps {
   transfer: TransferRecord;
-  seasonLabel: string;
   clubImages: Image[] | undefined;
   playerImages: Image[] | undefined;
   countryImages: Image[] | undefined;
@@ -50,7 +51,6 @@ const formatTransferFee = (fee: number) => {
 
 const TransferCard = ({
   transfer,
-  seasonLabel,
   clubImages,
   playerImages,
   countryImages,
@@ -69,6 +69,7 @@ const TransferCard = ({
     : undefined;
   const transferDate = new Date(transfer.date);
   const isLoan = transfer.type === TransferType.LOAN;
+  const transferColor = TRANSFER_TYPE_COLORS[transfer.type];
 
   return (
     <article className='grid gap-5 rounded-xl border border-border bg-surface p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center'>
@@ -92,14 +93,23 @@ const TransferCard = ({
           </span>
         </div>
 
-        <div className='flex shrink-0 flex-col items-center gap-2 text-primary'>
+        <div
+          className='flex shrink-0 flex-col items-center gap-2'
+          style={{ color: transferColor }}
+        >
           {isLoan ? (
             <ArrowRightLeft size={24} aria-hidden='true' />
           ) : (
             <ArrowRight size={24} aria-hidden='true' />
           )}
-          <span className='rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-semibold uppercase text-primary'>
-            {transfer.type.replaceAll('_', ' ')}
+          <span
+            className='rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase'
+            style={{
+              color: transferColor,
+              backgroundColor: `${transferColor}1A`,
+            }}
+          >
+            {TRANSFER_TYPE_LABELS[transfer.type]}
           </span>
         </div>
 
@@ -157,7 +167,7 @@ const TransferCard = ({
               {countryName ?? transfer.player.nationality}
             </span>
             <span className='size-1 shrink-0 rounded-full bg-border' />
-            <span>{seasonLabel}</span>
+            <span>{transfer.seasonCode}</span>
           </div>
 
           <dl className='mt-4 grid grid-cols-3 gap-2'>
