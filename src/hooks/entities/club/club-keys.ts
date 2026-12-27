@@ -3,8 +3,8 @@ export const clubKeys = {
 
   current: () => [...clubKeys.all, 'current'] as const,
 
-  detail: (id: number) => [...clubKeys.all, id] as const,
+  detail: (id: number | undefined) => [...clubKeys.all, id] as const,
 
-  matches: (id: number, careerId: number | undefined) =>
+  matches: (id: number | undefined, careerId: number | undefined) =>
     [...clubKeys.detail(id), 'matches', careerId] as const,
 };
