@@ -17,7 +17,7 @@ const CalendarViewToggle = ({ view, onChange }: CalendarViewToggleProps) => (
       type='button'
       aria-pressed={view === 'list'}
       onClick={() => onChange('list')}
-      className={`flex h-9 items-center gap-2 rounded-md px-3 text-sm font-medium transition-colors ${
+      className={`flex h-9 items-center gap-2 rounded-md px-3 text-sm font-medium cursor-pointer transition-colors ${
         view === 'list'
           ? 'bg-primary text-primary-foreground'
           : 'text-muted hover:text-foreground'
@@ -30,7 +30,7 @@ const CalendarViewToggle = ({ view, onChange }: CalendarViewToggleProps) => (
       type='button'
       aria-pressed={view === 'grid'}
       onClick={() => onChange('grid')}
-      className={`flex h-9 items-center gap-2 rounded-md px-3 text-sm font-medium transition-colors ${
+      className={`flex h-9 items-center gap-2 rounded-md px-3 text-sm font-medium cursor-pointer transition-colors ${
         view === 'grid'
           ? 'bg-primary text-primary-foreground'
           : 'text-muted hover:text-foreground'

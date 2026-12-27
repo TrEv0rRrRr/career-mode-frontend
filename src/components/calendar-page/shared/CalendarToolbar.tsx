@@ -18,9 +18,7 @@ const CalendarToolbar = ({
   onViewChange,
 }: CalendarToolbarProps) => {
   const changeMonth = (amount: number) => {
-    onMonthChange(
-      new Date(month.getFullYear(), month.getMonth() + amount, 1),
-    );
+    onMonthChange(new Date(month.getFullYear(), month.getMonth() + amount, 1));
   };
 
   return (
@@ -31,7 +29,7 @@ const CalendarToolbar = ({
             type='button'
             aria-label='Previous month'
             onClick={() => changeMonth(-1)}
-            className='flex size-10 items-center justify-center text-muted transition-colors hover:text-foreground'
+            className='flex size-10 items-center justify-center text-muted transition-colors cursor-pointer hover:text-foreground'
           >
             <ChevronLeft size={18} aria-hidden='true' />
           </button>
@@ -42,7 +40,7 @@ const CalendarToolbar = ({
             type='button'
             aria-label='Next month'
             onClick={() => changeMonth(1)}
-            className='flex size-10 items-center justify-center text-muted transition-colors hover:text-foreground'
+            className='flex size-10 items-center justify-center text-muted transition-colors cursor-pointer hover:text-foreground'
           >
             <ChevronRight size={18} aria-hidden='true' />
           </button>
@@ -50,7 +48,7 @@ const CalendarToolbar = ({
         <button
           type='button'
           onClick={() => onMonthChange(new Date())}
-          className='text-sm font-medium text-primary hover:underline'
+          className='text-sm font-medium text-primary cursor-pointer hover:underline'
         >
           Today
         </button>
