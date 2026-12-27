@@ -2,9 +2,12 @@ import { CompetitionEditionsService } from '@/services/entities/competition-edit
 import { useQuery } from '@tanstack/react-query';
 import { competitionEditionKeys } from './competition-edition-keys.ts';
 
-export function useCompetitionEditionDetail(editionId: number) {
+export function useCompetitionEditionDetail(
+  editionId: number,
+  careerId: number | undefined,
+) {
   const editionFixtureQuery = useQuery({
-    queryKey: competitionEditionKeys.matches(editionId),
+    queryKey: competitionEditionKeys.matches(editionId, careerId),
     queryFn: () => CompetitionEditionsService.getFixture(editionId),
   });
 

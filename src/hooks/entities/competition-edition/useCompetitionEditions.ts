@@ -4,7 +4,7 @@ import { competitionEditionKeys } from './competition-edition-keys.ts';
 
 export function useCompetitionEditions(careerId: number | undefined) {
   return useQuery({
-    queryKey: competitionEditionKeys.current(),
+    queryKey: competitionEditionKeys.current(careerId),
     queryFn: () => {
       if (careerId === undefined) throw new Error('Career ID is required');
       return CompetitionEditionsService.getCurrent(careerId);
