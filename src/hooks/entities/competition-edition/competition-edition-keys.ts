@@ -1,10 +1,11 @@
 export const competitionEditionKeys = {
-  all: ["competition-editions"] as const,
+  all: ['competition-editions'] as const,
 
-  current: () => [...competitionEditionKeys.all, "current"] as const,
+  current: (careerId: number | undefined) =>
+    [...competitionEditionKeys.all, 'current', careerId] as const,
 
   detail: (id: number) => [...competitionEditionKeys.all, id] as const,
 
-  matches: (id: number) =>
-    [...competitionEditionKeys.detail(id), "matches"] as const,
+  matches: (id: number, careerId: number | undefined) =>
+    [...competitionEditionKeys.detail(id), 'matches', careerId] as const,
 };
