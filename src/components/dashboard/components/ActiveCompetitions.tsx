@@ -1,15 +1,13 @@
+import competitionPlaceholder from '@/images/placeholders/competition.png';
+import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { useCompetitionEditions } from '@/hooks/entities/competition-edition/useCompetitionEditions.ts';
-import { ChevronRight, Trophy } from 'lucide-react';
-import { useState } from 'react';
+import { useImages } from '@/hooks/entities/image/useImages.ts';
+import { ImageEntityType } from '@/types/enums.ts';
+import { Trophy } from 'lucide-react';
 
 const ActiveCompetitions = () => {
   const { data: activeEditions, isLoading, isError } = useCompetitionEditions();
-
-  const [selectedId, setSelectedId] = useState<number | null>(null);
-
-  const handleClick = (id: number) => {
-    setSelectedId(id);
-  };
+  const { data: competitionImgs } = useImages(ImageEntityType.COMPETITIONS);
 
   return (
     <section className='flex flex-col overflow-hidden rounded-xl border border-border bg-surface'>
@@ -38,37 +36,38 @@ const ActiveCompetitions = () => {
 
       {!isLoading && !isError && (
         <ul className='divide-y divide-border'>
-          {activeEditions?.map((edition) => (
-            <li
-              key={edition.id}
-              onClick={() => handleClick(edition.id)}
-              className='group flex cursor-pointer items-center gap-4 px-5 py-3 transition-colors hover:bg-elevated'
-              title={edition.competition.name}
-            >
-              <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white p-1.5'>
-                <img
-                  src={edition.competition.logo ?? ''}
-                  alt={edition.competition.name}
-                  className='h-full w-full object-contain'
-                />
-              </div>
+          {activeEditions?.map((edition) => {
+            const competitionImg = getEntityImage(
+              competitionImgs,
+              edition.competition.id,
+            );
 
-              <div className='min-w-0 flex-1'>
-                <p className='truncate text-sm font-medium text-foreground'>
-                  {edition.competition.name}
-                </p>
+            return (
+              <li
+                key={edition.id}
+                className='flex items-center gap-4 px-5 py-3'
+                title={edition.competition.name}
+              >
+                <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white p-1.5'>
+                  <img
+                    src={competitionImg?.url ?? competitionPlaceholder}
+                    alt={`${edition.competition.name} logo`}
+                    className='h-full w-full object-contain'
+                  />
+                </div>
 
-                <p className='text-xs text-muted'>
-                  {edition.competition.format.replaceAll('_', ' ')}
-                </p>
-              </div>
+                <div className='min-w-0 flex-1'>
+                  <p className='truncate text-sm font-medium text-foreground'>
+                    {edition.competition.name}
+                  </p>
 
-              <ChevronRight
-                size={17}
-                className='text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-foreground'
-              />
-            </li>
-          ))}
+                  <p className='text-xs text-muted'>
+                    {edition.competition.format.replaceAll('_', ' ')}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       )}
     </section>
