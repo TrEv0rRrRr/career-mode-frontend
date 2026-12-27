@@ -8,9 +8,14 @@ export class ClubsService {
     return data;
   }
 
-  static async getClubMatches(clubId: number): Promise<Match[]> {
+  static async getClubMatches(
+    clubId: number,
+    careerId: number,
+  ): Promise<Match[]> {
     if (!clubId) throw new Error();
-    const { data } = await api.get<Match[]>(`/clubs/${clubId}/matches`);
+    const { data } = await api.get<Match[]>(
+      `/clubs/${clubId}/${careerId}/matches`,
+    );
     return data;
   }
 
