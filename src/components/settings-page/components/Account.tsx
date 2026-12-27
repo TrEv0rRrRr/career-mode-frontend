@@ -21,13 +21,14 @@ import { useForm, type SubmitHandler } from 'react-hook-form';
 import SettingsSection from '../shared/SettingsSection.tsx';
 
 const Account = () => {
+  const [isExpanded, setIsExpanded] = useState(false);
+
   const [isCurrentPasswordVisible, setIsCurrentPasswordVisible] =
     useState<boolean>(false);
 
   const [isNewPasswordVisible, setIsNewPasswordVisible] =
     useState<boolean>(false);
 
-  const [isExpanded, setIsExpanded] = useState(false);
   const { user, logout } = useAuthContext();
 
   const {

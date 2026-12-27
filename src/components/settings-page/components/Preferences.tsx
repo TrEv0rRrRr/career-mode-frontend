@@ -10,9 +10,11 @@ import SettingsSection from '../shared/SettingsSection.tsx';
 
 const Preferences = () => {
   const [isExpanded, setIsExpanded] = useState(false);
+
   const [accentColor, setAccentColor] = useState(
     () => getStoredAccentColor() ?? ACCENT_COLORS[0].value,
   );
+
   const [customColorDraft, setCustomColorDraft] = useState(accentColor);
 
   const updateAccentColor = (color: string) => {
