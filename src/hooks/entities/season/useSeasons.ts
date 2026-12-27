@@ -7,7 +7,7 @@ export const useSeasons = (careerId: number | undefined) => {
     queryKey: seasonKeys.current(careerId),
     queryFn: () => {
       if (careerId === undefined) throw new Error('Career ID is required');
-      return SeasonsService.getCurrent(careerId);
+      return SeasonsService.getSeasons(careerId);
     },
     enabled: careerId !== undefined,
   });
