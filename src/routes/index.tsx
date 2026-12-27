@@ -1,17 +1,24 @@
 import RequireAuth from '@/components/auth/RequireAuth.tsx';
 import { RequireCareer } from '@/components/auth/RequireCareer.tsx';
 import CreateCareer from '@/components/careers/components/CreateCareer.tsx';
+import ForgotPassword from '@/pages/auth/ForgotPassword';
+import Login from '@/pages/auth/Login';
+import Register from '@/pages/auth/Register';
 import Calendar from '@/pages/Calendar.tsx';
-import Clubs from '@/pages/Clubs.tsx';
-import Competitions from '@/pages/Competitions.tsx';
+import ClubDetails from '@/pages/clubs/ClubDetails.tsx';
+import Clubs from '@/pages/clubs/Clubs';
+import CompetitionDetails from '@/pages/competitions/CompetitionDetails.tsx';
+import Competitions from '@/pages/competitions/Competitions';
+import CompetitionEditionDetails from '@/pages/competitions/editions/CompetitionEditionDetails.tsx';
 import Dashboard from '@/pages/Dashboard.tsx';
-import ForgotPassword from '@/pages/ForgotPassword.tsx';
-import Login from '@/pages/Login.tsx';
-import Managers from '@/pages/Managers.tsx';
-import Players from '@/pages/Players.tsx';
-import Register from '@/pages/Register.tsx';
+import ManagerDetails from '@/pages/managers/ManagerDetails.tsx';
+import Managers from '@/pages/managers/Managers';
+import MatchDetails from '@/pages/matches/MatchDetails.tsx';
+import PlayerDetails from '@/pages/players/PlayerDetails.tsx';
+import Players from '@/pages/players/Players';
 import Settings from '@/pages/Settings.tsx';
-import Transfers from '@/pages/Transfers.tsx';
+import StadiumDetails from '@/pages/stadiums/StadiumDetails.tsx';
+import Transfers from '@/pages/Transfers';
 import ErrorPage from '@/shared/components/ErrorPage.tsx';
 import { Route, Routes } from 'react-router';
 import { MainLayout } from '../layouts/MainLayout';
@@ -48,6 +55,21 @@ export function AppRoutes() {
             <Route path='/calendar' element={<Calendar />} />
             <Route path='/transfers' element={<Transfers />} />
             <Route path='/settings' element={<Settings />} />
+
+            {/* Detalles de entidades */}
+            <Route path='/clubs/:clubId' element={<ClubDetails />} />
+            <Route path='/players/:playerId' element={<PlayerDetails />} />
+            <Route path='/managers/:managerId' element={<ManagerDetails />} />
+            <Route
+              path='/competitions/:competitionId'
+              element={<CompetitionDetails />}
+            />
+            <Route
+              path='/competitions/:competitionId/editions/:editionId'
+              element={<CompetitionEditionDetails />}
+            />
+            <Route path='/stadiums/:stadiumId' element={<StadiumDetails />} />
+            <Route path='/matches/:matchId' element={<MatchDetails />} />
           </Route>
         </Route>
       </Route>
