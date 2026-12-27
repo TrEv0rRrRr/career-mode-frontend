@@ -2,7 +2,7 @@ import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
 import { useClubs } from '@/hooks/entities/club/useClubs.ts';
 import { useCompetitions } from '@/hooks/entities/competition/useCompetitions.ts';
 import { usePlayers } from '@/hooks/entities/player/usePlayers.ts';
-import { useSeasons } from '@/hooks/entities/season/useSeasons.ts';
+import { useCurrentSeason } from '@/hooks/entities/season/useCurrentSeason.ts';
 import { Shield, Trophy, Users } from 'lucide-react';
 import SeasonCountCardData from '../ui/SeasonCountCardData.tsx';
 
@@ -10,7 +10,7 @@ const SeasonOverview = () => {
   const { careerId } = useCareerContext();
   const { data: allClubs } = useClubs();
   const { data: allPlayers } = usePlayers();
-  const { data: currentSeason } = useSeasons(careerId);
+  const { data: currentSeason } = useCurrentSeason(careerId);
   const { data: allCompetitions } = useCompetitions();
 
   return (
