@@ -1,12 +1,18 @@
-import competitionPlaceholder from '@/images/placeholders/competition.png';
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
+import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
 import { useCompetitionEditions } from '@/hooks/entities/competition-edition/useCompetitionEditions.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
+import competitionPlaceholder from '@/images/placeholders/competition.png';
 import { ImageEntityType } from '@/types/enums.ts';
 import { Trophy } from 'lucide-react';
 
 const ActiveCompetitions = () => {
-  const { data: activeEditions, isLoading, isError } = useCompetitionEditions();
+  const { careerId } = useCareerContext();
+  const {
+    data: activeEditions,
+    isLoading,
+    isError,
+  } = useCompetitionEditions(careerId);
   const { data: competitionImgs } = useImages(ImageEntityType.COMPETITIONS);
 
   return (
