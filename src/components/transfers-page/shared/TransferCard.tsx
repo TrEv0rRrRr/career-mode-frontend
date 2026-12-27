@@ -1,11 +1,11 @@
-import type { Image } from '@/entities/image.ts';
 import {
   TRANSFER_TYPE_COLORS,
   TRANSFER_TYPE_LABELS,
 } from '@/constants/transfer-type.constants.ts';
+import type { Image } from '@/entities/image.ts';
 import { determineOverallTextColor } from '@/helpers/determineOverallTextColor.ts';
-import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { formatDate } from '@/helpers/formatDate.ts';
+import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import playerPlaceholder from '@/images/placeholders/player.png';
 import { TransferType } from '@/types/enums.ts';
 import { ArrowRight, ArrowRightLeft } from 'lucide-react';
@@ -16,11 +16,13 @@ interface TransferCardProps {
   clubImages: Image[] | undefined;
   playerImages: Image[] | undefined;
   countryImages: Image[] | undefined;
-  player: {
-    overall: number;
-    birthDate: string;
-    countryId: number;
-  } | undefined;
+  player:
+    | {
+        overall: number;
+        birthDate: string;
+        countryId: number;
+      }
+    | undefined;
   countryName: string | undefined;
 }
 
@@ -57,12 +59,14 @@ const TransferCard = ({
   player,
   countryName,
 }: TransferCardProps) => {
-  const fromClubImage = transfer.fromClub?.id != null
-    ? getEntityImage(clubImages, transfer.fromClub.id)
-    : undefined;
-  const toClubImage = transfer.toClub?.id != null
-    ? getEntityImage(clubImages, transfer.toClub.id)
-    : undefined;
+  const fromClubImage =
+    transfer.fromClub?.id != null
+      ? getEntityImage(clubImages, transfer.fromClub.id)
+      : undefined;
+  const toClubImage =
+    transfer.toClub?.id != null
+      ? getEntityImage(clubImages, transfer.toClub.id)
+      : undefined;
   const playerImage = getEntityImage(playerImages, transfer.player.id);
   const countryImage = player
     ? getEntityImage(countryImages, player.countryId)
@@ -75,7 +79,9 @@ const TransferCard = ({
     <article className='grid gap-5 rounded-xl border border-border bg-surface p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center'>
       <div className='flex min-w-0 items-center justify-center gap-3 sm:gap-5'>
         <div className='flex min-w-0 flex-1 flex-col items-center gap-2 text-center'>
-          <div className='flex size-16 items-center justify-center overflow-hidden rounded-full border border-border bg-white p-2 sm:size-20'>
+          <div
+            className={`flex size-16 items-center justify-center overflow-hidden rounded-full sm:size-20 ${transfer.fromClub?.name ? '' : 'border border-border bg-white p-2'}`}
+          >
             {fromClubImage ? (
               <img
                 src={fromClubImage.url}
@@ -114,7 +120,9 @@ const TransferCard = ({
         </div>
 
         <div className='flex min-w-0 flex-1 flex-col items-center gap-2 text-center'>
-          <div className='flex size-16 items-center justify-center overflow-hidden rounded-full border border-border bg-white p-2 sm:size-20'>
+          <div
+            className={`flex size-16 items-center justify-center overflow-hidden sm:size-20 ${transfer.toClub?.name ? '' : 'border border-border bg-white p-2'}`}
+          >
             {toClubImage ? (
               <img
                 src={toClubImage.url}
@@ -136,11 +144,7 @@ const TransferCard = ({
       <div className='flex min-w-0 items-center gap-4 border-t border-border pt-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0'>
         <div className='flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-elevated sm:size-24'>
           <img
-            src={
-              transfer.player.face ??
-              playerImage?.url ??
-              playerPlaceholder
-            }
+            src={transfer.player.face ?? playerImage?.url ?? playerPlaceholder}
             alt={`${transfer.player.name} portrait`}
             className='size-full object-cover'
           />
