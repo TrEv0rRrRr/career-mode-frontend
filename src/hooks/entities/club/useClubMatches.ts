@@ -7,7 +7,7 @@ export const useClubMatches = (
   careerId: number | undefined,
 ) => {
   return useQuery({
-    queryKey: clubKeys.matches(clubId),
+    queryKey: clubKeys.matches(clubId, careerId),
     queryFn: () => {
       if (careerId === undefined) throw new Error('Career ID is required');
       return ClubsService.getClubMatches(clubId, careerId);
