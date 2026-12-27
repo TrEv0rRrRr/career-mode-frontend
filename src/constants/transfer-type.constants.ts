@@ -9,7 +9,7 @@ export const TRANSFER_TYPE_COLORS: Record<TransferType, string> = {
 
 export const TRANSFER_TYPE_LABELS: Record<TransferType, string> = {
   [TransferType.TRANSFER]: 'Transfer',
-  [TransferType.LOAN]: 'Loan',
+  [TransferType.LOAN]: 'On Loan',
   [TransferType.FREE_AGENT]: 'Free Agent',
   [TransferType.YOUTH_PROMOTION]: 'Youth Promotion',
 };
