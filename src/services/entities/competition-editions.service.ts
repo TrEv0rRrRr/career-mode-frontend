@@ -3,9 +3,9 @@ import type { Match } from '@/entities/match.ts';
 import { api } from '../api.ts';
 
 export class CompetitionEditionsService {
-  static async getCurrent(): Promise<CompetitionEdition[]> {
+  static async getCurrent(careerId: number): Promise<CompetitionEdition[]> {
     const { data } = await api.get<CompetitionEdition[]>(
-      '/competitions/editions/season/current',
+      `/competitions/${careerId}/editions/season/current`,
     );
     return data;
   }

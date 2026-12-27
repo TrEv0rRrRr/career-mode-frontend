@@ -2,9 +2,13 @@ import { CompetitionEditionsService } from '@/services/entities/competition-edit
 import { useQuery } from '@tanstack/react-query';
 import { competitionEditionKeys } from './competition-edition-keys.ts';
 
-export function useCompetitionEditions() {
+export function useCompetitionEditions(careerId: number | undefined) {
   return useQuery({
     queryKey: competitionEditionKeys.current(),
-    queryFn: CompetitionEditionsService.getCurrent,
+    queryFn: () => {
+      if (careerId === undefined) throw new Error('Career ID is required');
+      return CompetitionEditionsService.getCurrent(careerId);
+    },
+    enabled: careerId !== undefined,
   });
 }
