@@ -1,7 +1,9 @@
 export const seasonKeys = {
-  all: ["seasons"] as const,
+  all: ['seasons'] as const,
 
-  current: () => [...seasonKeys.all, "current"] as const,
+  current: (careerId: number | undefined) =>
+    [...seasonKeys.all, 'current', careerId] as const,
 
-  detail: (id: number) => [...seasonKeys.all, id] as const,
+  detail: (id: number, careerId: number | undefined) =>
+    [...seasonKeys.all, id, careerId] as const,
 };
