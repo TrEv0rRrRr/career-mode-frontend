@@ -4,7 +4,7 @@ import { seasonKeys } from './season-keys.ts';
 
 export const useSeasons = (careerId: number | undefined) => {
   return useQuery({
-    queryKey: seasonKeys.current(careerId),
+    queryKey: seasonKeys.all(careerId),
     queryFn: () => {
       if (careerId === undefined) throw new Error('Career ID is required');
       return SeasonsService.getSeasons(careerId);
