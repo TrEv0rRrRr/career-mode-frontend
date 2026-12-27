@@ -3,16 +3,21 @@ import { useForgotPassword } from '@/hooks/auth/useForgotPassword.ts';
 import { useLogin } from '@/hooks/auth/useLogin.ts';
 import { useRegister } from '@/hooks/auth/useRegister.ts';
 import type { RegisterLoginDto } from '@/services/dto/auth/login-register.dto.ts';
-import type { LoginResponse } from '@/services/dto/auth/login-response.dto.ts';
 import { useState, type ReactNode } from 'react';
 import { AuthContext } from './AuthContext.tsx';
+
+const AUTH_USER_EMAIL_KEY = 'authUserEmail';
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [token, setToken] = useState<string | null>(() =>
     localStorage.getItem('token'),
   );
 
-  const [authUser, setAuthUser] = useState<LoginResponse | null>(null);
+  const [user, setUser] = useState<AuthUserSummary>(() => ({
+    id: undefined,
+    email: localStorage.getItem(AUTH_USER_EMAIL_KEY) ?? undefined,
+    role: undefined,
+  }));
 
   const { mutateAsync: loginMutate, isPending: isLoginLoading } = useLogin();
 
@@ -29,24 +34,25 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const login = async (data: RegisterLoginDto) => {
     const response = await loginMutate(data);
     setToken(response.accessToken);
-    setAuthUser(response);
+    setUser({
+      id: response.user.id,
+      email: response.user.email,
+      role: response.user.role,
+    });
     localStorage.setItem('token', response.accessToken);
+    localStorage.setItem(AUTH_USER_EMAIL_KEY, response.user.email);
   };
 
   const logout = () => {
     setToken(null);
+    setUser({ id: undefined, email: undefined, role: undefined });
     localStorage.removeItem('token');
     localStorage.removeItem('careerId');
+    localStorage.removeItem(AUTH_USER_EMAIL_KEY);
   };
 
   const forgotPassword = (email: string) => {
     forgotPasswordMutate(email);
-  };
-
-  const user: AuthUserSummary = {
-    id: authUser?.user.id,
-    email: authUser?.user.email,
-    role: authUser?.user.role,
   };
 
   const value = {
