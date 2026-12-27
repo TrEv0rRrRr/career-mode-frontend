@@ -1,8 +1,14 @@
+import BackButton from '@/shared/ui/BackButton.tsx';
 import { useParams } from 'react-router';
 
 const ManagerDetails = () => {
   const { managerId } = useParams();
-  return <div>ManagerDetails {managerId}</div>;
+  return (
+    <div>
+      <BackButton />
+      ManagerDetails {managerId}
+    </div>
+  );
 };
 
 export default ManagerDetails;
