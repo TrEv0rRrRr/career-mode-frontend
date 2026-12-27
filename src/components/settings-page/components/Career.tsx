@@ -2,8 +2,10 @@ import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
 import { useCompleteCareer } from '@/hooks/entities/career/useCompleteCareer.ts';
 import { useClubs } from '@/hooks/entities/club/useClubs.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
+import Modal from '@/shared/ui/Modal.tsx';
 import { CareerState, ImageEntityType } from '@/types/enums.ts';
 import {
+  BriefcaseBusiness,
   CalendarDays,
   CheckCircle2,
   LoaderCircle,
@@ -15,6 +17,7 @@ import SettingsSection from '../shared/SettingsSection.tsx';
 
 const Career = () => {
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isCompletionModalOpen, setIsCompletionModalOpen] = useState(false);
   const [completedCareerId, setCompletedCareerId] = useState<number>();
 
   const { career } = useCareerContext();
@@ -43,8 +46,19 @@ const Career = () => {
   const handleCompletion = () => {
     if (!career || careerStatus === CareerState.COMPLETED || isCompletingCareer)
       return;
+
+    setIsCompletionModalOpen(true);
+  };
+
+  const confirmCompletion = () => {
+    if (!career || careerStatus === CareerState.COMPLETED || isCompletingCareer)
+      return;
+
     completeCareer(career.id, {
-      onSuccess: () => setCompletedCareerId(career.id),
+      onSuccess: () => {
+        setCompletedCareerId(career.id);
+        setIsCompletionModalOpen(false);
+      },
     });
   };
 
@@ -59,7 +73,7 @@ const Career = () => {
     <SettingsSection
       sectionName='Career'
       sectionDescription='Review your current career and manage its status.'
-      SectionIcon={Shield}
+      SectionIcon={BriefcaseBusiness}
       isExpanded={isExpanded}
       setIsExpanded={setIsExpanded}
     >
@@ -175,15 +189,54 @@ const Career = () => {
                 : 'Complete career'}
           </button>
         </article>
+      </div>
 
+      <Modal
+        isOpen={isCompletionModalOpen}
+        onClose={() => {
+          if (!isCompletingCareer) setIsCompletionModalOpen(false);
+        }}
+      >
+        <h2 className='text-lg font-bold text-foreground'>
+          Complete this career?
+        </h2>
+        <p className='mt-2 text-sm leading-relaxed text-muted'>
+          This action is permanent. Your career will become read-only, and you
+          won’t be able to make changes or play matches.
+        </p>
         {isCompletionError && (
-          <p role='alert' className='text-sm text-danger'>
+          <p role='alert' className='mt-4 text-sm text-danger'>
             {completionError instanceof Error
               ? completionError.message
               : 'Unable to complete this career. Please try again.'}
           </p>
         )}
-      </div>
+        <div className='mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end'>
+          <button
+            type='button'
+            onClick={() => setIsCompletionModalOpen(false)}
+            disabled={isCompletingCareer}
+            className='h-10 rounded-lg border border-border px-4 text-sm font-semibold text-foreground transition-colors hover:bg-background disabled:cursor-not-allowed disabled:opacity-50'
+          >
+            Cancel
+          </button>
+          <button
+            type='button'
+            onClick={confirmCompletion}
+            disabled={isCompletingCareer}
+            className='flex h-10 items-center justify-center gap-2 rounded-lg bg-danger px-4 text-sm font-semibold text-background transition-colors hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50'
+          >
+            {isCompletingCareer && (
+              <LoaderCircle
+                size={16}
+                className='animate-spin'
+                aria-hidden='true'
+              />
+            )}
+            {isCompletingCareer ? 'Completing...' : 'Confirm completion'}
+          </button>
+        </div>
+      </Modal>
     </SettingsSection>
   );
 };
