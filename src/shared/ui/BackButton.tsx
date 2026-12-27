@@ -13,7 +13,7 @@ const BackButton = () => {
     <button
       type='button'
       onClick={handleBack}
-      className='flex gap-2 cursor-pointer'
+      className='flex gap-2 cursor-pointer items-center'
     >
       <ArrowLeft size={18} />
       Back
