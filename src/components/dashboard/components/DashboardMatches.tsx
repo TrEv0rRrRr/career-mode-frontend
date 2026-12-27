@@ -1,9 +1,10 @@
-import clubPlaceholder from '@/images/placeholders/club.png';
-import competitionPlaceholder from '@/images/placeholders/competition.png';
 import { formatDate } from '@/helpers/formatDate.ts';
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
+import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
 import { useClubMatches } from '@/hooks/entities/club/useClubMatches.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
+import clubPlaceholder from '@/images/placeholders/club.png';
+import competitionPlaceholder from '@/images/placeholders/competition.png';
 import {
   ImageEntityType,
   MatchFinishType,
@@ -24,7 +25,9 @@ const DashboardMatches = ({
   matchesStatus,
   notFoundMessage,
 }: DashboardMatchesProps) => {
-  const { data, isLoading, isError } = useClubMatches(clubId);
+  const { careerId } = useCareerContext();
+
+  const { data, isLoading, isError } = useClubMatches(clubId, careerId);
 
   const { data: competitionImgs } = useImages(ImageEntityType.COMPETITIONS);
   const { data: clubImgs } = useImages(ImageEntityType.CLUBS);
@@ -159,7 +162,8 @@ const DashboardMatches = ({
 
                       {match.finishType === MatchFinishType.PENALTIES && (
                         <span className='font-mono text-xs font-medium text-muted'>
-                          {match.homePenaltyGoals} - {match.awayPenaltyGoals} pen.
+                          {match.homePenaltyGoals} - {match.awayPenaltyGoals}{' '}
+                          pen.
                         </span>
                       )}
                     </div>
