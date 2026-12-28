@@ -1,4 +1,4 @@
-export const getPlayerAge = (
+export const getPersonAge = (
   birthDate: string | undefined,
   transferDate: Date,
 ) => {
