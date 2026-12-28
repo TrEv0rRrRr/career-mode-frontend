@@ -1,4 +1,3 @@
-import { ValueIsRequiredException } from '@/exceptions/value-is-required.exception.ts';
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { CountriesService } from '@/services/entities/countries.service.ts';
 import { ImageEntityType } from '@/types/enums.ts';
@@ -18,11 +17,9 @@ export const useCountries = (countryId?: number | null) => {
     countriesQuery.data?.map((c) => [c.id, c.name]),
   );
 
-  if (!countryId) throw new ValueIsRequiredException('Country ID');
+  const country = countryId && countries.get(countryId);
 
-  const country = countries.get(countryId);
-
-  const countryImg = getEntityImage(countryImgs, countryId);
+  const countryImg = countryId && getEntityImage(countryImgs, countryId);
 
   return { countriesQuery, countries, country, countryImg };
 };
