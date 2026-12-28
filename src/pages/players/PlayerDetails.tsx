@@ -1,9 +1,16 @@
+import { capitalizeString } from '@/helpers/capitalizeString.ts';
+import { determineOverallTextColor } from '@/helpers/determineOverallTextColor.ts';
+import { formatDate } from '@/helpers/formatDate.ts';
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
+import { getPersonAge } from '@/helpers/getPersonAge';
 import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
 import { usePlayer } from '@/hooks/entities/player/usePlayer.ts';
-import BackButton from '@/shared/ui/BackButton.tsx';
+import playerPlaceholder from '@/images/placeholders/player.png';
+import EntityDetailsPage from '@/shared/pages/EntityDetailsPage.tsx';
+import CountryImg from '@/shared/ui/CountryImg.tsx';
 import { ImageEntityType } from '@/types/enums.ts';
+import { Cake, CalendarDays, Footprints, Ruler, Weight } from 'lucide-react';
 import { useParams } from 'react-router';
 
 const PlayerDetails = () => {
@@ -11,25 +18,167 @@ const PlayerDetails = () => {
 
   const id = Number(playerId);
 
-  const { data: player } = usePlayer(id);
+  const hasValidId = Number.isInteger(id) && id > 0;
 
-  const countries = useCountries();
+  const {
+    data: player,
+    isLoading,
+    isError,
+  } = usePlayer(hasValidId ? id : undefined);
 
-  const country = countries.get(Number(player?.countryId));
+  const { country, countryImg } = useCountries(player?.countryId);
 
   const { data: playerImages } = useImages(ImageEntityType.PLAYERS);
 
-  const { data: countryImages } = useImages(ImageEntityType.COUNTRIES);
+  const playerImg = player
+    ? getEntityImage(playerImages, player.id)
+    : undefined;
 
-  const playerImg = getEntityImage(playerImages, id);
-
-  const countryImg = getEntityImage(countryImages, Number(player?.countryId));
+  const playerAge = player ? getPersonAge(player.birthDate, new Date()) : '—';
 
   return (
-    <div>
-      <BackButton />
-      PlayerDetails {playerId}
-    </div>
+    <EntityDetailsPage entityId={id}>
+      {!hasValidId && (
+        <p role='alert' className='text-sm text-danger'>
+          Invalid player ID.
+        </p>
+      )}
+
+      {isLoading && (
+        <div className='rounded-2xl border border-border bg-surface px-5 py-12 text-center text-sm text-muted'>
+          Loading player...
+        </div>
+      )}
+
+      {!isLoading && (isError || (hasValidId && !player)) && (
+        <p
+          role='alert'
+          className='rounded-xl border border-danger/20 bg-danger/5 px-5 py-8 text-center text-sm text-danger'
+        >
+          Unable to load this player. Please try again.
+        </p>
+      )}
+
+      {player && (
+        <main className='overflow-hidden rounded-2xl border border-border bg-card'>
+          <header className='relative flex flex-col items-center gap-6 bg-linear-to-br from-primary/15 via-card to-card p-6 text-center sm:flex-row sm:items-end sm:p-8 sm:text-left'>
+            <div className='flex size-40 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border bg-background/80 p-2 shadow-sm sm:size-48'>
+              <img
+                src={playerImg?.url ?? playerPlaceholder}
+                alt={`${player.name} portrait`}
+                className='size-full object-cover'
+              />
+            </div>
+
+            <div className='min-w-0 flex-1 pb-1'>
+              <p className='text-xs font-semibold uppercase tracking-[0.16em] text-primary'>
+                Player profile
+              </p>
+              <h1 className='mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl'>
+                {player.name}
+              </h1>
+              <div className='mt-3 flex flex-wrap items-center justify-center gap-3 sm:justify-start'>
+                <CountryImg
+                  countryImg={countryImg || undefined}
+                  countryName={country || undefined}
+                  size='lg'
+                />
+                <span className='rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-semibold text-muted'>
+                  {capitalizeString(player.preferredFoot)} foot
+                </span>
+              </div>
+            </div>
+
+            <div className='flex shrink-0 flex-col items-center rounded-2xl border border-border bg-background/80 px-6 py-4'>
+              <span className='text-[10px] font-bold uppercase tracking-[0.18em] text-muted'>
+                Overall
+              </span>
+              <span
+                style={{ color: determineOverallTextColor(player.overall) }}
+                className='mt-1 text-5xl font-bold leading-none tabular-nums'
+              >
+                {player.overall}
+              </span>
+            </div>
+          </header>
+
+          <section
+            aria-label='Player details'
+            className='grid gap-3 border-t border-border p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-5'
+          >
+            <article className='flex items-center gap-3 rounded-xl border border-border bg-background p-4'>
+              <div className='flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary'>
+                <CalendarDays size={19} aria-hidden='true' />
+              </div>
+              <div className='min-w-0'>
+                <h2 className='text-xs font-medium uppercase tracking-wide text-muted'>
+                  Age
+                </h2>
+                <p className='mt-1 truncate text-sm font-semibold text-foreground'>
+                  {playerAge === '—' ? playerAge : `${playerAge} years`}
+                </p>
+              </div>
+            </article>
+
+            <article className='flex items-center gap-3 rounded-xl border border-border bg-background p-4'>
+              <div className='flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary'>
+                <Cake size={19} aria-hidden='true' />
+              </div>
+              <div className='min-w-0'>
+                <h2 className='text-xs font-medium uppercase tracking-wide text-muted'>
+                  Date of birth
+                </h2>
+                <p className='mt-1 truncate text-sm font-semibold text-foreground'>
+                  {formatDate(player.birthDate)}
+                </p>
+              </div>
+            </article>
+
+            <article className='flex items-center gap-3 rounded-xl border border-border bg-background p-4'>
+              <div className='flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary'>
+                <Ruler size={19} aria-hidden='true' />
+              </div>
+              <div className='min-w-0'>
+                <h2 className='text-xs font-medium uppercase tracking-wide text-muted'>
+                  Height
+                </h2>
+                <p className='mt-1 truncate text-sm font-semibold text-foreground'>
+                  {player.height} m
+                </p>
+              </div>
+            </article>
+
+            <article className='flex items-center gap-3 rounded-xl border border-border bg-background p-4'>
+              <div className='flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary'>
+                <Weight size={19} aria-hidden='true' />
+              </div>
+              <div className='min-w-0'>
+                <h2 className='text-xs font-medium uppercase tracking-wide text-muted'>
+                  Weight
+                </h2>
+                <p className='mt-1 truncate text-sm font-semibold text-foreground'>
+                  {player.weight} kg
+                </p>
+              </div>
+            </article>
+
+            <article className='flex items-center gap-3 rounded-xl border border-border bg-background p-4'>
+              <div className='flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary'>
+                <Footprints size={19} aria-hidden='true' />
+              </div>
+              <div className='min-w-0'>
+                <h2 className='text-xs font-medium uppercase tracking-wide text-muted'>
+                  Preferred foot
+                </h2>
+                <p className='mt-1 truncate text-sm font-semibold text-foreground'>
+                  {capitalizeString(player.preferredFoot)}
+                </p>
+              </div>
+            </article>
+          </section>
+        </main>
+      )}
+    </EntityDetailsPage>
   );
 };
 
