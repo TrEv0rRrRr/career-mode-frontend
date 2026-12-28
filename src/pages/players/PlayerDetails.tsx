@@ -4,6 +4,8 @@ import { useParams } from 'react-router';
 const PlayerDetails = () => {
   const { playerId } = useParams();
 
+  const id = Number(playerId);
+
   return (
     <div>
       <BackButton />
