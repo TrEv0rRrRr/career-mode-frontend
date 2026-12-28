@@ -24,5 +24,5 @@ export const useCountries = (countryId?: number | null) => {
 
   const countryImg = getEntityImage(countryImgs, countryId);
 
-  return { countries, country, countryImg };
+  return { countriesQuery, countries, country, countryImg };
 };
