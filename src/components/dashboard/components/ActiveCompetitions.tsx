@@ -5,6 +5,7 @@ import { useImages } from '@/hooks/entities/image/useImages.ts';
 import competitionPlaceholder from '@/images/placeholders/competition.png';
 import { ImageEntityType } from '@/types/enums.ts';
 import { Trophy } from 'lucide-react';
+import { Link } from 'react-router';
 
 const ActiveCompetitions = () => {
   const { careerId } = useCareerContext();
@@ -49,29 +50,33 @@ const ActiveCompetitions = () => {
             );
 
             return (
-              <li
-                key={edition.id}
-                className='flex items-center gap-4 px-5 py-3'
-                title={edition.competition.name}
+              <Link
+                to={`/competitions/${edition.competition.id}/editions/${edition.id}`}
               >
-                <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white p-1.5'>
-                  <img
-                    src={competitionImg?.url ?? competitionPlaceholder}
-                    alt={`${edition.competition.name} logo`}
-                    className='h-full w-full object-contain'
-                  />
-                </div>
+                <li
+                  key={edition.id}
+                  className='flex items-center gap-4 px-5 py-3'
+                  title={edition.competition.name}
+                >
+                  <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white p-1.5'>
+                    <img
+                      src={competitionImg?.url ?? competitionPlaceholder}
+                      alt={`${edition.competition.name} logo`}
+                      className='h-full w-full object-contain'
+                    />
+                  </div>
 
-                <div className='min-w-0 flex-1'>
-                  <p className='truncate text-sm font-medium text-foreground'>
-                    {edition.competition.name}
-                  </p>
+                  <div className='min-w-0 flex-1'>
+                    <p className='truncate text-sm font-medium text-foreground'>
+                      {edition.competition.name}
+                    </p>
 
-                  <p className='text-xs text-muted'>
-                    {edition.competition.format.replaceAll('_', ' ')}
-                  </p>
-                </div>
-              </li>
+                    <p className='text-xs text-muted'>
+                      {edition.competition.format.replaceAll('_', ' ')}
+                    </p>
+                  </div>
+                </li>
+              </Link>
             );
           })}
         </ul>

@@ -11,6 +11,7 @@ import {
   MatchStatus,
 } from '@/types/enums.ts';
 import { CalendarX2 } from 'lucide-react';
+import { Link } from 'react-router';
 
 interface DashboardMatchesProps {
   clubId: number;
@@ -80,112 +81,114 @@ const DashboardMatches = ({
               : undefined;
 
             return (
-              <li key={match.id} className='px-5 py-4'>
-                <div className='mb-4 flex items-center justify-between'>
-                  <div className='flex min-w-0 items-center gap-2'>
-                    <div className='flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white p-1'>
-                      <img
-                        src={competitionImg?.url ?? competitionPlaceholder}
-                        alt={`${match.competition.name} logo`}
-                        className='size-full object-contain'
-                      />
-                    </div>
-
-                    <span className='truncate text-xs font-medium text-muted'>
-                      {match.competition.name}
-                    </span>
-                  </div>
-
-                  <span className='font-mono text-xs text-muted'>
-                    {formatDate(match.date)}
-                  </span>
-                </div>
-
-                <div className='mb-3 flex items-center justify-between'>
-                  <span className='text-xs font-medium uppercase tracking-wide text-muted'>
-                    {match.matchday
-                      ? `Matchday ${match.matchday}`
-                      : match.type.replaceAll('_', ' ')}
-                  </span>
-                </div>
-
-                <div className='flex items-center justify-center gap-5'>
-                  <div className='flex min-w-0 flex-1 items-center justify-end gap-3'>
-                    <span className='truncate text-right text-sm font-medium'>
-                      {match.homeClub?.name}
-                    </span>
-
-                    <div className='flex size-9 shrink-0 items-center justify-center rounded-md bg-white p-1'>
-                      <img
-                        src={homeClubImg?.url ?? clubPlaceholder}
-                        alt={
-                          match.homeClub ? `${match.homeClub.name} logo` : ''
-                        }
-                        className='size-full object-contain'
-                      />
-                    </div>
-                  </div>
-
-                  {match.status === MatchStatus.SCHEDULED ? (
-                    <span className='shrink-0 rounded-md bg-elevated px-3 py-1.5 font-mono text-sm font-semibold text-muted'>
-                      VS
-                    </span>
-                  ) : (
-                    <div className='flex min-w-22.5 flex-col items-center gap-1'>
-                      <span className='rounded-md bg-elevated px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted'>
-                        {match.finishType?.replaceAll('_', ' ')}
-                      </span>
-
-                      <div className='flex items-center gap-2 font-mono text-2xl font-bold tabular-nums'>
-                        <span
-                          className={
-                            match.homeGoals > match.awayGoals
-                              ? 'text-success'
-                              : 'text-foreground'
-                          }
-                        >
-                          {match.homeGoals}
-                        </span>
-
-                        <span className='text-muted'>-</span>
-
-                        <span
-                          className={
-                            match.awayGoals > match.homeGoals
-                              ? 'text-success'
-                              : 'text-foreground'
-                          }
-                        >
-                          {match.awayGoals}
-                        </span>
+              <Link to={`/matches/${match.id}`}>
+                <li key={match.id} className='px-5 py-4'>
+                  <div className='mb-4 flex items-center justify-between'>
+                    <div className='flex min-w-0 items-center gap-2'>
+                      <div className='flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white p-1'>
+                        <img
+                          src={competitionImg?.url ?? competitionPlaceholder}
+                          alt={`${match.competition.name} logo`}
+                          className='size-full object-contain'
+                        />
                       </div>
 
-                      {match.finishType === MatchFinishType.PENALTIES && (
-                        <span className='font-mono text-xs font-medium text-muted'>
-                          {match.homePenaltyGoals} - {match.awayPenaltyGoals}{' '}
-                          pen.
-                        </span>
-                      )}
-                    </div>
-                  )}
-
-                  <div className='flex min-w-0 flex-1 items-center gap-3'>
-                    <div className='flex size-9 shrink-0 items-center justify-center rounded-md bg-white p-1'>
-                      <img
-                        src={awayClubImg?.url ?? clubPlaceholder}
-                        alt={
-                          match.awayClub ? `${match.awayClub.name} logo` : ''
-                        }
-                        className='size-full object-contain'
-                      />
+                      <span className='truncate text-xs font-medium text-muted'>
+                        {match.competition.name}
+                      </span>
                     </div>
 
-                    <span className='truncate text-sm font-medium'>
-                      {match.awayClub?.name}
+                    <span className='font-mono text-xs text-muted'>
+                      {formatDate(match.date)}
                     </span>
                   </div>
-                </div>
-              </li>
+
+                  <div className='mb-3 flex items-center justify-between'>
+                    <span className='text-xs font-medium uppercase tracking-wide text-muted'>
+                      {match.matchday
+                        ? `Matchday ${match.matchday}`
+                        : match.type.replaceAll('_', ' ')}
+                    </span>
+                  </div>
+
+                  <div className='flex items-center justify-center gap-5'>
+                    <div className='flex min-w-0 flex-1 items-center justify-end gap-3'>
+                      <span className='truncate text-right text-sm font-medium'>
+                        {match.homeClub?.name}
+                      </span>
+
+                      <div className='flex size-9 shrink-0 items-center justify-center rounded-md bg-white p-1'>
+                        <img
+                          src={homeClubImg?.url ?? clubPlaceholder}
+                          alt={
+                            match.homeClub ? `${match.homeClub.name} logo` : ''
+                          }
+                          className='size-full object-contain'
+                        />
+                      </div>
+                    </div>
+
+                    {match.status === MatchStatus.SCHEDULED ? (
+                      <span className='shrink-0 rounded-md bg-elevated px-3 py-1.5 font-mono text-sm font-semibold text-muted'>
+                        VS
+                      </span>
+                    ) : (
+                      <div className='flex min-w-22.5 flex-col items-center gap-1'>
+                        <span className='rounded-md bg-elevated px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted'>
+                          {match.finishType?.replaceAll('_', ' ')}
+                        </span>
+
+                        <div className='flex items-center gap-2 font-mono text-2xl font-bold tabular-nums'>
+                          <span
+                            className={
+                              match.homeGoals > match.awayGoals
+                                ? 'text-success'
+                                : 'text-foreground'
+                            }
+                          >
+                            {match.homeGoals}
+                          </span>
+
+                          <span className='text-muted'>-</span>
+
+                          <span
+                            className={
+                              match.awayGoals > match.homeGoals
+                                ? 'text-success'
+                                : 'text-foreground'
+                            }
+                          >
+                            {match.awayGoals}
+                          </span>
+                        </div>
+
+                        {match.finishType === MatchFinishType.PENALTIES && (
+                          <span className='font-mono text-xs font-medium text-muted'>
+                            {match.homePenaltyGoals} - {match.awayPenaltyGoals}{' '}
+                            pen.
+                          </span>
+                        )}
+                      </div>
+                    )}
+
+                    <div className='flex min-w-0 flex-1 items-center gap-3'>
+                      <div className='flex size-9 shrink-0 items-center justify-center rounded-md bg-white p-1'>
+                        <img
+                          src={awayClubImg?.url ?? clubPlaceholder}
+                          alt={
+                            match.awayClub ? `${match.awayClub.name} logo` : ''
+                          }
+                          className='size-full object-contain'
+                        />
+                      </div>
+
+                      <span className='truncate text-sm font-medium'>
+                        {match.awayClub?.name}
+                      </span>
+                    </div>
+                  </div>
+                </li>
+              </Link>
             );
           })}
         </ul>
