@@ -1,4 +1,4 @@
-import { IdIsRequiredException } from '@/exceptions/id-is-required.exception.ts';
+import { ValueIsRequiredException } from '@/exceptions/value-is-required.exception.ts';
 import { CompetitionEditionsService } from '@/services/entities/competition-editions.service.ts';
 import { useQuery } from '@tanstack/react-query';
 import { competitionEditionKeys } from './competition-edition-keys.ts';
@@ -12,9 +12,9 @@ export function useCompetitionEditionDetail(
     queryKey: competitionEditionKeys.matches(editionId, careerId),
     queryFn: () => {
       if (editionId === undefined)
-        throw new IdIsRequiredException('Competition Edition ID');
+        throw new ValueIsRequiredException('Competition Edition ID');
       if (careerId === undefined)
-        throw new IdIsRequiredException('Competition Edition ID');
+        throw new ValueIsRequiredException('Competition Edition ID');
       return CompetitionEditionsService.getFixture(editionId, careerId);
     },
     enabled: editionId !== undefined && careerId !== undefined,
@@ -26,9 +26,9 @@ export function useCompetitionEditionDetail(
     queryKey: competitionEditionKeys.detail(editionId, careerId),
     queryFn: () => {
       if (careerId === undefined)
-        throw new IdIsRequiredException('Competition Edition ID');
+        throw new ValueIsRequiredException('Competition Edition ID');
       if (editionId === undefined)
-        throw new IdIsRequiredException('Competition Edition ID');
+        throw new ValueIsRequiredException('Competition Edition ID');
       return CompetitionEditionsService.getEditionById(editionId, careerId);
     },
     enabled: editionId !== undefined && careerId !== undefined,
@@ -41,9 +41,9 @@ export function useCompetitionEditionDetail(
     queryKey: competitionEditionKeys.leagueStandings(editionId, careerId),
     queryFn: () => {
       if (careerId === undefined)
-        throw new IdIsRequiredException('Competition Edition ID');
+        throw new ValueIsRequiredException('Competition Edition ID');
       if (editionId === undefined)
-        throw new IdIsRequiredException('Competition Edition ID');
+        throw new ValueIsRequiredException('Competition Edition ID');
       return CompetitionEditionsService.getLeagueStandings(editionId, careerId);
     },
     enabled: editionId !== undefined && careerId !== undefined,
