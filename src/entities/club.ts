@@ -1,5 +1,5 @@
 import type { Confederation } from '../types/enums.ts';
-import type { Stadium } from './stadium.ts';
+import type { StadiumSummary } from './stadium.ts';
 
 export interface Club {
   id: number;
@@ -10,7 +10,7 @@ export interface Club {
   primaryColor: string;
   secondaryColor: string;
   foundationDate: string;
-  stadium: Stadium;
+  stadium: StadiumSummary;
 }
 
 export type ClubSummary = Omit<

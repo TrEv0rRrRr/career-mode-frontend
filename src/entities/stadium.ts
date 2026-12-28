@@ -13,5 +13,5 @@ export interface Stadium {
 
 export type StadiumSummary = Omit<
   Stadium,
-  'capacity' | 'openingDate' | 'homeClub' | 'homeNationalTeam'
+  'openingDate' | 'homeClub' | 'homeNationalTeam'
 >;
