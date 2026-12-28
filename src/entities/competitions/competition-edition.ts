@@ -1,10 +1,11 @@
-import type { CompetitionType } from "../../types/enums.ts";
-import type { Optional } from "../../types/optional.ts";
-import type { ParticipantTeam } from "../../types/participant-team.ts";
-import type { ClubSummary } from "../club.ts";
-import type { NationalTeamSummary } from "../national-team.ts";
-import type { StadiumSummary } from "../stadium.ts";
-import type { Competition } from "./competition.ts";
+import type { CompetitionType } from '../../types/enums.ts';
+import type { Optional } from '../../types/optional.ts';
+import type { ParticipantTeam } from '../../types/participant-team.ts';
+import type { ClubSummary } from '../club.ts';
+import type { NationalTeamSummary } from '../national-team.ts';
+import type { SeasonSummary } from '../season.ts';
+import type { StadiumSummary } from '../stadium.ts';
+import type { Competition } from './competition.ts';
 
 export type ParticipantClub = ParticipantTeam & {
   club: ClubSummary;
@@ -16,7 +17,7 @@ export type ParticipantNationalTeam = ParticipantTeam & {
 
 interface BaseCompetitionEdition {
   id: number;
-  season: string;
+  season: SeasonSummary;
   finalStadium: Optional<StadiumSummary>;
 }
 
