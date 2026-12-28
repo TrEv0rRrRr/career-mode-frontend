@@ -4,7 +4,7 @@ import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { useClub } from '@/hooks/entities/club/useClub.ts';
 import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
-import BackButton from '@/shared/ui/BackButton.tsx';
+import EntityDetailsPage from '@/shared/pages/EntityDetailsPage.tsx';
 import CountryImg from '@/shared/ui/CountryImg.tsx';
 import { ImageEntityType } from '@/types/enums.ts';
 import { CalendarDays, Hash, MapPin, Users } from 'lucide-react';
@@ -35,8 +35,7 @@ const ClubDetails = () => {
   const country = countries.get(Number(club?.countryId));
 
   return (
-    <div className='flex flex-col gap-6' key={clubId}>
-      <BackButton />
+    <EntityDetailsPage entityId={id}>
       {club && (
         <main className='overflow-hidden rounded-2xl border border-border bg-card'>
           <header className='flex flex-col items-center gap-5 bg-linear-to-br from-primary/10 via-card to-card p-6 text-center sm:flex-row sm:items-center sm:p-8 sm:text-left'>
@@ -123,7 +122,7 @@ const ClubDetails = () => {
           </section>
         </main>
       )}
-    </div>
+    </EntityDetailsPage>
   );
 };
 
