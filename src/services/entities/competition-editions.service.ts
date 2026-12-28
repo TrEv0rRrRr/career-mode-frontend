@@ -10,17 +10,32 @@ export class CompetitionEditionsService {
     return data;
   }
 
-  static async getFixture(editionId: number): Promise<Match[]> {
+  static async getFixture(
+    editionId: number,
+    careerId: number,
+  ): Promise<Match[]> {
     const { data } = await api.get<Match[]>(
-      `/competitions/editions/${editionId}/matches`,
+      `/competitions/${careerId}/editions/${editionId}/matches`,
     );
     return data;
   }
 
-  static async getEditionById(editionId: number): Promise<CompetitionEdition> {
+  static async getEditionById(
+    editionId: number,
+    careerId: number,
+  ): Promise<CompetitionEdition> {
     const { data } = await api.get<CompetitionEdition>(
-      `/competitions/editions/${editionId}`,
+      `/competitions/${careerId}/editions/${editionId}`,
     );
+    return data;
+  }
+
+  // ! Cambiar tipo de rpta (api.get<>())
+  static async getLeagueStandings(editionId: number, careerId: number) {
+    const { data } = await api.get<void>(
+      `/competitions/${careerId}/editions/${editionId}/standings`,
+    );
+
     return data;
   }
 }
