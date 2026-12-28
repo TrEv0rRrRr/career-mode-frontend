@@ -6,10 +6,10 @@ import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
 import EntityDetailsPage from '@/shared/pages/EntityDetailsPage.tsx';
 import CountryImg from '@/shared/ui/CountryImg.tsx';
+import DetailCard from '@/shared/ui/DetailCard.tsx';
 import { ImageEntityType } from '@/types/enums.ts';
 import { CalendarDays, Hash, MapPin, Users } from 'lucide-react';
 import { Link, useParams } from 'react-router';
-import DetailCard from './ui/DetailCard.tsx';
 
 const ClubDetails = () => {
   const { clubId } = useParams();
