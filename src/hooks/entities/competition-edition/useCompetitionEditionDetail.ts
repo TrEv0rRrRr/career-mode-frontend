@@ -12,7 +12,7 @@ export function useCompetitionEditionDetail(
     queryKey: competitionEditionKeys.matches(editionId, careerId),
     queryFn: () => {
       if (editionId === undefined)
-        throw new ValueIsRequiredException('Competition Edition ID');
+        throw new ValueIsRequiredException('Career ID');
       if (careerId === undefined)
         throw new ValueIsRequiredException('Competition Edition ID');
       return CompetitionEditionsService.getFixture(editionId, careerId);
@@ -26,7 +26,7 @@ export function useCompetitionEditionDetail(
     queryKey: competitionEditionKeys.detail(editionId, careerId),
     queryFn: () => {
       if (careerId === undefined)
-        throw new ValueIsRequiredException('Competition Edition ID');
+        throw new ValueIsRequiredException('Career ID');
       if (editionId === undefined)
         throw new ValueIsRequiredException('Competition Edition ID');
       return CompetitionEditionsService.getEditionById(editionId, careerId);
@@ -41,7 +41,7 @@ export function useCompetitionEditionDetail(
     queryKey: competitionEditionKeys.leagueStandings(editionId, careerId),
     queryFn: () => {
       if (careerId === undefined)
-        throw new ValueIsRequiredException('Competition Edition ID');
+        throw new ValueIsRequiredException('Career ID');
       if (editionId === undefined)
         throw new ValueIsRequiredException('Competition Edition ID');
       return CompetitionEditionsService.getLeagueStandings(editionId, careerId);
