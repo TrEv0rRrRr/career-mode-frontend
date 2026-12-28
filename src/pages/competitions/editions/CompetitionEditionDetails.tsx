@@ -16,6 +16,7 @@ import {
   CompetitionFormat,
   CompetitionType,
   ImageEntityType,
+  MatchType,
 } from '@/types/enums.ts';
 import { CalendarDays, MapPin, Trophy } from 'lucide-react';
 import { useMemo } from 'react';
@@ -29,6 +30,7 @@ interface ParticipantListItem {
   key: string;
   name: string;
   imageUrl?: string;
+  href?: string;
   position: number | null;
   points: number | null;
 }
@@ -81,6 +83,12 @@ const CompetitionEditionDetails = () => {
     [editionFixture],
   );
 
+  const finalMatch = fixture.find((match) => match.type === MatchType.FINAL);
+  const finalStadium =
+    editionDetail?.finalStadium?.name != null
+      ? editionDetail.finalStadium
+      : finalMatch?.stadium;
+
   const participantRows: ParticipantListItem[] = useMemo(() => {
     if (!editionDetail) return [];
 
@@ -100,6 +108,7 @@ const CompetitionEditionDetails = () => {
           imageUrl: isClub
             ? getEntityImage(clubImages, team.id)?.url
             : getEntityImage(nationalTeamImages, team.id)?.url,
+          href: isClub ? `/clubs/${team.id}` : undefined,
           position: participant.position,
           points: participant.points,
         };
@@ -151,6 +160,10 @@ const CompetitionEditionDetails = () => {
           key,
           name: matchTeam.team.name,
           imageUrl: matchTeam.imageUrl,
+          href:
+            matchTeam.type === 'club'
+              ? `/clubs/${matchTeam.team.id}`
+              : undefined,
           position: null,
           points: null,
         });
@@ -189,6 +202,10 @@ const CompetitionEditionDetails = () => {
           'club' in participant
             ? participant.club.name
             : participant.nationalTeam.name,
+        href:
+          'club' in participant
+            ? `/clubs/${participant.club.id}`
+            : undefined,
         imageUrl:
           'club' in participant
             ? getEntityImage(clubImages, participant.club.id)?.url
@@ -287,11 +304,39 @@ const CompetitionEditionDetails = () => {
               )}
             </div>
 
-            {editionDetail.finalStadium && (
-              <p className='mt-5 flex items-center justify-center gap-2 border-t border-border/70 pt-4 text-sm text-muted sm:justify-start'>
-                <MapPin size={16} aria-hidden='true' />
-                Final at {editionDetail.finalStadium.name}
-              </p>
+            {finalStadium?.name && (
+              <div className='mt-5 border-t border-border/70 pt-4'>
+                {finalStadium.id ? (
+                  <Link
+                    to={`/stadiums/${finalStadium.id}`}
+                    className='group flex items-center gap-3 rounded-xl border border-border bg-background/70 p-3 transition-colors hover:border-primary/40 hover:bg-elevated'
+                  >
+                    <span className='flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary'>
+                      <MapPin size={18} aria-hidden='true' />
+                    </span>
+                    <span className='min-w-0 flex-1'>
+                      <span className='block text-[10px] font-semibold uppercase tracking-wide text-muted'>
+                        Final venue
+                      </span>
+                      <span className='mt-0.5 block truncate text-sm font-semibold text-foreground group-hover:text-primary'>
+                        {finalStadium.name}
+                      </span>
+                    </span>
+                    <span className='shrink-0 text-xs font-medium text-primary'>
+                      View stadium
+                    </span>
+                  </Link>
+                ) : (
+                  <p className='flex items-center gap-3 rounded-xl border border-border bg-background/70 p-3 text-sm font-semibold text-foreground'>
+                    <MapPin
+                      size={18}
+                      className='shrink-0 text-primary'
+                      aria-hidden='true'
+                    />
+                    Final venue: {finalStadium.name}
+                  </p>
+                )}
+              </div>
             )}
           </header>
 
@@ -340,6 +385,7 @@ const CompetitionEditionDetails = () => {
                     key={participant.key}
                     name={participant.name}
                     imageUrl={participant.imageUrl}
+                    href={participant.href}
                     position={participant.position}
                     points={participant.points}
                     competitionPlaceholder={clubPlaceholder}
