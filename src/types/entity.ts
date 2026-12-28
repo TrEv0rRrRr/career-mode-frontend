@@ -1,10 +1,10 @@
 import type { Club } from '@/entities/club.ts';
 import type { Competition } from '@/entities/competitions/competition.ts';
 import type { Manager } from '@/entities/manager.ts';
+import type { Match } from '@/entities/match.ts';
 import type { Player } from '@/entities/player.ts';
 import type { Stadium } from '@/entities/stadium.ts';
 import type { Transfer } from '@/entities/transfer.ts';
-import type { Match } from 'date-fns';
 
 export type Entity =
   | Player
@@ -13,7 +13,8 @@ export type Entity =
   | Manager
   | Transfer
   | Match
-  | Stadium;
+  | Stadium
+  | undefined;
 
 export type EntityArr =
   | Player[]
