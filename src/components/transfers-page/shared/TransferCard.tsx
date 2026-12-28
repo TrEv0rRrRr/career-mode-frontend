@@ -53,7 +53,7 @@ const TransferCard = ({
   const transferColor = TRANSFER_TYPE_COLORS[transfer.type];
 
   return (
-    <article className='group/transfer-card grid gap-5 rounded-xl border border-border bg-surface p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center'>
+    <article className='grid gap-5 rounded-xl border border-border bg-surface p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-center'>
       <div className='flex min-w-0 items-center justify-center gap-3 sm:gap-5'>
         <TransferClubPanel
           clubId={transfer.fromClub?.id}
@@ -92,7 +92,10 @@ const TransferCard = ({
         />
       </div>
 
-      <Link to={`/players/${transfer.player.id}`}>
+      <Link
+        to={`/players/${transfer.player.id}`}
+        className='group/player block min-w-0'
+      >
         <div className='flex min-w-0 items-center gap-4 border-t border-border pt-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0'>
           <div className='flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-elevated sm:size-24'>
             <img
@@ -106,7 +109,7 @@ const TransferCard = ({
 
           <div className='min-w-0 flex-1'>
             <div className='flex flex-wrap items-center justify-between gap-2'>
-              <h3 className='truncate text-base font-semibold text-foreground transition-colors group-hover/transfer-card:text-primary sm:text-lg'>
+              <h3 className='truncate text-base font-semibold text-foreground transition-colors group-hover/player:text-primary sm:text-lg'>
                 {transfer.player.name}
               </h3>
               <span className='text-xs text-muted'>
