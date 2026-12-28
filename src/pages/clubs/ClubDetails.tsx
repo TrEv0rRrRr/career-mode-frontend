@@ -7,8 +7,9 @@ import { useImages } from '@/hooks/entities/image/useImages.ts';
 import BackButton from '@/shared/ui/BackButton.tsx';
 import CountryImg from '@/shared/ui/CountryImg.tsx';
 import { ImageEntityType } from '@/types/enums.ts';
-import { CalendarDays, MapPin, Users } from 'lucide-react';
-import { useParams } from 'react-router';
+import { CalendarDays, Hash, MapPin, Users } from 'lucide-react';
+import { Link, useParams } from 'react-router';
+import DetailCard from './ui/DetailCard.tsx';
 
 const ClubDetails = () => {
   const { clubId } = useParams();
@@ -68,49 +69,57 @@ const ClubDetails = () => {
 
           <section
             aria-label='Club information'
-            className='grid gap-3 border-t border-border p-4 sm:grid-cols-3 sm:p-6'
+            className='grid gap-3 border-t border-border p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-3'
           >
-            <article className='flex items-center gap-3 rounded-xl border border-border bg-background p-4'>
-              <div className='flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary'>
-                <CalendarDays size={19} aria-hidden='true' />
-              </div>
-              <div className='min-w-0'>
-                <h2 className='text-xs font-medium uppercase tracking-wide text-muted'>
-                  Founded
-                </h2>
-                <p className='mt-1 truncate text-sm font-semibold text-foreground'>
-                  {formatDate(club.foundationDate)}
-                </p>
-              </div>
-            </article>
+            <DetailCard
+              cardTitle='Short name'
+              cardContent={club.shortName}
+              Icon={Hash}
+            />
 
-            <article className='flex items-center gap-3 rounded-xl border border-border bg-background p-4'>
-              <div className='flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary'>
-                <MapPin size={19} aria-hidden='true' />
-              </div>
-              <div className='min-w-0'>
-                <h2 className='text-xs font-medium uppercase tracking-wide text-muted'>
-                  Home stadium
-                </h2>
-                <p className='mt-1 truncate text-sm font-semibold text-foreground'>
-                  {club.stadium.name}
-                </p>
-              </div>
-            </article>
+            <DetailCard
+              cardTitle='Founded'
+              cardContent={formatDate(club.foundationDate)}
+              Icon={CalendarDays}
+            />
 
-            <article className='flex items-center gap-3 rounded-xl border border-border bg-background p-4'>
-              <div className='flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary'>
-                <Users size={19} aria-hidden='true' />
-              </div>
-              <div className='min-w-0'>
-                <h2 className='text-xs font-medium uppercase tracking-wide text-muted'>
-                  Stadium capacity
-                </h2>
-                <p className='mt-1 truncate text-sm font-semibold text-foreground'>
-                  {formatStadiumCapacity(club.stadium.capacity)}
-                </p>
-              </div>
-            </article>
+            <Link to={`/stadiums/${club.stadium.id}`}>
+              <DetailCard
+                cardTitle='Home stadium'
+                cardContent={club.stadium.name}
+                Icon={MapPin}
+              />
+            </Link>
+
+            <DetailCard
+              cardTitle='Primary color'
+              cardContent={club.primaryColor}
+            >
+              <span
+                className='size-10 shrink-0 rounded-lg border border-border'
+                style={{ backgroundColor: club.primaryColor }}
+                aria-hidden='true'
+              />
+            </DetailCard>
+
+            <DetailCard
+              cardTitle=' Secondary color'
+              cardContent={club.secondaryColor}
+            >
+              <span
+                className='size-10 shrink-0 rounded-lg border border-border'
+                style={{ backgroundColor: club.secondaryColor }}
+                aria-hidden='true'
+              />
+            </DetailCard>
+
+            <Link to={`/stadiums/${club.stadium.id}`}>
+              <DetailCard
+                cardTitle='Stadium capacity'
+                cardContent={formatStadiumCapacity(club.stadium.capacity)}
+                Icon={Users}
+              />
+            </Link>
           </section>
         </main>
       )}
