@@ -8,6 +8,7 @@ import { formatDate } from '@/helpers/formatDate.ts';
 import { formatTransferFee } from '@/helpers/formatTransferFee.ts';
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { getPlayerAge } from '@/helpers/getPlayerAge.ts';
+import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import playerPlaceholder from '@/images/placeholders/player.png';
 import { TransferType } from '@/types/enums.ts';
 import { ArrowRight, ArrowRightLeft } from 'lucide-react';
@@ -17,7 +18,6 @@ interface TransferCardProps {
   transfer: TransferRecord;
   clubImages: Image[] | undefined;
   playerImages: Image[] | undefined;
-  countryImages: Image[] | undefined;
   player:
     | {
         overall: number;
@@ -25,16 +25,13 @@ interface TransferCardProps {
         countryId: number;
       }
     | undefined;
-  countryName: string | undefined;
 }
 
 const TransferCard = ({
   transfer,
   clubImages,
   playerImages,
-  countryImages,
   player,
-  countryName,
 }: TransferCardProps) => {
   const fromClubImage =
     transfer.fromClub?.id != null
@@ -47,10 +44,7 @@ const TransferCard = ({
       : undefined;
 
   const playerImage = getEntityImage(playerImages, transfer.player.id);
-
-  const countryImage = player
-    ? getEntityImage(countryImages, player.countryId)
-    : undefined;
+  const { country, countryImg } = useCountries(player?.countryId);
 
   const isLoan = transfer.type === TransferType.LOAN;
 
@@ -141,15 +135,15 @@ const TransferCard = ({
             </span>
           </div>
           <div className='mt-1 flex items-center gap-2 text-xs text-muted'>
-            {countryImage && (
+            {countryImg && (
               <img
-                src={countryImage.url}
+                src={countryImg.url}
                 alt=''
                 className='size-4 rounded-full object-cover'
               />
             )}
             <span className='truncate'>
-              {countryName ?? transfer.player.nationality}
+              {country ?? transfer.player.nationality}
             </span>
             <span className='size-1 shrink-0 rounded-full bg-border' />
             <span>{transfer.seasonCode}</span>

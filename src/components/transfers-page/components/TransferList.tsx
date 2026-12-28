@@ -9,21 +9,16 @@ interface TransferListProps {
     number,
     { overall: number; birthDate: string; countryId: number }
   >;
-  countryNames: Map<number, string>;
   clubImages: Image[] | undefined;
   playerImages: Image[] | undefined;
-  countryImages: Image[] | undefined;
 }
 
 const TransferList = ({
   transfers,
   playerById,
-  countryNames,
   clubImages,
   playerImages,
-  countryImages,
 }: TransferListProps) => {
-
   if (transfers.length === 0) {
     return (
       <div className='flex flex-col items-center rounded-xl border border-border bg-surface px-5 py-14 text-center'>
@@ -51,11 +46,7 @@ const TransferList = ({
               transfer={transfer}
               clubImages={clubImages}
               playerImages={playerImages}
-              countryImages={countryImages}
               player={player}
-              countryName={
-                player ? countryNames.get(player.countryId) : undefined
-              }
             />
           </li>
         );

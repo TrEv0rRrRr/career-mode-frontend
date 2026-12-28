@@ -4,14 +4,13 @@ import TransferFilters, {
 } from '@/components/transfers-page/ui/TransferFilters.tsx';
 import TransfersPagination from '@/components/transfers-page/ui/TransfersPagination.tsx';
 import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
-import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
 import { usePlayers } from '@/hooks/entities/player/usePlayers.ts';
 import { useSeasons } from '@/hooks/entities/season/useSeasons.ts';
+import { ImageEntityType } from '@/types/enums.ts';
 import axios from 'axios';
 import { ArrowLeftRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { ImageEntityType } from '@/types/enums.ts';
 
 const TRANSFERS_PER_PAGE = 10;
 
@@ -24,10 +23,8 @@ const Transfers = () => {
     error: seasonsError,
   } = useSeasons(careerId);
   const { data: players, isLoading: isPlayersLoading } = usePlayers();
-  const { data: countries } = useCountries();
   const { data: clubImages } = useImages(ImageEntityType.CLUBS);
   const { data: playerImages } = useImages(ImageEntityType.PLAYERS);
-  const { data: countryImages } = useImages(ImageEntityType.COUNTRIES);
 
   const [direction, setDirection] = useState<TransferDirection>('all');
   const [selectedSeasonId, setSelectedSeasonId] = useState('all');
@@ -45,6 +42,7 @@ const Transfers = () => {
       ),
     [seasons],
   );
+
   const seasonLabels = useMemo(() => {
     return new Map(
       (seasons ?? []).map((season) => [season.id, season.code] as const),
@@ -58,13 +56,10 @@ const Transfers = () => {
         .sort((first, second) => first.id - second.id),
     [seasonLabels],
   );
+
   const playerById = useMemo(
     () => new Map(players?.map((player) => [player.id, player])),
     [players],
-  );
-  const countryNames = useMemo(
-    () => new Map(countries?.map((country) => [country.id, country.name])),
-    [countries],
   );
 
   const filteredTransfers = useMemo(() => {
@@ -97,16 +92,20 @@ const Transfers = () => {
     1,
     Math.ceil(filteredTransfers.length / TRANSFERS_PER_PAGE),
   );
+
   const safeCurrentPage = Math.min(currentPage, totalPages);
+
   const visibleTransfers = filteredTransfers.slice(
     (safeCurrentPage - 1) * TRANSFERS_PER_PAGE,
     safeCurrentPage * TRANSFERS_PER_PAGE,
   );
+
   const isLoading = isCareerLoading || isSeasonsLoading || isPlayersLoading;
+
   const seasonErrorMessage = axios.isAxiosError<{ message?: string }>(
     seasonsError,
   )
-    ? seasonsError.response?.data?.message ?? seasonsError.message
+    ? (seasonsError.response?.data?.message ?? seasonsError.message)
     : seasonsError instanceof Error
       ? seasonsError.message
       : 'Unable to load transfers. Please try again.';
@@ -189,10 +188,8 @@ const Transfers = () => {
           <TransferList
             transfers={visibleTransfers}
             playerById={playerById}
-            countryNames={countryNames}
             clubImages={clubImages}
             playerImages={playerImages}
-            countryImages={countryImages}
           />
 
           <TransfersPagination
