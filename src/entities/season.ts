@@ -1,7 +1,7 @@
-import type { TransferType } from "../types/enums.ts";
-import type { Optional } from "../types/optional.ts";
-import type { ClubSummary } from "./club.ts";
-import type { CompetitionSummary } from "./competitions/competition.ts";
+import type { TransferType } from '../types/enums.ts';
+import type { Optional } from '../types/optional.ts';
+import type { ClubSummary } from './club.ts';
+import type { CompetitionSummary } from './competitions/competition.ts';
 
 type PlayerTransferResponseDto = {
   id: number;
@@ -13,7 +13,7 @@ type PlayerTransferResponseDto = {
 type TransfersResponse = {
   id: number;
   fee: number;
-  date: Date;
+  date: string;
   type: TransferType;
   player: PlayerTransferResponseDto;
   fromClub: Optional<ClubSummary>;
@@ -41,8 +41,8 @@ export interface Season {
   id: number;
   code: string;
   notes: string | null;
-  startDate: Date;
-  endDate: Date;
+  startDate: string;
+  endDate: string;
   careerId: number;
   transfers: TransfersResponse[];
   clubSeasonStats: ClubSeasonStatsResponse[];
