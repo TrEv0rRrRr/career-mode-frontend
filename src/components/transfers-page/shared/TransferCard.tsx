@@ -7,7 +7,7 @@ import { determineOverallTextColor } from '@/helpers/determineOverallTextColor.t
 import { formatDate } from '@/helpers/formatDate.ts';
 import { formatTransferFee } from '@/helpers/formatTransferFee.ts';
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
-import { getPlayerAge } from '@/helpers/getPlayerAge.ts';
+import { getPersonAge } from '@/helpers/getPersonAge.ts';
 import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import playerPlaceholder from '@/images/placeholders/player.png';
 import { TransferType } from '@/types/enums.ts';
@@ -170,7 +170,7 @@ const TransferCard = ({
                 Age
               </dt>
               <dd className='mt-0.5 text-sm font-semibold tabular-nums text-foreground'>
-                {getPlayerAge(player?.birthDate, new Date(transfer.date))}
+                {getPersonAge(player?.birthDate, new Date(transfer.date))}
               </dd>
             </div>
             <div>
