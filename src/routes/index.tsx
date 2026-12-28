@@ -15,7 +15,7 @@ import ManagerDetails from '@/pages/managers/ManagerDetails.tsx';
 import Managers from '@/pages/managers/Managers';
 import MatchDetails from '@/pages/matches/MatchDetails.tsx';
 import NotFound from '@/pages/NotFound.tsx';
-import Office from '@/pages/office/Office.tsx';
+import Office from '@/pages/Office';
 import PlayerDetails from '@/pages/players/PlayerDetails.tsx';
 import Players from '@/pages/players/Players';
 import Settings from '@/pages/Settings.tsx';
