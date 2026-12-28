@@ -11,6 +11,14 @@ export interface Competition {
   format: CompetitionFormat;
   countryId: number | null;
   confederation: Confederation | null;
+  hasThirdPlaceMatch: boolean;
+  maxTeamsNumber: number;
+  hasTwoLeggedKnockout: boolean;
+  groups: number | null;
+  teamsPerGroup: number | null;
 }
 
-export type CompetitionSummary = Omit<Competition, 'type' | 'format'>;
+export type CompetitionSummary = Pick<
+  Competition,
+  'id' | 'name' | 'type' | 'format' | 'countryId' | 'confederation'
+>;
