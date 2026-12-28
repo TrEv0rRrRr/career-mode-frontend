@@ -9,7 +9,6 @@ import ClubDetails from '@/pages/clubs/ClubDetails.tsx';
 import Clubs from '@/pages/clubs/Clubs';
 import CompetitionDetails from '@/pages/competitions/CompetitionDetails.tsx';
 import Competitions from '@/pages/competitions/Competitions';
-import CompetitionEditionDetails from '@/pages/competitions/editions/CompetitionEditionDetails.tsx';
 import Dashboard from '@/pages/Dashboard.tsx';
 import ManagerDetails from '@/pages/managers/ManagerDetails.tsx';
 import Managers from '@/pages/managers/Managers';
@@ -63,10 +62,6 @@ export function AppRoutes() {
             <Route
               path='/competitions/:competitionId'
               element={<CompetitionDetails />}
-            />
-            <Route
-              path='/competitions/:competitionId/editions/:editionId'
-              element={<CompetitionEditionDetails />}
             />
             <Route path='/stadiums/:stadiumId' element={<StadiumDetails />} />
             <Route path='/matches/:matchId' element={<MatchDetails />} />
