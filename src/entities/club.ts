@@ -4,6 +4,7 @@ import type { StadiumSummary } from './stadium.ts';
 export interface Club {
   id: number;
   name: string;
+  shortName: string;
   countryId: number;
   confederation: Confederation;
   initialLeagueId: number;
@@ -20,4 +21,5 @@ export type ClubSummary = Omit<
   | 'primaryColor'
   | 'secondaryColor'
   | 'foundationDate'
+  | 'shortName'
 >;
