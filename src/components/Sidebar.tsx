@@ -1,5 +1,6 @@
 import {
   ArrowLeftRight,
+  BriefcaseBusiness,
   CalendarDays,
   ChevronLeft,
   ChevronRight,
@@ -37,6 +38,7 @@ const navigation = [
   {
     title: 'MANAGEMENT',
     items: [
+      { label: 'Office', path: '/office', icon: BriefcaseBusiness },
       { label: 'Transfers', path: '/transfers', icon: ArrowLeftRight },
       { label: 'Settings', path: '/settings', icon: Settings },
     ],
