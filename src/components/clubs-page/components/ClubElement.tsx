@@ -13,23 +13,13 @@ type ClubElementProps = {
 };
 
 const ClubElement = ({ club }: ClubElementProps) => {
-  const { data: countriesData } = useCountries();
-
-  const countries = new Map<number, string>(
-    countriesData?.map((c) => [c.id, c.name]),
-  );
-
-  const { data: countryImgs } = useImages(ImageEntityType.COUNTRIES);
+  const { country, countryImg } = useCountries(club.countryId);
 
   const { data: clubImgs } = useImages(ImageEntityType.CLUBS);
-
-  const countryImg = getEntityImage(countryImgs, club.countryId);
 
   const clubImg = getEntityImage(clubImgs, club.id);
 
   const { data: league } = useCompetition(club.initialLeagueId);
-
-  const country = countries.get(club.countryId);
 
   return (
     <Link to={`/clubs/${club.id}`}>

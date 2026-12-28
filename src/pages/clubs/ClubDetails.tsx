@@ -18,21 +18,11 @@ const ClubDetails = () => {
 
   const { data: club } = useClub(id);
 
-  const { data: countriesData } = useCountries();
-
-  const countries = new Map<number, string>(
-    countriesData?.map((c) => [c.id, c.name]),
-  );
+  const { country, countryImg } = useCountries(club?.countryId);
 
   const { data: clubImages } = useImages(ImageEntityType.CLUBS);
 
-  const { data: countryImages } = useImages(ImageEntityType.COUNTRIES);
-
   const clubImg = getEntityImage(clubImages, id);
-
-  const countryImg = getEntityImage(countryImages, Number(club?.countryId));
-
-  const country = countries.get(Number(club?.countryId));
 
   return (
     <EntityDetailsPage entityId={id}>

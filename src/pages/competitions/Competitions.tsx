@@ -24,7 +24,9 @@ const formats = [
 ];
 
 const Competitions = () => {
-  const { data: countries } = useCountries();
+  const { countriesQuery } = useCountries();
+
+  const countries = countriesQuery.data;
 
   const { data: competitions, isLoading, isError } = useCompetitions();
 

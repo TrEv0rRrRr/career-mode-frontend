@@ -32,7 +32,10 @@ type PlayerFilters = {
 
 const Players = () => {
   const { data: players, isLoading, isError } = usePlayers();
-  const { data: countries } = useCountries();
+
+  const { countriesQuery } = useCountries();
+
+  const countries = countriesQuery.data;
 
   const { control, register, reset } = useForm<PlayerFilters>({
     defaultValues: {

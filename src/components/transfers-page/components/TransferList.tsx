@@ -23,6 +23,7 @@ const TransferList = ({
   playerImages,
   countryImages,
 }: TransferListProps) => {
+
   if (transfers.length === 0) {
     return (
       <div className='flex flex-col items-center rounded-xl border border-border bg-surface px-5 py-14 text-center'>

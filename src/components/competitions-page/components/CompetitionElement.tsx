@@ -12,15 +12,11 @@ interface CompetitionElementProps {
 }
 
 const CompetitionElement = ({ competition }: CompetitionElementProps) => {
-  const { data: countriesData } = useCountries();
+  const { countries } = useCountries();
 
   const { data: competitionImgs } = useImages(ImageEntityType.COMPETITIONS);
 
   const competitionImg = getEntityImage(competitionImgs, competition.id);
-
-  const countries = new Map<number, string>(
-    countriesData?.map((c) => [c.id, c.name]),
-  );
 
   const competitionFormat = getCompetitionFormatLabel(competition.format);
 

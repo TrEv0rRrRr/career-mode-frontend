@@ -5,7 +5,9 @@ import {
 import type { Image } from '@/entities/image.ts';
 import { determineOverallTextColor } from '@/helpers/determineOverallTextColor.ts';
 import { formatDate } from '@/helpers/formatDate.ts';
+import { formatTransferFee } from '@/helpers/formatTransferFee.ts';
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
+import { getPlayerAge } from '@/helpers/getPlayerAge.ts';
 import playerPlaceholder from '@/images/placeholders/player.png';
 import { TransferType } from '@/types/enums.ts';
 import { ArrowRight, ArrowRightLeft } from 'lucide-react';
@@ -26,31 +28,6 @@ interface TransferCardProps {
   countryName: string | undefined;
 }
 
-const getPlayerAge = (birthDate: string | undefined, transferDate: Date) => {
-  if (!birthDate) return '—';
-
-  const birth = new Date(birthDate);
-  let age = transferDate.getFullYear() - birth.getFullYear();
-  const hasHadBirthday =
-    transferDate.getMonth() > birth.getMonth() ||
-    (transferDate.getMonth() === birth.getMonth() &&
-      transferDate.getDate() >= birth.getDate());
-
-  if (!hasHadBirthday) age -= 1;
-  return age >= 0 ? String(age) : '—';
-};
-
-const formatTransferFee = (fee: number) => {
-  if (fee === 0) return 'Free';
-
-  return new Intl.NumberFormat('en', {
-    style: 'currency',
-    currency: 'EUR',
-    notation: 'compact',
-    maximumFractionDigits: 1,
-  }).format(fee);
-};
-
 const TransferCard = ({
   transfer,
   clubImages,
@@ -63,16 +40,20 @@ const TransferCard = ({
     transfer.fromClub?.id != null
       ? getEntityImage(clubImages, transfer.fromClub.id)
       : undefined;
+
   const toClubImage =
     transfer.toClub?.id != null
       ? getEntityImage(clubImages, transfer.toClub.id)
       : undefined;
+
   const playerImage = getEntityImage(playerImages, transfer.player.id);
+
   const countryImage = player
     ? getEntityImage(countryImages, player.countryId)
     : undefined;
-  const transferDate = new Date(transfer.date);
+
   const isLoan = transfer.type === TransferType.LOAN;
+
   const transferColor = TRANSFER_TYPE_COLORS[transfer.type];
 
   return (
@@ -156,7 +137,7 @@ const TransferCard = ({
               {transfer.player.name}
             </h3>
             <span className='text-xs text-muted'>
-              {formatDate(transferDate)}
+              {formatDate(transfer.date)}
             </span>
           </div>
           <div className='mt-1 flex items-center gap-2 text-xs text-muted'>
@@ -195,7 +176,7 @@ const TransferCard = ({
                 Age
               </dt>
               <dd className='mt-0.5 text-sm font-semibold tabular-nums text-foreground'>
-                {getPlayerAge(player?.birthDate, transferDate)}
+                {getPlayerAge(player?.birthDate, new Date(transfer.date))}
               </dd>
             </div>
             <div>

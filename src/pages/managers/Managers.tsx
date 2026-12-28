@@ -20,7 +20,9 @@ export type SearchForm = z.infer<typeof searchSchema>;
 const Managers = () => {
   const { data: managers, isLoading, isError } = useManagers();
 
-  const { data: countries } = useCountries();
+  const { countriesQuery } = useCountries();
+
+  const countries = countriesQuery.data;
 
   const { control, register, reset } = useForm<SearchForm>({
     resolver: zodResolver(searchSchema),

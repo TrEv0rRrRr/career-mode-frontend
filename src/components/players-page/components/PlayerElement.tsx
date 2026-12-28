@@ -14,17 +14,9 @@ type PlayerElementProps = {
 };
 
 const PlayerElement = ({ player }: PlayerElementProps) => {
-  const { data: countriesData } = useCountries();
-
-  const countries = new Map<number, string>(
-    countriesData?.map((c) => [c.id, c.name]),
-  );
+  const { country, countryImg } = useCountries(player.countryId);
 
   const { data: playerImgs } = useImages(ImageEntityType.PLAYERS);
-
-  const { data: countryImgs } = useImages(ImageEntityType.COUNTRIES);
-
-  const countryImg = getEntityImage(countryImgs, player.countryId);
 
   const playerImg = getEntityImage(playerImgs, player.id);
 
@@ -33,8 +25,6 @@ const PlayerElement = ({ player }: PlayerElementProps) => {
   const playerWeight = `${player.weight} kg`;
 
   const overallTextColor = determineOverallTextColor(player.overall);
-
-  const country = countries.get(player.countryId);
 
   return (
     <EntityElement entity={player} entityName='players'>

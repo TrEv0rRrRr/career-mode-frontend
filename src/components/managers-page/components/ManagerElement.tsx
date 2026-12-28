@@ -13,17 +13,9 @@ type ManagerElementProps = {
 };
 
 export const ManagerElement = ({ manager }: ManagerElementProps) => {
-  const { data: countriesData } = useCountries();
-
-  const countries = new Map<number, string>(
-    countriesData?.map((c) => [c.id, c.name]),
-  );
+  const { country, countryImg } = useCountries(manager.countryId);
 
   const { data: managerImgs } = useImages(ImageEntityType.MANAGERS);
-
-  const { data: countryImgs } = useImages(ImageEntityType.COUNTRIES);
-
-  const countryImg = getEntityImage(countryImgs, manager.countryId);
 
   const managerImg = getEntityImage(managerImgs, manager.id);
 
@@ -32,8 +24,6 @@ export const ManagerElement = ({ manager }: ManagerElementProps) => {
   const now = new Date();
 
   const managerAge = `${differenceInYears(now, managerBirthDate).toString()} years`;
-
-  const country = countries.get(manager.countryId);
 
   return (
     <EntityElement entity={manager} entityName='managers'>
