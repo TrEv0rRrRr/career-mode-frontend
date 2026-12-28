@@ -6,9 +6,4 @@ export class CountriesService {
     const { data } = await api.get<Country[]>('/countries');
     return data;
   }
-
-  static async getById(id: number) {
-    const { data } = await api.get<Country>(`/countries/${id}`);
-    return data;
-  }
 }
