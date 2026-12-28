@@ -3,6 +3,7 @@ import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { useCompetition } from '@/hooks/entities/competition/useCompetition.ts';
 import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
+import ClubImage from '@/shared/ui/ClubImage.tsx';
 import CountryImg from '@/shared/ui/CountryImg';
 import { ImageEntityType } from '@/types/enums.ts';
 import { Link } from 'react-router';
@@ -30,26 +31,15 @@ const ClubElement = ({ club }: ClubElementProps) => {
 
   const country = countries.get(club.countryId);
 
-  const placeholderImg = '/src/images/placeholders/club.png';
-
   return (
     <Link to={`/clubs/${club.id}`}>
       <div className='flex items-center gap-4 p-4'>
-        <div
-          style={
-            {
-              '--fromColor': club.primaryColor,
-              '--toColor': club.secondaryColor,
-            } as React.CSSProperties
-          }
-          className='flex size-16 shrink-0 items-center justify-center rounded-lg bg-linear-to-b from-(--fromColor) to-(--toColor) p-2'
-        >
-          <img
-            src={clubImg?.url ?? placeholderImg}
-            alt={`${club.name} logo`}
-            className='size-full object-contain'
-          />
-        </div>
+        <ClubImage
+          clubName={club.name}
+          imgUrl={clubImg?.url}
+          primaryColor={club.primaryColor}
+          secondaryColor={club.secondaryColor}
+        />
 
         <div className='min-w-0 flex-1'>
           <h3 className='truncate font-semibold'>{club.name}</h3>
