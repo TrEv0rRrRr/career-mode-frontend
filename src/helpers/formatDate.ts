@@ -1,4 +1,6 @@
-export const formatDate = (d: Date) => {
+export const formatDate = (d: string | undefined) => {
+  if (d === undefined) throw new Error('Invalid date');
+
   const date = new Date(d);
 
   return new Intl.DateTimeFormat('es-PE', {
