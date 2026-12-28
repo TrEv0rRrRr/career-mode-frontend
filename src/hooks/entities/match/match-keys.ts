@@ -1,5 +1,6 @@
 export const matchKeys = {
-  all: ["matches"] as const,
+  all: ['matches'] as const,
 
-  detail: (id: number) => [...matchKeys.all, id] as const,
+  detail: (id: number | undefined, careerId: number | undefined) =>
+    [...matchKeys.all, id, careerId] as const,
 };
