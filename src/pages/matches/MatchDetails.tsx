@@ -290,22 +290,24 @@ const MatchDetails = () => {
               </h2>
             </div>
             <div className='grid gap-3 md:grid-cols-2'>
-              <article className='flex items-center gap-4 rounded-xl border border-border bg-surface p-4 sm:p-5'>
-                <div className='flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary'>
-                  <MapPin size={20} aria-hidden='true' />
-                </div>
-                <div className='min-w-0'>
-                  <p className='text-xs font-medium uppercase tracking-wide text-muted'>
-                    Stadium
-                  </p>
-                  <p className='mt-1 truncate font-semibold text-foreground'>
-                    {match.stadium.name}
-                  </p>
-                  <p className='mt-1 text-xs text-muted'>
-                    Capacity {match.stadium.capacity.toLocaleString()}
-                  </p>
-                </div>
-              </article>
+              <Link to={`/stadiums/${match.stadium.id}`}>
+                <article className='flex items-center gap-4 rounded-xl border border-border bg-surface p-4 sm:p-5'>
+                  <div className='flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary'>
+                    <MapPin size={20} aria-hidden='true' />
+                  </div>
+                  <div className='min-w-0'>
+                    <p className='text-xs font-medium uppercase tracking-wide text-muted'>
+                      Stadium
+                    </p>
+                    <p className='mt-1 truncate font-semibold text-foreground'>
+                      {match.stadium.name}
+                    </p>
+                    <p className='mt-1 text-xs text-muted'>
+                      Capacity {match.stadium.capacity.toLocaleString()}
+                    </p>
+                  </div>
+                </article>
+              </Link>
 
               <Link
                 to={`/competitions/${match.competition.id}/editions/${match.competitionEditionId}`}
