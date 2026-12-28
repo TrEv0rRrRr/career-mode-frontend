@@ -1,4 +1,5 @@
 import { formatDate } from '@/helpers/formatDate.ts';
+import { formatStadiumCapacity } from '@/helpers/formatStadiumCapacity.ts';
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { useClub } from '@/hooks/entities/club/useClub.ts';
 import { useCountries } from '@/hooks/entities/country/useCountries.ts';
@@ -106,8 +107,7 @@ const ClubDetails = () => {
                   Stadium capacity
                 </h2>
                 <p className='mt-1 truncate text-sm font-semibold text-foreground'>
-                  {new Intl.NumberFormat('en').format(club.stadium.capacity)}{' '}
-                  seats
+                  {formatStadiumCapacity(club.stadium.capacity)}
                 </p>
               </div>
             </article>
