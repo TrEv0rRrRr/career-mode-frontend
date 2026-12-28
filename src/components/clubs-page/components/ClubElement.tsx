@@ -54,7 +54,9 @@ const ClubElement = ({ club }: ClubElementProps) => {
         <div className='hidden items-center gap-8 text-sm text-muted md:flex'>
           <div>
             <p className='text-xs text-muted'>Stadium</p>
-            <p className='mt-0.5 font-medium text-foreground'>{club.stadium}</p>
+            <p className='mt-0.5 font-medium text-foreground'>
+              {club.stadium.name}
+            </p>
           </div>
 
           <div>
