@@ -1,7 +1,7 @@
 interface ClubImageProps {
-  primaryColor: string;
-  secondaryColor: string;
-  clubName: string;
+  primaryColor: string | undefined;
+  secondaryColor: string | undefined;
+  clubName: string | undefined;
   imgUrl: string | undefined;
   size?: string;
 }
