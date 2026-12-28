@@ -4,7 +4,6 @@ import { useClub } from '@/hooks/entities/club/useClub.ts';
 import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
 import BackButton from '@/shared/ui/BackButton.tsx';
-import ClubImage from '@/shared/ui/ClubImage.tsx';
 import CountryImg from '@/shared/ui/CountryImg.tsx';
 import { ImageEntityType } from '@/types/enums.ts';
 import { CalendarDays, MapPin, Users } from 'lucide-react';
@@ -40,12 +39,10 @@ const ClubDetails = () => {
         <main className='overflow-hidden rounded-2xl border border-border bg-card'>
           <header className='flex flex-col items-center gap-5 bg-linear-to-br from-primary/10 via-card to-card p-6 text-center sm:flex-row sm:items-center sm:p-8 sm:text-left'>
             <div className='flex size-36 shrink-0 items-center justify-center rounded-2xl border border-border bg-background/80 p-3 shadow-sm sm:size-40'>
-              <ClubImage
-                clubName={club.name}
-                imgUrl={clubImg?.url}
-                primaryColor={club.primaryColor}
-                secondaryColor={club.secondaryColor}
-                size='size-full'
+              <img
+                src={clubImg?.url ?? ''}
+                alt={`${club.name} logo`}
+                className='size-full object-contain'
               />
             </div>
             <div className='min-w-0'>
