@@ -14,24 +14,15 @@ import Dashboard from '@/pages/Dashboard.tsx';
 import ManagerDetails from '@/pages/managers/ManagerDetails.tsx';
 import Managers from '@/pages/managers/Managers';
 import MatchDetails from '@/pages/matches/MatchDetails.tsx';
+import NotFound from '@/pages/NotFound.tsx';
+import Office from '@/pages/office/Office.tsx';
 import PlayerDetails from '@/pages/players/PlayerDetails.tsx';
 import Players from '@/pages/players/Players';
 import Settings from '@/pages/Settings.tsx';
 import StadiumDetails from '@/pages/stadiums/StadiumDetails.tsx';
 import Transfers from '@/pages/Transfers';
-import ErrorPage from '@/shared/components/ErrorPage.tsx';
 import { Route, Routes } from 'react-router';
 import { MainLayout } from '../layouts/MainLayout';
-
-function NotFoundPage() {
-  return (
-    <ErrorPage
-      statusCode={404}
-      title='Page not found'
-      description='The page you are looking for does not exist or was moved.'
-    />
-  );
-}
 
 export function AppRoutes() {
   return (
@@ -53,6 +44,7 @@ export function AppRoutes() {
             <Route path='/managers' element={<Managers />} />
             <Route path='/competitions' element={<Competitions />} />
             <Route path='/calendar' element={<Calendar />} />
+            <Route path='/office' element={<Office />} />
             <Route path='/transfers' element={<Transfers />} />
             <Route path='/settings' element={<Settings />} />
 
@@ -74,7 +66,7 @@ export function AppRoutes() {
         </Route>
       </Route>
 
-      <Route path='*' element={<NotFoundPage />} />
+      <Route path='*' element={<NotFound />} />
     </Routes>
   );
 }
