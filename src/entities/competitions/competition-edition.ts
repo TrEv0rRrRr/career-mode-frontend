@@ -28,7 +28,7 @@ export interface ClubCompetitionEdition extends BaseCompetitionEdition {
 
   winnerClub: Optional<ClubSummary>;
   runnerUpClub: Optional<ClubSummary>;
-  participantClubs: ParticipantClub[];
+  participantClubs?: ParticipantClub[];
 }
 
 export interface NationalTeamCompetitionEdition extends BaseCompetitionEdition {
@@ -38,7 +38,7 @@ export interface NationalTeamCompetitionEdition extends BaseCompetitionEdition {
 
   winnerNationalTeam: Optional<NationalTeamSummary>;
   runnerUpNationalTeam: Optional<NationalTeamSummary>;
-  participantNationalTeams: ParticipantNationalTeam[];
+  participantNationalTeams?: ParticipantNationalTeam[];
 }
 
 export type CompetitionEdition =
