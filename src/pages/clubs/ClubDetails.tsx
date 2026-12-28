@@ -16,10 +16,10 @@ const ClubDetails = () => {
 
   const { data: club } = useClub(id);
 
-  const { data: countriesDatas } = useCountries();
+  const { data: countriesData } = useCountries();
 
   const countries = new Map<number, string>(
-    countriesDatas?.map((c) => [c.id, c.name]),
+    countriesData?.map((c) => [c.id, c.name]),
   );
 
   const { data: clubImages } = useImages(ImageEntityType.CLUBS);
@@ -28,9 +28,9 @@ const ClubDetails = () => {
 
   const clubImg = getEntityImage(clubImages, id);
 
-  const countryImg = getEntityImage(countryImages, id);
+  const countryImg = getEntityImage(countryImages, Number(club?.countryId));
 
-  const country = countries.get(id);
+  const country = countries.get(Number(club?.countryId));
 
   return (
     <div className='flex flex-col gap-5' key={clubId}>
@@ -43,15 +43,17 @@ const ClubDetails = () => {
           secondaryColor={club?.secondaryColor}
           size='size-50'
         />
-        <div>
-          <ul>
-            <li>{club?.name}</li>
-            <li>
-              <CountryImg countryImg={countryImg} countryName={country} />
-            </li>
-            <li>{formatDate(club?.foundationDate)}</li>
-          </ul>
-        </div>
+        <ul className='flex flex-col gap-3'>
+          <li>Name: {club?.name}</li>
+          <li className='flex gap-3'>
+            Country:
+            <CountryImg countryImg={countryImg} countryName={country} />
+          </li>
+          <li>
+            Foundation date:{' '}
+            {club?.foundationDate && formatDate(club.foundationDate)}
+          </li>
+        </ul>
       </div>
     </div>
   );
