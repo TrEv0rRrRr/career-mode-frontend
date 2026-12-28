@@ -1,24 +1,65 @@
+import { IdIsRequiredException } from '@/exceptions/id-is-required.exception.ts';
 import { CompetitionEditionsService } from '@/services/entities/competition-editions.service.ts';
 import { useQuery } from '@tanstack/react-query';
 import { competitionEditionKeys } from './competition-edition-keys.ts';
 
 export function useCompetitionEditionDetail(
-  editionId: number,
+  editionId: number | undefined,
   careerId: number | undefined,
 ) {
+  // ? Trae partidos
   const editionFixtureQuery = useQuery({
     queryKey: competitionEditionKeys.matches(editionId, careerId),
-    queryFn: () => CompetitionEditionsService.getFixture(editionId),
+    queryFn: () => {
+      if (editionId === undefined)
+        throw new IdIsRequiredException('Competition Edition ID');
+      if (careerId === undefined)
+        throw new IdIsRequiredException('Competition Edition ID');
+      return CompetitionEditionsService.getFixture(editionId, careerId);
+    },
+    enabled: editionId !== undefined && careerId !== undefined,
   });
 
+  // ? Detalles varios (participantes, datos de la competición)
+
   const editionDetailQuery = useQuery({
-    queryKey: competitionEditionKeys.detail(editionId),
-    queryFn: () => CompetitionEditionsService.getEditionById(editionId),
+    queryKey: competitionEditionKeys.detail(editionId, careerId),
+    queryFn: () => {
+      if (careerId === undefined)
+        throw new IdIsRequiredException('Competition Edition ID');
+      if (editionId === undefined)
+        throw new IdIsRequiredException('Competition Edition ID');
+      return CompetitionEditionsService.getEditionById(editionId, careerId);
+    },
+    enabled: editionId !== undefined && careerId !== undefined,
+  });
+
+  // ? Posiciones de la liga
+  // ! Solo usar en caso de q la competencia sea una liga
+
+  const leagueStandingsQuery = useQuery({
+    queryKey: competitionEditionKeys.leagueStandings(editionId, careerId),
+    queryFn: () => {
+      if (careerId === undefined)
+        throw new IdIsRequiredException('Competition Edition ID');
+      if (editionId === undefined)
+        throw new IdIsRequiredException('Competition Edition ID');
+      return CompetitionEditionsService.getLeagueStandings(editionId, careerId);
+    },
+    enabled: editionId !== undefined && careerId !== undefined,
   });
 
   return {
     editionFixture: editionFixtureQuery.data,
     editionDetail: editionDetailQuery.data,
-    isLoading: editionFixtureQuery.isLoading || editionDetailQuery.isLoading,
+    leagueStandings: leagueStandingsQuery.data,
+    isLoading:
+      editionFixtureQuery.isLoading ||
+      editionDetailQuery.isLoading ||
+      leagueStandingsQuery.isLoading,
+    isError:
+      editionFixtureQuery.isError ||
+      editionDetailQuery.isError ||
+      leagueStandingsQuery.isError,
   };
 }
