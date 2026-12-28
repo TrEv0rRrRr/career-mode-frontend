@@ -1,3 +1,4 @@
+import { IdIsRequiredException } from '@/exceptions/id-is-required.exception.ts';
 import { CareersService } from '@/services/entities/careers.service.ts';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { careerKeys } from './career-keys.ts';
@@ -6,7 +7,7 @@ export const useCareer = (careerId: number | undefined) => {
   return useQuery({
     queryKey: careerKeys.byId(careerId),
     queryFn: () => {
-      if (careerId === undefined) throw new Error('Career ID is required');
+      if (careerId === undefined) throw new IdIsRequiredException('Career ID');
       return CareersService.getCareerById(careerId);
     },
     enabled: careerId !== undefined,
