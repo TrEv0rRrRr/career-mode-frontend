@@ -1,8 +1,8 @@
 import type { Image } from '@/entities/image.ts';
 
 type CountryImgProps = {
-  countryImg: Image | undefined;
-  countryName: string | undefined;
+  countryImg: Image | 0 | null | undefined;
+  countryName: string | 0 | null | undefined;
   withMarginTop?: boolean;
   size?: 'sm' | 'md' | 'lg';
 };
