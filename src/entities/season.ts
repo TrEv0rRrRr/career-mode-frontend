@@ -44,7 +44,13 @@ export interface Season {
   startDate: string;
   endDate: string;
   careerId: number;
+  completed: boolean;
   transfers: TransfersResponse[];
   clubSeasonStats: ClubSeasonStatsResponse[];
   competitionEditions: CompetitionEditionsResponse[];
 }
+
+export type SeasonSummary = Omit<
+  Season,
+  'transfers' | 'clubSeasonStats' | 'competitionEditions'
+>;
