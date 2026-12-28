@@ -1,11 +1,18 @@
-import type { Entity } from '@/types/entity.ts';
+import type { ReactNode } from 'react';
+import BackButton from '../ui/BackButton.tsx';
 
 interface EntityDetailsPage {
-  entity: Entity;
+  entityId: number;
+  children: ReactNode;
 }
 
-const EntityDetailsPage = ({ entity }: EntityDetailsPage) => {
-  return <div>EntityDetailsPage</div>;
+const EntityDetailsPage = ({ entityId, children }: EntityDetailsPage) => {
+  return (
+    <div className='flex flex-col gap-6' key={entityId}>
+      <BackButton />
+      {children}
+    </div>
+  );
 };
 
 export default EntityDetailsPage;
