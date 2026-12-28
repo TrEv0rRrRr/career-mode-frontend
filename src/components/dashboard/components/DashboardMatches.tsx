@@ -81,8 +81,11 @@ const DashboardMatches = ({
               : undefined;
 
             return (
-              <Link to={`/matches/${match.id}`}>
-                <li key={match.id} className='px-5 py-4'>
+              <li key={match.id}>
+                <Link
+                  to={`/matches/${match.id}`}
+                  className='block px-5 py-4'
+                >
                   <div className='mb-4 flex items-center justify-between'>
                     <div className='flex min-w-0 items-center gap-2'>
                       <div className='flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white p-1'>
@@ -187,8 +190,8 @@ const DashboardMatches = ({
                       </span>
                     </div>
                   </div>
-                </li>
-              </Link>
+                </Link>
+              </li>
             );
           })}
         </ul>
