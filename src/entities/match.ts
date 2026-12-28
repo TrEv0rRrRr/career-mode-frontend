@@ -11,7 +11,7 @@ import type { StadiumSummary } from './stadium.ts';
 
 export interface Match {
   id: number;
-  date: Date;
+  date: string;
   homeGoals: number;
   awayGoals: number;
   status: MatchStatus;
