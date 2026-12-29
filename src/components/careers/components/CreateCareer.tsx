@@ -1,6 +1,6 @@
-import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
 import { careerKeys } from '@/hooks/entities/career/career-keys.ts';
 import { useCreateCareer } from '@/hooks/entities/career/useCareer.ts';
+import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
 import { useClubs } from '@/hooks/entities/club/useClubs.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
 import { ImageEntityType } from '@/types/enums.ts';
@@ -31,8 +31,7 @@ const CreateCareer = () => {
 
   const { data: clubs = [], isLoading: isClubsLoading } = useClubs();
   const { data: images = [] } = useImages(ImageEntityType.CLUBS);
-  const { mutate: createCareer, isPending, isError, error } =
-    useCreateCareer();
+  const { mutate: createCareer, isPending, isError, error } = useCreateCareer();
 
   const {
     register,
@@ -71,9 +70,7 @@ const CreateCareer = () => {
         <input type='hidden' {...register('clubId', { valueAsNumber: true })} />
 
         <div className='mb-8'>
-          <p className='mb-2 text-sm font-semibold text-primary'>
-            NEW CAREER
-          </p>
+          <p className='mb-2 text-sm font-semibold text-primary'>NEW CAREER</p>
           <h1 className='text-3xl font-bold tracking-tight text-foreground'>
             Start your journey
           </h1>
@@ -197,7 +194,7 @@ const CreateCareer = () => {
                         {club.name}
                       </span>
                       <span className='block truncate text-xs text-muted'>
-                        {club.stadium}
+                        {club.stadium.name}
                       </span>
                     </span>
 
