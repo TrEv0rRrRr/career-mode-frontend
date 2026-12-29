@@ -237,6 +237,7 @@ const PlayerDetails = () => {
                   startDate={entry.startDate}
                   endDate={entry.endDate}
                   detail={`Jersey #${entry.jerseyNumber}`}
+                  href={`/national-teams/${entry.nationalTeam.id}`}
                 />
               ))}
             </ul>
