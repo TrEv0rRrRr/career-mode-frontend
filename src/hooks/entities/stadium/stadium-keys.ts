@@ -1,3 +1,5 @@
 export const stadiumKeys = {
-  detail: (stadiumId: number | undefined) => ['stadiums', stadiumId],
+  all: ['stadiums'] as const,
+
+  detail: (stadiumId: number | undefined) => [...stadiumKeys.all, stadiumId],
 };
