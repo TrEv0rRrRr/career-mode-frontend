@@ -1,6 +1,8 @@
 import TransferList from '@/components/transfers-page/components/TransferList.tsx';
 import TransferFilters, {
   type TransferDirection,
+  type TransferTeamOption,
+  type TransferTypeFilter,
 } from '@/components/transfers-page/ui/TransferFilters.tsx';
 import TransfersPagination from '@/components/transfers-page/ui/TransfersPagination.tsx';
 import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
@@ -8,6 +10,7 @@ import { useImages } from '@/hooks/entities/image/useImages.ts';
 import { usePlayers } from '@/hooks/entities/player/usePlayers.ts';
 import { useSeasons } from '@/hooks/entities/season/useSeasons.ts';
 import { ImageEntityType } from '@/types/enums.ts';
+import { getTransferRecords } from '@/components/transfers-page/shared/transfer-record.ts';
 import axios from 'axios';
 import { ArrowLeftRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -26,22 +29,34 @@ const Transfers = () => {
   const { data: clubImages } = useImages(ImageEntityType.CLUBS);
   const { data: playerImages } = useImages(ImageEntityType.PLAYERS);
 
+  const [selectedTeamId, setSelectedTeamId] = useState('all');
+  const [selectedTransferType, setSelectedTransferType] =
+    useState<TransferTypeFilter>('all');
   const [direction, setDirection] = useState<TransferDirection>('all');
   const [selectedSeasonId, setSelectedSeasonId] = useState('all');
   const [playerName, setPlayerName] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
 
   const transfers = useMemo(
-    () =>
-      (seasons ?? []).flatMap((season) =>
-        season.transfers.map((transfer) => ({
-          ...transfer,
-          seasonId: season.id,
-          seasonCode: season.code,
-        })),
-      ),
+    () => getTransferRecords(seasons),
     [seasons],
   );
+
+  const teamOptions: TransferTeamOption[] = useMemo(() => {
+    const teams = new Map<number, string>();
+
+    for (const transfer of transfers) {
+      for (const club of [transfer.fromClub, transfer.toClub]) {
+        if (club?.id != null && club.name) {
+          teams.set(club.id, club.name);
+        }
+      }
+    }
+
+    return [...teams.entries()]
+      .map(([id, label]) => ({ id, label }))
+      .sort((first, second) => first.label.localeCompare(second.label));
+  }, [transfers]);
 
   const seasonLabels = useMemo(() => {
     return new Map(
@@ -64,15 +79,26 @@ const Transfers = () => {
 
   const filteredTransfers = useMemo(() => {
     const normalizedPlayerName = playerName.trim().toLocaleLowerCase();
+    const selectedTeam =
+      selectedTeamId === 'all' ? undefined : Number(selectedTeamId);
 
     return [...transfers]
       .filter((transfer) => {
-        const isArrival = transfer.toClub?.id === career?.clubId;
-        const isDeparture = transfer.fromClub?.id === career?.clubId;
+        const isArrival =
+          selectedTeam !== undefined && transfer.toClub?.id === selectedTeam;
+        const isDeparture =
+          selectedTeam !== undefined && transfer.fromClub?.id === selectedTeam;
         const matchesDirection =
           direction === 'all' ||
           (direction === 'arrivals' && isArrival) ||
           (direction === 'departures' && isDeparture);
+        const matchesTeam =
+          selectedTeam === undefined ||
+          transfer.fromClub?.id === selectedTeam ||
+          transfer.toClub?.id === selectedTeam;
+        const matchesTransferType =
+          selectedTransferType === 'all' ||
+          transfer.type === selectedTransferType;
         const matchesSeason =
           selectedSeasonId === 'all' ||
           String(transfer.seasonId) === selectedSeasonId;
@@ -80,13 +106,26 @@ const Transfers = () => {
           .toLocaleLowerCase()
           .includes(normalizedPlayerName);
 
-        return matchesDirection && matchesSeason && matchesPlayer;
+        return (
+          matchesTeam &&
+          matchesDirection &&
+          matchesTransferType &&
+          matchesSeason &&
+          matchesPlayer
+        );
       })
       .sort(
         (first, second) =>
           new Date(second.date).getTime() - new Date(first.date).getTime(),
       );
-  }, [career?.clubId, direction, playerName, selectedSeasonId, transfers]);
+  }, [
+    direction,
+    playerName,
+    selectedSeasonId,
+    selectedTeamId,
+    selectedTransferType,
+    transfers,
+  ]);
 
   const totalPages = Math.max(
     1,
@@ -112,6 +151,17 @@ const Transfers = () => {
 
   const updateDirection = (value: TransferDirection) => {
     setDirection(value);
+    setCurrentPage(1);
+  };
+
+  const updateTransferType = (value: TransferTypeFilter) => {
+    setSelectedTransferType(value);
+    setCurrentPage(1);
+  };
+
+  const updateTeam = (value: string) => {
+    setSelectedTeamId(value);
+    if (value === 'all') setDirection('all');
     setCurrentPage(1);
   };
 
@@ -141,12 +191,17 @@ const Transfers = () => {
             Transfers
           </h1>
           <p className='mt-1 text-sm text-muted'>
-            Review arrivals, departures, and player fees.
+            Filter all career transfers by team, type, season, direction, or player.
           </p>
         </div>
       </header>
 
       <TransferFilters
+        teamId={selectedTeamId}
+        teams={teamOptions}
+        onTeamChange={updateTeam}
+        transferType={selectedTransferType}
+        onTransferTypeChange={updateTransferType}
         direction={direction}
         onDirectionChange={updateDirection}
         seasonId={selectedSeasonId}
