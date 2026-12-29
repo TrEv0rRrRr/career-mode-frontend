@@ -1,3 +1,4 @@
+import type { ManagerTeam } from '@/types/manager-team.ts';
 import type { Confederation } from '../types/enums.ts';
 import type { Player } from './player.ts';
 import type { StadiumSummary } from './stadium.ts';
@@ -31,4 +32,8 @@ export interface ClubSquad {
   startDate: string;
   endDate: string | null;
   player: Player;
+}
+
+export interface ClubManagerHistory extends ManagerTeam {
+  clubId: number;
 }
