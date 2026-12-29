@@ -4,6 +4,7 @@ import {
   CalendarDays,
   ChevronLeft,
   ChevronRight,
+  Flag,
   LayoutDashboard,
   Settings,
   Shield,
@@ -24,6 +25,7 @@ const navigation = [
     items: [
       { label: 'Dashboard', path: '/', icon: LayoutDashboard },
       { label: 'Clubs', path: '/clubs', icon: Shield },
+      { label: 'National Teams', path: '/national-teams', icon: Flag },
       { label: 'Players', path: '/players', icon: Users },
       { label: 'Managers', path: '/managers', icon: UserRound },
     ],
