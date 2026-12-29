@@ -2,7 +2,7 @@ import CalendarGrid from '@/components/calendar-page/components/CalendarGrid.tsx
 import MonthList from '@/components/calendar-page/components/MonthList.tsx';
 import CalendarToolbar from '@/components/calendar-page/shared/CalendarToolbar.tsx';
 import { getDefaultMonth } from '@/components/calendar-page/shared/calendar-date.ts';
-import type { CalendarView } from '@/components/calendar-page/ui/CalendarViewToggle.tsx';
+import type { CalendarView } from '@/components/calendar-page/shared/ui/CalendarViewToggle';
 import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
 import { useClubMatches } from '@/hooks/entities/club/useClubMatches.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
@@ -12,13 +12,16 @@ import { useMemo, useState } from 'react';
 
 const Calendar = () => {
   const { career, careerId, isLoading: isCareerLoading } = useCareerContext();
-  const { data: matches, isLoading, isError } = useClubMatches(
-    career?.clubId,
-    careerId,
-  );
+  const {
+    data: matches,
+    isLoading,
+    isError,
+  } = useClubMatches(career?.clubId, careerId);
   const { data: clubImages } = useImages(ImageEntityType.CLUBS);
   const { data: competitionImages } = useImages(ImageEntityType.COMPETITIONS);
-  const { data: nationalTeamImages } = useImages(ImageEntityType.NATIONAL_TEAMS);
+  const { data: nationalTeamImages } = useImages(
+    ImageEntityType.NATIONAL_TEAMS,
+  );
 
   const [selectedMonth, setSelectedMonth] = useState<Date | null>(null);
   const [view, setView] = useState<CalendarView>('grid');

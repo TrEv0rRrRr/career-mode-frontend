@@ -1,16 +1,16 @@
 import TransferList from '@/components/transfers-page/components/TransferList.tsx';
+import { getTransferRecords } from '@/components/transfers-page/shared/transfer-record.ts';
 import TransferFilters, {
   type TransferDirection,
   type TransferTeamOption,
   type TransferTypeFilter,
-} from '@/components/transfers-page/ui/TransferFilters.tsx';
-import TransfersPagination from '@/components/transfers-page/ui/TransfersPagination.tsx';
+} from '@/components/transfers-page/shared/TransferFilters';
+import TransfersPagination from '@/components/transfers-page/shared/ui/TransfersPagination';
 import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
 import { usePlayers } from '@/hooks/entities/player/usePlayers.ts';
 import { useSeasons } from '@/hooks/entities/season/useSeasons.ts';
 import { ImageEntityType } from '@/types/enums.ts';
-import { getTransferRecords } from '@/components/transfers-page/shared/transfer-record.ts';
 import axios from 'axios';
 import { ArrowLeftRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -37,10 +37,7 @@ const Transfers = () => {
   const [playerName, setPlayerName] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
 
-  const transfers = useMemo(
-    () => getTransferRecords(seasons),
-    [seasons],
-  );
+  const transfers = useMemo(() => getTransferRecords(seasons), [seasons]);
 
   const teamOptions: TransferTeamOption[] = useMemo(() => {
     const teams = new Map<number, string>();
@@ -191,7 +188,8 @@ const Transfers = () => {
             Transfers
           </h1>
           <p className='mt-1 text-sm text-muted'>
-            Filter all career transfers by team, type, season, direction, or player.
+            Filter all career transfers by team, type, season, direction, or
+            player.
           </p>
         </div>
       </header>
