@@ -77,8 +77,10 @@ const Competitions = () => {
           defOption='Any format'
           registerId='format'
         >
-          {formats.map((f) => (
-            <option value={f}>{getCompetitionFormatLabel(f)}</option>
+          {formats.map((f, index) => (
+            <option value={f} key={index}>
+              {getCompetitionFormatLabel(f)}
+            </option>
           ))}
         </SelectInput>
 
