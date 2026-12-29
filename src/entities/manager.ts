@@ -22,8 +22,6 @@ export interface Manager {
   birthDate: string;
 }
 
-export type ManagerSummary = Omit<Manager, 'birthDate'>;
-
 interface ManagerTeamHistory {
   id: number;
   startDate: string;
