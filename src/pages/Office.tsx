@@ -10,7 +10,6 @@ import { getTransferRecords } from '@/components/transfers-page/shared/transfer-
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
 import { useClub } from '@/hooks/entities/club/useClub.ts';
-import { useSquad } from '@/hooks/entities/club/useSquad.ts';
 import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
 import { usePlayers } from '@/hooks/entities/player/usePlayers.ts';
@@ -22,25 +21,30 @@ import { useMemo } from 'react';
 
 const Office = () => {
   const { career, careerId, isLoading: isCareerLoading } = useCareerContext();
+
   const clubId = career?.clubId;
+
   const {
-    data: club,
-    isLoading: isClubLoading,
-    isError: isClubError,
-  } = useClub(clubId);
-  const {
-    data: squad,
-    isLoading: isSquadLoading,
-    isError: isSquadError,
-  } = useSquad(clubId, careerId);
+    club,
+    isClubLoading,
+    isClubError,
+    squad,
+    isSquadLoading,
+    isSquadError,
+  } = useClub(clubId, careerId);
+
   const {
     data: seasons,
     isLoading: isSeasonsLoading,
     isError: isSeasonsError,
   } = useSeasons(careerId);
+
   const { data: players } = usePlayers();
+
   const { data: clubImages } = useImages(ImageEntityType.CLUBS);
+
   const { data: playerImages } = useImages(ImageEntityType.PLAYERS);
+
   const { country, countryImg } = useCountries(club?.countryId);
 
   const clubImage = getEntityImage(clubImages, clubId ?? 0);
@@ -52,7 +56,9 @@ const Office = () => {
         new Date(first.startDate).getTime(),
     );
 
-    return sortedSeasons.find((season) => !season.completed) ?? sortedSeasons[0];
+    return (
+      sortedSeasons.find((season) => !season.completed) ?? sortedSeasons[0]
+    );
   }, [seasons]);
 
   const clubStats = currentSeason?.clubSeasonStats.find(
@@ -66,8 +72,7 @@ const Office = () => {
       transferRecords
         .filter(
           (transfer) =>
-            transfer.fromClub?.id === clubId ||
-            transfer.toClub?.id === clubId,
+            transfer.fromClub?.id === clubId || transfer.toClub?.id === clubId,
         )
         .sort(
           (first, second) =>
@@ -122,7 +127,9 @@ const Office = () => {
     {
       label: 'Goal difference',
       value: clubStats ? `${clubStats.gd > 0 ? '+' : ''}${clubStats.gd}` : '—',
-      detail: clubStats ? `${clubStats.gf} scored · ${clubStats.ga} conceded` : 'Season stats',
+      detail: clubStats
+        ? `${clubStats.gf} scored · ${clubStats.ga} conceded`
+        : 'Season stats',
       Icon: ChartNoAxesCombined,
     },
     {
