@@ -12,18 +12,23 @@ import { useMemo, useState } from 'react';
 
 const Calendar = () => {
   const { career, careerId, isLoading: isCareerLoading } = useCareerContext();
+
   const {
     data: matches,
     isLoading,
     isError,
   } = useClubMatches(career?.clubId, careerId);
+
   const { data: clubImages } = useImages(ImageEntityType.CLUBS);
+
   const { data: competitionImages } = useImages(ImageEntityType.COMPETITIONS);
+
   const { data: nationalTeamImages } = useImages(
     ImageEntityType.NATIONAL_TEAMS,
   );
 
   const [selectedMonth, setSelectedMonth] = useState<Date | null>(null);
+
   const [view, setView] = useState<CalendarView>('grid');
 
   const visibleMonth = useMemo(
