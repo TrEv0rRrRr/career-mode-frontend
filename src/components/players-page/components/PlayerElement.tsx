@@ -7,13 +7,15 @@ import { useImages } from '@/hooks/entities/image/useImages.ts';
 import EntityElement from '@/shared/components/EntityElement.tsx';
 import CountryImg from '@/shared/ui/CountryImg';
 import PersonImage from '@/shared/ui/PersonImage';
+import PlayerPrimaryPosition from '@/shared/ui/PlayerPrimaryPosition.tsx';
 import { ImageEntityType } from '@/types/enums.ts';
 
 type PlayerElementProps = {
   player: Player;
+  jerseyNumber?: number;
 };
 
-const PlayerElement = ({ player }: PlayerElementProps) => {
+const PlayerElement = ({ player, jerseyNumber }: PlayerElementProps) => {
   const { country, countryImg } = useCountries(player.countryId);
 
   const { data: playerImgs } = useImages(ImageEntityType.PLAYERS);
@@ -38,6 +40,11 @@ const PlayerElement = ({ player }: PlayerElementProps) => {
       {/* Player information */}
       <div className='min-w-0 flex-1'>
         <h3 className='truncate text-base font-semibold text-foreground'>
+          {jerseyNumber !== undefined && (
+            <span className='mr-2 text-sm font-medium text-muted'>
+              #{jerseyNumber}
+            </span>
+          )}
           {player.name}
         </h3>
 
@@ -46,10 +53,10 @@ const PlayerElement = ({ player }: PlayerElementProps) => {
 
           <span className='size-1 rounded-full bg-border' />
 
-          <span>
-            {/* posteriormente mostrará la posición correcta de cada jugador */}
-            Goalkeeper
-          </span>
+          <PlayerPrimaryPosition
+            playerId={player.id}
+            className='text-sm text-muted'
+          />
         </div>
 
         <ul className='mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-muted'>
