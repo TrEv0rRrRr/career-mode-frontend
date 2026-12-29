@@ -14,7 +14,7 @@ import PlayerPrimaryPosition from '@/shared/ui/PlayerPrimaryPosition.tsx';
 import { TransferType } from '@/types/enums.ts';
 import { ArrowRight, ArrowRightLeft } from 'lucide-react';
 import { Link } from 'react-router';
-import TransferClubPanel from '../ui/TransferClubPanel.tsx';
+import TransferClubPanel from './TransferClubPanel.tsx';
 import type { TransferRecord } from './transfer-record.ts';
 
 interface TransferCardProps {
