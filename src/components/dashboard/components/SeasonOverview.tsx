@@ -4,7 +4,7 @@ import { useCompetitions } from '@/hooks/entities/competition/useCompetitions.ts
 import { usePlayers } from '@/hooks/entities/player/usePlayers.ts';
 import { useCurrentSeason } from '@/hooks/entities/season/useCurrentSeason.ts';
 import { Shield, Trophy, Users } from 'lucide-react';
-import SeasonCountCardData from '../ui/SeasonCountCardData.tsx';
+import SeasonCountCardData from '../shared/ui/SeasonCountCardData.tsx';
 
 const SeasonOverview = () => {
   const { careerId } = useCareerContext();
