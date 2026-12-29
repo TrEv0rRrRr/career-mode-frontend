@@ -11,6 +11,7 @@ export interface Player {
   overall: number;
   height: number;
   weight: number;
+  potential: number;
 }
 
 export type PlayerSummary = Pick<
