@@ -27,12 +27,32 @@ export const useClub = (
     enabled: clubId !== undefined && careerId !== undefined,
   });
 
+  const managerHistoryQuery = useQuery({
+    queryKey: clubKeys.managerHistory(clubId, careerId),
+    queryFn: () => {
+      if (clubId === undefined) throw new ValueIsRequiredException('Club ID');
+      if (careerId === undefined)
+        throw new ValueIsRequiredException('Career ID');
+      return ClubsService.getManagerHistory(clubId, careerId);
+    },
+    enabled: clubId !== undefined && careerId !== undefined,
+  });
+
   return {
-    squad: squadQuery.data,
-    club: clubQuery.data,
-    isSquadLoading: squadQuery.isLoading,
-    isClubLoading: clubQuery.isLoading,
-    isSquadError: squadQuery.isError,
-    isClubError: clubQuery.isError,
+    club: {
+      data: clubQuery.data,
+      isLoading: clubQuery.isLoading,
+      isError: clubQuery.isError,
+    },
+    squad: {
+      data: squadQuery.data,
+      isLoading: squadQuery.isLoading,
+      isError: squadQuery.isError,
+    },
+    managerHistory: {
+      data: managerHistoryQuery.data,
+      isLoading: managerHistoryQuery.isLoading,
+      isError: managerHistoryQuery.isError,
+    },
   };
 };
