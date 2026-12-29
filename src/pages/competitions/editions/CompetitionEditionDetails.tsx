@@ -8,8 +8,8 @@ import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
 import { useCompetitionEditionDetail } from '@/hooks/entities/competition-edition/useCompetitionEditionDetail.ts';
 import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
-import clubPlaceholder from '@/images/placeholders/club.png';
 import competitionPlaceholder from '@/images/placeholders/competition.png';
+import clubPlaceholder from '@/images/placeholders/team.png';
 import EntityDetailsPage from '@/shared/pages/EntityDetailsPage.tsx';
 import CountryImg from '@/shared/ui/CountryImg.tsx';
 import {
@@ -203,9 +203,7 @@ const CompetitionEditionDetails = () => {
             ? participant.club.name
             : participant.nationalTeam.name,
         href:
-          'club' in participant
-            ? `/clubs/${participant.club.id}`
-            : undefined,
+          'club' in participant ? `/clubs/${participant.club.id}` : undefined,
         imageUrl:
           'club' in participant
             ? getEntityImage(clubImages, participant.club.id)?.url

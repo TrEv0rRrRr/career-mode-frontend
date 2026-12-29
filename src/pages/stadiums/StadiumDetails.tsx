@@ -4,8 +4,8 @@ import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
 import { useStadium } from '@/hooks/entities/stadium/useStadium.ts';
-import clubPlaceholder from '@/images/placeholders/club.png';
 import stadiumPlaceholder from '@/images/placeholders/stadium.png';
+import clubPlaceholder from '@/images/placeholders/team.png';
 import EntityDetailsPage from '@/shared/pages/EntityDetailsPage.tsx';
 import CountryImg from '@/shared/ui/CountryImg.tsx';
 import DetailCard from '@/shared/ui/DetailCard.tsx';
@@ -26,7 +26,9 @@ const StadiumDetails = () => {
   const { country, countryImg } = useCountries(stadium?.countryId);
   const { data: stadiumImages } = useImages(ImageEntityType.STADIUMS);
   const { data: clubImages } = useImages(ImageEntityType.CLUBS);
-  const { data: nationalTeamImages } = useImages(ImageEntityType.NATIONAL_TEAMS);
+  const { data: nationalTeamImages } = useImages(
+    ImageEntityType.NATIONAL_TEAMS,
+  );
 
   const stadiumImage = getEntityImage(stadiumImages, id);
   const homeClub = stadium?.homeClub;

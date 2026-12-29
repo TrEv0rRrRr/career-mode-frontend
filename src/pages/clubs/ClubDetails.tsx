@@ -9,6 +9,8 @@ import { useImages } from '@/hooks/entities/image/useImages.ts';
 import EntityDetailsPage from '@/shared/pages/EntityDetailsPage.tsx';
 import CountryImg from '@/shared/ui/CountryImg.tsx';
 import DetailCard from '@/shared/ui/DetailCard.tsx';
+import HistorySection from '@/shared/ui/HistorySection.tsx';
+import HistoryTeamEntry from '@/shared/ui/HistoryTeamEntry.tsx';
 import { ImageEntityType } from '@/types/enums.ts';
 import {
   BriefcaseBusiness,
@@ -25,7 +27,7 @@ const ClubDetails = () => {
   const id = Number(clubId);
   const { career, careerId } = useCareerContext();
 
-  const { club, squad } = useClub(id, careerId);
+  const { club, squad, managerHistory } = useClub(id, careerId);
 
   const clubDate = club.data;
 
@@ -34,6 +36,7 @@ const ClubDetails = () => {
   const isSquadLoading = squad.isLoading;
 
   const isSquadError = squad.isError;
+  const managerHistoryData = managerHistory.data;
 
   const { country, countryImg } = useCountries(clubDate?.countryId);
 
@@ -138,6 +141,29 @@ const ClubDetails = () => {
               </Link>
             </section>
           </main>
+
+          <HistorySection
+            title='Manager history'
+            hasCareer={careerId !== undefined}
+            isLoading={managerHistory.isLoading}
+            isError={managerHistory.isError}
+            isEmpty={managerHistoryData?.length === 0}
+            errorMessage="Unable to load this club's manager history."
+            emptyMessage='No managers are recorded for this club in the selected career.'
+          >
+            <ul className='overflow-hidden rounded-xl border border-border bg-surface'>
+              {managerHistoryData?.map((entry) => (
+                <HistoryTeamEntry
+                  key={entry.id}
+                  teamName={entry.manager.name}
+                  countryId={entry.manager.countryId}
+                  startDate={entry.startDate}
+                  endDate={entry.endDate}
+                  href={`/managers/${entry.manager.id}`}
+                />
+              ))}
+            </ul>
+          </HistorySection>
 
           <section aria-labelledby='club-squad-heading'>
             <div className='mb-4 flex items-end justify-between gap-4'>

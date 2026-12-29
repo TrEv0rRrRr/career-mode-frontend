@@ -10,6 +10,8 @@ import { usePlayer } from '@/hooks/entities/player/usePlayer.ts';
 import playerPlaceholder from '@/images/placeholders/player.png';
 import EntityDetailsPage from '@/shared/pages/EntityDetailsPage.tsx';
 import CountryImg from '@/shared/ui/CountryImg.tsx';
+import HistorySection from '@/shared/ui/HistorySection.tsx';
+import HistoryTeamEntry from '@/shared/ui/HistoryTeamEntry.tsx';
 import PlayerPrimaryPosition from '@/shared/ui/PlayerPrimaryPosition.tsx';
 import { ImageEntityType } from '@/types/enums.ts';
 import { Cake, CalendarDays, Footprints, Ruler, Weight } from 'lucide-react';
@@ -23,7 +25,10 @@ const PlayerDetails = () => {
 
   const hasValidId = Number.isInteger(id) && id > 0;
 
-  const { player } = usePlayer(hasValidId ? id : undefined, careerId);
+  const { player, clubHistory, callUpHistory } = usePlayer(
+    hasValidId ? id : undefined,
+    careerId,
+  );
 
   const playerData = player.data;
 
@@ -186,6 +191,57 @@ const PlayerDetails = () => {
             </article>
           </section>
         </main>
+      )}
+
+      {playerData && (
+        <>
+          <HistorySection
+            title='Club history'
+            hasCareer={careerId !== undefined}
+            isLoading={clubHistory.isLoading}
+            isError={clubHistory.isError}
+            isEmpty={clubHistory.data?.length === 0}
+            errorMessage="Unable to load this player's club history."
+            emptyMessage='No clubs are recorded for this player in the selected career.'
+          >
+            <ul className='overflow-hidden rounded-xl border border-border bg-surface'>
+              {clubHistory.data?.map((entry) => (
+                <HistoryTeamEntry
+                  key={`${entry.club.id}-${entry.startDate}-${entry.endDate ?? 'current'}`}
+                  teamName={entry.club.name}
+                  countryId={entry.club.countryId}
+                  startDate={entry.startDate}
+                  endDate={entry.endDate}
+                  href={`/clubs/${entry.club.id}`}
+                  detail={`Jersey #${entry.jerseyNumber}`}
+                />
+              ))}
+            </ul>
+          </HistorySection>
+
+          <HistorySection
+            title='National team history'
+            hasCareer={careerId !== undefined}
+            isLoading={callUpHistory.isLoading}
+            isError={callUpHistory.isError}
+            isEmpty={callUpHistory.data?.length === 0}
+            errorMessage="Unable to load this player's national team history."
+            emptyMessage='No national team call-ups are recorded for this player in the selected career.'
+          >
+            <ul className='overflow-hidden rounded-xl border border-border bg-surface'>
+              {callUpHistory.data?.map((entry) => (
+                <HistoryTeamEntry
+                  key={`${entry.nationalTeam.id}-${entry.startDate}-${entry.endDate ?? 'current'}`}
+                  teamName={entry.nationalTeam.name}
+                  countryId={entry.nationalTeam.countryId}
+                  startDate={entry.startDate}
+                  endDate={entry.endDate}
+                  detail={`Jersey #${entry.jerseyNumber}`}
+                />
+              ))}
+            </ul>
+          </HistorySection>
+        </>
       )}
     </EntityDetailsPage>
   );

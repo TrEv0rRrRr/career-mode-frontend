@@ -9,6 +9,8 @@ import { useManager } from '@/hooks/entities/manager/useManager.ts';
 import managerPlaceholder from '@/images/placeholders/manager.png';
 import EntityDetailsPage from '@/shared/pages/EntityDetailsPage.tsx';
 import CountryImg from '@/shared/ui/CountryImg.tsx';
+import HistorySection from '@/shared/ui/HistorySection.tsx';
+import HistoryTeamEntry from '@/shared/ui/HistoryTeamEntry.tsx';
 import { ImageEntityType } from '@/types/enums.ts';
 import { Cake, CalendarDays, Globe2 } from 'lucide-react';
 import { useParams } from 'react-router';
@@ -25,7 +27,10 @@ const ManagerDetails = () => {
 
   const hasValidId = Number.isInteger(id) && id > 0;
 
-  const { manager } = useManager(hasValidId ? id : undefined, careerId);
+  const { manager, clubHistory, nationalTeamHistory } = useManager(
+    hasValidId ? id : undefined,
+    careerId,
+  );
 
   const managerData = manager.data;
 
@@ -159,6 +164,55 @@ const ManagerDetails = () => {
             </article>
           </section>
         </main>
+      )}
+
+      {managerData && (
+        <>
+          <HistorySection
+            title='Club history'
+            hasCareer={careerId !== undefined}
+            isLoading={clubHistory.isLoading}
+            isError={clubHistory.isError}
+            isEmpty={clubHistory.data?.length === 0}
+            errorMessage="Unable to load this manager's club history."
+            emptyMessage='No clubs are recorded for this manager in the selected career.'
+          >
+            <ul className='overflow-hidden rounded-xl border border-border bg-surface'>
+              {clubHistory.data?.map((entry) => (
+                <HistoryTeamEntry
+                  key={entry.id}
+                  teamName={entry.club.name}
+                  countryId={entry.club.countryId}
+                  startDate={entry.startDate}
+                  endDate={entry.endDate}
+                  href={`/clubs/${entry.club.id}`}
+                />
+              ))}
+            </ul>
+          </HistorySection>
+
+          <HistorySection
+            title='National team history'
+            hasCareer={careerId !== undefined}
+            isLoading={nationalTeamHistory.isLoading}
+            isError={nationalTeamHistory.isError}
+            isEmpty={nationalTeamHistory.data?.length === 0}
+            errorMessage="Unable to load this manager's national team history."
+            emptyMessage='No national teams are recorded for this manager in the selected career.'
+          >
+            <ul className='overflow-hidden rounded-xl border border-border bg-surface'>
+              {nationalTeamHistory.data?.map((entry) => (
+                <HistoryTeamEntry
+                  key={entry.id}
+                  teamName={entry.nationalTeam.name}
+                  countryId={entry.nationalTeam.countryId}
+                  startDate={entry.startDate}
+                  endDate={entry.endDate}
+                />
+              ))}
+            </ul>
+          </HistorySection>
+        </>
       )}
     </EntityDetailsPage>
   );

@@ -2,7 +2,7 @@ import type { Image } from '@/entities/image.ts';
 import type { Match } from '@/entities/match.ts';
 import { formatDate } from '@/helpers/formatDate.ts';
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
-import clubPlaceholder from '@/images/placeholders/club.png';
+import clubPlaceholder from '@/images/placeholders/team.png';
 import { MatchStatus } from '@/types/enums.ts';
 import { Link } from 'react-router';
 

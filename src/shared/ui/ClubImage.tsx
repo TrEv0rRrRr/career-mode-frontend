@@ -13,7 +13,7 @@ const ClubImage = ({
   imgUrl,
   size,
 }: ClubImageProps) => {
-  const placeholderImg = '/src/images/placeholders/club.png';
+  const placeholderImg = '/src/images/placeholders/team.png';
 
   return (
     <div
