@@ -3,8 +3,8 @@ import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
 import { useClubMatches } from '@/hooks/entities/club/useClubMatches.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
-import clubPlaceholder from '@/images/placeholders/club.png';
 import competitionPlaceholder from '@/images/placeholders/competition.png';
+import clubPlaceholder from '@/images/placeholders/team.png';
 import {
   ImageEntityType,
   MatchFinishType,
@@ -82,10 +82,7 @@ const DashboardMatches = ({
 
             return (
               <li key={match.id}>
-                <Link
-                  to={`/matches/${match.id}`}
-                  className='block px-5 py-4'
-                >
+                <Link to={`/matches/${match.id}`} className='block px-5 py-4'>
                   <div className='mb-4 flex items-center justify-between'>
                     <div className='flex min-w-0 items-center gap-2'>
                       <div className='flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white p-1'>
