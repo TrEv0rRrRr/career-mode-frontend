@@ -1,4 +1,9 @@
-import type { Player, PlayerPosition } from '@/entities/player.ts';
+import type {
+  Player,
+  PlayerCallUpHistory,
+  PlayerClubHistory,
+  PlayerPosition,
+} from '@/entities/player.ts';
 import { api } from '../api.ts';
 
 export class PlayersService {
@@ -17,6 +22,26 @@ export class PlayersService {
       `/players/${playerId}/positions`,
     );
 
+    return data;
+  }
+
+  static async getClubHistory(
+    playerId: number,
+    careerId: number,
+  ): Promise<PlayerClubHistory[]> {
+    const { data } = await api.get<PlayerClubHistory[]>(
+      `/players/${careerId}/${playerId}/clubs/history`,
+    );
+    return data;
+  }
+
+  static async getCallUpHistory(
+    playerId: number,
+    careerId: number,
+  ): Promise<PlayerCallUpHistory[]> {
+    const { data } = await api.get<PlayerCallUpHistory[]>(
+      `/players/${careerId}/${playerId}/national-team/call-up/history`,
+    );
     return data;
   }
 }
