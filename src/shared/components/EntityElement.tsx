@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 
 type EntityElementProps = {
-  entity: Entity;
+  entity: NonNullable<Entity>;
   entityName: string;
   children: ReactNode;
 };
