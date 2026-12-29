@@ -6,6 +6,11 @@ import type {
 import { api } from '../api.ts';
 
 export class NationalTeamsService {
+  static async getAll(): Promise<NationalTeam[]> {
+    const { data } = await api.get<NationalTeam[]>('/national-teams');
+    return data;
+  }
+
   static async getById(nationalTeamId: number): Promise<NationalTeam> {
     const { data } = await api.get<NationalTeam>(
       `/national-teams/${nationalTeamId}`,

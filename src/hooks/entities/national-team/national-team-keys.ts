@@ -1,5 +1,7 @@
 export const nationalTeamKeys = {
-  detail: (id: number | undefined) => ['national-teams', id] as const,
+  all: ['national-teams'] as const,
+
+  detail: (id: number | undefined) => [...nationalTeamKeys.all, id] as const,
 
   squad: (id: number | undefined, careerId: number | undefined) =>
     [...nationalTeamKeys.detail(id), 'squad', careerId] as const,
