@@ -1,5 +1,6 @@
 import type { ManagerTeam } from '@/types/manager-team.ts';
 import type { Confederation } from '../types/enums.ts';
+import type { Player } from './player.ts';
 import type { StadiumSummary } from './stadium.ts';
 
 export type NationalTeam = {
@@ -21,4 +22,10 @@ export type NationalTeamSummary = Omit<
 
 export interface NationalTeamManagerHistory extends ManagerTeam {
   nationalTeamId: number;
+}
+
+export interface NationalTeamSquad {
+  jerseyNumber: number;
+  startDate: string;
+  player: Player;
 }
