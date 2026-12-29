@@ -1,23 +1,9 @@
-import type { Club } from '@/entities/club.ts';
-import type { Competition } from '@/entities/competitions/competition.ts';
-import type { Manager } from '@/entities/manager.ts';
-import type { NationalTeam } from '@/entities/national-team.ts';
-import type { Player } from '@/entities/player.ts';
-import type { Stadium } from '@/entities/stadium.ts';
+import type { EntityArr } from '@/types/entity.ts';
 import type { ReactNode } from 'react';
-
-type FilteredArr =
-  | Club[]
-  | NationalTeam[]
-  | Player[]
-  | Manager[]
-  | Competition[]
-  | Stadium[]
-  | undefined;
 
 interface ResultsSectionProps {
   pageTitle: string;
-  filteredArr: FilteredArr;
+  filteredArr: EntityArr;
   isLoading: boolean;
   isError: boolean;
   children: ReactNode;
