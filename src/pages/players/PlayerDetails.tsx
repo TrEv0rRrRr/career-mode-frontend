@@ -9,6 +9,7 @@ import { usePlayer } from '@/hooks/entities/player/usePlayer.ts';
 import playerPlaceholder from '@/images/placeholders/player.png';
 import EntityDetailsPage from '@/shared/pages/EntityDetailsPage.tsx';
 import CountryImg from '@/shared/ui/CountryImg.tsx';
+import PlayerPrimaryPosition from '@/shared/ui/PlayerPrimaryPosition.tsx';
 import { ImageEntityType } from '@/types/enums.ts';
 import { Cake, CalendarDays, Footprints, Ruler, Weight } from 'lucide-react';
 import { useParams } from 'react-router';
@@ -86,6 +87,10 @@ const PlayerDetails = () => {
                 <span className='rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-semibold text-muted'>
                   {capitalizeString(player.preferredFoot)} foot
                 </span>
+                <PlayerPrimaryPosition
+                  playerId={player.id}
+                  className='rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-semibold text-muted'
+                />
               </div>
             </div>
 
