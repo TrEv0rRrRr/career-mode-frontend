@@ -50,11 +50,11 @@ export const useManager = (
     clubHistory: {
       data: clubHistoryQuery.data,
       isLoading: clubHistoryQuery.isLoading,
-      isError: nationalTeamHistoryQuery.isLoading,
+      isError: clubHistoryQuery.isError,
     },
     nationalTeamHistory: {
       data: nationalTeamHistoryQuery.data,
-      isLoading: clubHistoryQuery.isError,
+      isLoading: nationalTeamHistoryQuery.isLoading,
       isError: nationalTeamHistoryQuery.isError,
     },
   };
