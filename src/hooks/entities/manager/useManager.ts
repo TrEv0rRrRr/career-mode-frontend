@@ -42,16 +42,20 @@ export const useManager = (
   });
 
   return {
-    manager: managerQuery.data,
-    clubHistory: clubHistoryQuery.data,
-    nationalTeamHistory: nationalTeamHistoryQuery.data,
-    isLoading:
-      managerQuery.isLoading ||
-      clubHistoryQuery.isLoading ||
-      nationalTeamHistoryQuery.isLoading,
-    isError:
-      managerQuery.isError ||
-      clubHistoryQuery.isError ||
-      nationalTeamHistoryQuery.isError,
+    manager: {
+      data: managerQuery.data,
+      isLoading: managerQuery.isLoading,
+      isError: managerQuery.isError,
+    },
+    clubHistory: {
+      data: clubHistoryQuery.data,
+      isLoading: clubHistoryQuery.isLoading,
+      isError: nationalTeamHistoryQuery.isLoading,
+    },
+    nationalTeamHistory: {
+      data: nationalTeamHistoryQuery.data,
+      isLoading: clubHistoryQuery.isError,
+      isError: nationalTeamHistoryQuery.isError,
+    },
   };
 };

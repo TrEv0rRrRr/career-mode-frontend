@@ -42,14 +42,20 @@ export const usePlayer = (
   });
 
   return {
-    player: playerQuery.data,
-    clubHistory: clubHistoryQuery.data,
-    callUpHistory: callUpHistory.data,
-    isLoading:
-      playerQuery.isLoading ||
-      clubHistoryQuery.isLoading ||
-      callUpHistory.isLoading,
-    isError:
-      playerQuery.isError || clubHistoryQuery.isError || callUpHistory.isError,
+    player: {
+      data: playerQuery.data,
+      isLoading: playerQuery.isLoading,
+      isError: playerQuery.isError,
+    },
+    clubHistory: {
+      data: clubHistoryQuery.data,
+      isLoading: clubHistoryQuery.isLoading,
+      isError: clubHistoryQuery.isError,
+    },
+    callUpHistory: {
+      data: callUpHistory.data,
+      isLoading: callUpHistory.isLoading,
+      isError: callUpHistory.isError,
+    },
   };
 };
