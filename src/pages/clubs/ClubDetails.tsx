@@ -170,6 +170,7 @@ const ClubDetails = () => {
                   <PlayerElement
                     player={member.player}
                     jerseyNumber={member.jerseyNumber}
+                    startDate={member.startDate}
                   />
                 </li>
               ))}
