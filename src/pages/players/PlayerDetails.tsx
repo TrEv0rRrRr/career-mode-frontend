@@ -3,6 +3,7 @@ import { determineOverallTextColor } from '@/helpers/determineOverallTextColor.t
 import { formatDate } from '@/helpers/formatDate.ts';
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { getPersonAge } from '@/helpers/getPersonAge';
+import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
 import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
 import { usePlayer } from '@/hooks/entities/player/usePlayer.ts';
@@ -15,17 +16,17 @@ import { Cake, CalendarDays, Footprints, Ruler, Weight } from 'lucide-react';
 import { useParams } from 'react-router';
 
 const PlayerDetails = () => {
+  const { careerId } = useCareerContext();
   const { playerId } = useParams();
 
   const id = Number(playerId);
 
   const hasValidId = Number.isInteger(id) && id > 0;
 
-  const {
-    data: player,
-    isLoading,
-    isError,
-  } = usePlayer(hasValidId ? id : undefined);
+  const { player, isLoading, isError } = usePlayer(
+    hasValidId ? id : undefined,
+    careerId,
+  );
 
   const { country, countryImg } = useCountries(player?.countryId);
 
