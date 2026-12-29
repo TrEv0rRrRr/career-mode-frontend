@@ -51,10 +51,10 @@ const ActiveCompetitions = () => {
 
             return (
               <Link
+                key={edition.id}
                 to={`/competitions/${edition.competition.id}/editions/${edition.id}`}
               >
                 <li
-                  key={edition.id}
                   className='flex items-center gap-4 px-5 py-3'
                   title={edition.competition.name}
                 >
