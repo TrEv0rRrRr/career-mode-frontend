@@ -6,6 +6,7 @@ import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
 import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
 import { useNationalTeam } from '@/hooks/entities/national-team/useNationalTeam.ts';
+import { default as nationalTeamPlaceholder } from '@/images/placeholders/team.png';
 import EntityDetailsPage from '@/shared/pages/EntityDetailsPage.tsx';
 import CountryImg from '@/shared/ui/CountryImg.tsx';
 import DetailCard from '@/shared/ui/DetailCard.tsx';
@@ -65,7 +66,7 @@ const NationalTeamDetails = () => {
             <header className='flex flex-col items-center gap-5 bg-linear-to-br from-primary/10 via-card to-card p-6 text-center sm:flex-row sm:items-center sm:p-8 sm:text-left'>
               <div className='flex size-36 shrink-0 items-center justify-center rounded-2xl border border-border bg-background/80 p-3 shadow-sm sm:size-40'>
                 <img
-                  src={nationalTeamImg?.url ?? ''}
+                  src={nationalTeamImg?.url ?? nationalTeamPlaceholder}
                   alt={`${nationalTeamData.name} logo`}
                   className='size-full object-contain'
                 />
@@ -184,14 +185,12 @@ const NationalTeamDetails = () => {
                 Select a career to view this national team's squad.
               </p>
             )}
-            {!squad.isLoading &&
-              !squad.isError &&
-              squadData?.length === 0 && (
-                <p className='rounded-xl border border-border bg-surface px-5 py-8 text-center text-sm text-muted'>
-                  No players are called up to this national team in the
-                  selected career.
-                </p>
-              )}
+            {!squad.isLoading && !squad.isError && squadData?.length === 0 && (
+              <p className='rounded-xl border border-border bg-surface px-5 py-8 text-center text-sm text-muted'>
+                No players are called up to this national team in the selected
+                career.
+              </p>
+            )}
             {!squad.isLoading &&
               !squad.isError &&
               squadData &&
