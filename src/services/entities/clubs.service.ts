@@ -1,4 +1,4 @@
-import type { Club, ClubSquad } from '@/entities/club';
+import type { Club, ClubManagerHistory, ClubSquad } from '@/entities/club';
 import type { Match } from '@/entities/match.ts';
 import { api } from '../api';
 
@@ -14,7 +14,7 @@ export class ClubsService {
   ): Promise<Match[]> {
     if (!clubId) throw new Error();
     const { data } = await api.get<Match[]>(
-      `/clubs/${clubId}/${careerId}/matches`,
+      `/clubs/${careerId}/${clubId}/matches`,
     );
     return data;
   }
@@ -29,7 +29,18 @@ export class ClubsService {
     careerId: number,
   ): Promise<ClubSquad[]> {
     const { data } = await api.get<ClubSquad[]>(
-      `/clubs/${clubId}/${careerId}/squad`,
+      `/clubs/${careerId}/${clubId}/squad`,
+    );
+
+    return data;
+  }
+
+  static async getManagerHistory(
+    clubId: number,
+    careerId: number,
+  ): Promise<ClubManagerHistory[]> {
+    const { data } = await api.get<ClubManagerHistory[]>(
+      `/clubs/${careerId}/${clubId}/managers/history`,
     );
 
     return data;
