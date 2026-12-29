@@ -15,3 +15,9 @@ export type PlayerSummary = Pick<
   Player,
   'id' | 'name' | 'countryId' | 'overall'
 >;
+
+export interface PlayerPosition {
+  name: string;
+  code: string;
+  isPrimary: boolean;
+}
