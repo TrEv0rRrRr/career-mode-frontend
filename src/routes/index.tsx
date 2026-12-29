@@ -22,6 +22,7 @@ import PlayerDetails from '@/pages/players/PlayerDetails.tsx';
 import Players from '@/pages/players/Players';
 import Settings from '@/pages/Settings.tsx';
 import StadiumDetails from '@/pages/stadiums/StadiumDetails.tsx';
+import Stadiums from '@/pages/stadiums/Stadiums.tsx';
 import Transfers from '@/pages/Transfers';
 import { Route, Routes } from 'react-router';
 import { MainLayout } from '../layouts/MainLayout';
@@ -45,6 +46,7 @@ export function AppRoutes() {
             <Route path='/players' element={<Players />} />
             <Route path='national-teams' element={<NationalTeams />} />
             <Route path='/managers' element={<Managers />} />
+            <Route path='/stadiums' element={<Stadiums />} />
             <Route path='/competitions' element={<Competitions />} />
             <Route path='/calendar' element={<Calendar />} />
             <Route path='/office' element={<Office />} />
