@@ -1,6 +1,7 @@
 import type { Player } from '@/entities/player.ts';
 import { capitalizeString } from '@/helpers/capitalizeString.ts';
 import { determineOverallTextColor } from '@/helpers/determineOverallTextColor.ts';
+import { formatDate } from '@/helpers/formatDate.ts';
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
@@ -13,9 +14,14 @@ import { ImageEntityType } from '@/types/enums.ts';
 type PlayerElementProps = {
   player: Player;
   jerseyNumber?: number;
+  startDate?: string;
 };
 
-const PlayerElement = ({ player, jerseyNumber }: PlayerElementProps) => {
+const PlayerElement = ({
+  player,
+  jerseyNumber,
+  startDate,
+}: PlayerElementProps) => {
   const { country, countryImg } = useCountries(player.countryId);
 
   const { data: playerImgs } = useImages(ImageEntityType.PLAYERS);
@@ -65,6 +71,12 @@ const PlayerElement = ({ player, jerseyNumber }: PlayerElementProps) => {
           <li>{playerHeight}</li>
           <li className='size-1 rounded-full bg-border' />
           <li>{playerWeight}</li>
+          {startDate && (
+            <>
+              <li className='size-1 rounded-full bg-border' />
+              <li>Since {formatDate(startDate)}</li>
+            </>
+          )}
         </ul>
       </div>
 
