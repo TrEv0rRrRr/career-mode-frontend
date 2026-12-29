@@ -64,7 +64,7 @@ export function AppRoutes() {
             <Route path='/stadiums/:stadiumId' element={<StadiumDetails />} />
             <Route path='/matches/:matchId' element={<MatchDetails />} />
             <Route
-              path='national-teams/:nationalTeamId'
+              path='/national-teams/:nationalTeamId'
               element={<NationalTeamDetails />}
             />
           </Route>
