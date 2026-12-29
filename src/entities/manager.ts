@@ -23,3 +23,17 @@ export interface Manager {
 }
 
 export type ManagerSummary = Omit<Manager, 'birthDate'>;
+
+interface ManagerTeamHistory {
+  id: number;
+  startDate: string;
+  endDate: string | null;
+}
+
+export interface ManagerClubHistory extends ManagerTeamHistory {
+  club: ClubSummary;
+}
+
+export interface ManagerNationalTeamHistory extends ManagerTeamHistory {
+  nationalTeam: NationalTeamSummary;
+}
