@@ -14,7 +14,7 @@ import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
 import { usePlayers } from '@/hooks/entities/player/usePlayers.ts';
 import { useSeasons } from '@/hooks/entities/season/useSeasons.ts';
-import clubPlaceholder from '@/images/placeholders/club.png';
+import clubPlaceholder from '@/images/placeholders/team.png';
 import { ImageEntityType } from '@/types/enums.ts';
 import { ChartNoAxesCombined, Crown, Trophy } from 'lucide-react';
 import { useMemo } from 'react';
