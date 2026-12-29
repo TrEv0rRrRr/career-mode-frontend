@@ -3,6 +3,7 @@ import type { Competition } from '@/entities/competitions/competition.ts';
 import type { Manager } from '@/entities/manager.ts';
 import type { NationalTeam } from '@/entities/national-team.ts';
 import type { Player } from '@/entities/player.ts';
+import type { Stadium } from '@/entities/stadium.ts';
 import type { ReactNode } from 'react';
 
 type FilteredArr =
@@ -11,6 +12,7 @@ type FilteredArr =
   | Player[]
   | Manager[]
   | Competition[]
+  | Stadium[]
   | undefined;
 
 interface ResultsSectionProps {
