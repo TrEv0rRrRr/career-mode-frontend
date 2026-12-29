@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Flag,
+  Landmark,
   LayoutDashboard,
   Settings,
   Shield,
@@ -28,6 +29,7 @@ const navigation = [
       { label: 'National Teams', path: '/national-teams', icon: Flag },
       { label: 'Players', path: '/players', icon: Users },
       { label: 'Managers', path: '/managers', icon: UserRound },
+      { label: 'Stadiums', path: '/stadiums', icon: Landmark },
     ],
   },
   {
