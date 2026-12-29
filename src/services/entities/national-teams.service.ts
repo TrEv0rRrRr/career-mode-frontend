@@ -28,7 +28,7 @@ export class NationalTeamsService {
     careerId: number,
   ): Promise<NationalTeamManagerHistory[]> {
     const { data } = await api.get<NationalTeamManagerHistory[]>(
-      `/national-teams/${careerId}/${nationalTeamId}/managers`,
+      `/national-teams/${careerId}/${nationalTeamId}/managers/history`,
     );
     return data;
   }
