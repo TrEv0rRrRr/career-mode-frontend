@@ -10,6 +10,7 @@ import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { getPersonAge } from '@/helpers/getPersonAge.ts';
 import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import playerPlaceholder from '@/images/placeholders/player.png';
+import PlayerPrimaryPosition from '@/shared/ui/PlayerPrimaryPosition.tsx';
 import { TransferType } from '@/types/enums.ts';
 import { ArrowRight, ArrowRightLeft } from 'lucide-react';
 import { Link } from 'react-router';
@@ -127,6 +128,11 @@ const TransferCard = ({
               <span className='truncate'>
                 {country ?? transfer.player.nationality}
               </span>
+              <span className='size-1 shrink-0 rounded-full bg-border' />
+              <PlayerPrimaryPosition
+                playerId={transfer.player.id}
+                className='truncate'
+              />
               <span className='size-1 shrink-0 rounded-full bg-border' />
               <span>{transfer.seasonCode}</span>
             </div>
