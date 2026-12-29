@@ -11,14 +11,20 @@ import EntityDetailsPage from '@/shared/pages/EntityDetailsPage.tsx';
 import CountryImg from '@/shared/ui/CountryImg.tsx';
 import DetailCard from '@/shared/ui/DetailCard.tsx';
 import { ImageEntityType } from '@/types/enums.ts';
-import { CalendarDays, Hash, MapPin, Users } from 'lucide-react';
+import {
+  BriefcaseBusiness,
+  CalendarDays,
+  Hash,
+  MapPin,
+  Users,
+} from 'lucide-react';
 import { Link, useParams } from 'react-router';
 
 const ClubDetails = () => {
   const { clubId } = useParams();
 
   const id = Number(clubId);
-  const { careerId } = useCareerContext();
+  const { career, careerId } = useCareerContext();
 
   const { data: club } = useClub(id);
   const {
@@ -63,6 +69,15 @@ const ClubDetails = () => {
                   {club.confederation}
                 </span>
               </div>
+              {career?.clubId === club.id && (
+                <Link
+                  to='/office'
+                  className='mt-4 inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-primary/50 hover:bg-primary/15'
+                >
+                  <BriefcaseBusiness size={16} aria-hidden='true' />
+                  Manage your club
+                </Link>
+              )}
             </div>
           </header>
 
