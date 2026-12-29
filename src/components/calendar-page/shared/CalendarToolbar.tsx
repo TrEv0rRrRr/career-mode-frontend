@@ -1,8 +1,8 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { getMonthLabel } from './calendar-date.ts';
 import CalendarViewToggle, {
   type CalendarView,
-} from '../ui/CalendarViewToggle.tsx';
-import { getMonthLabel } from './calendar-date.ts';
+} from './ui/CalendarViewToggle.tsx';
 
 interface CalendarToolbarProps {
   month: Date;
