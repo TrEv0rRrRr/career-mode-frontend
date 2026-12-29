@@ -1,4 +1,5 @@
 import type { Confederation } from '../types/enums.ts';
+import type { Player } from './player.ts';
 import type { StadiumSummary } from './stadium.ts';
 
 export interface Club {
@@ -23,3 +24,11 @@ export type ClubSummary = Omit<
   | 'foundationDate'
   | 'shortName'
 >;
+
+export interface ClubSquad {
+  id: number;
+  jerseyNumber: number;
+  startDate: string;
+  endDate: string | null;
+  player: Player;
+}
