@@ -10,9 +10,10 @@ export type NationalTeam = {
   foundationDate: string;
   stadium: StadiumSummary;
   confederation: Confederation;
+  countryId: number;
 };
 
 export type NationalTeamSummary = Omit<
   NationalTeam,
-  'stadium' | 'foundationDate' | 'primaryColor' | 'secondaryColor'
+  'stadium' | 'foundationDate' | 'primaryColor' | 'secondaryColor' | 'shortName'
 >;
