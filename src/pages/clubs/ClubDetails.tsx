@@ -4,7 +4,6 @@ import { formatStadiumCapacity } from '@/helpers/formatStadiumCapacity.ts';
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
 import { useClub } from '@/hooks/entities/club/useClub.ts';
-import { useSquad } from '@/hooks/entities/club/useSquad.ts';
 import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
 import EntityDetailsPage from '@/shared/pages/EntityDetailsPage.tsx';
@@ -26,12 +25,7 @@ const ClubDetails = () => {
   const id = Number(clubId);
   const { career, careerId } = useCareerContext();
 
-  const { data: club } = useClub(id);
-  const {
-    data: squad,
-    isLoading: isSquadLoading,
-    isError: isSquadError,
-  } = useSquad(id, careerId);
+  const { club, squad, isSquadLoading, isSquadError } = useClub(id, careerId);
 
   const { country, countryImg } = useCountries(club?.countryId);
 
@@ -43,155 +37,155 @@ const ClubDetails = () => {
     <EntityDetailsPage entityId={id}>
       {club && (
         <>
-        <main className='overflow-hidden rounded-2xl border border-border bg-card'>
-          <header className='flex flex-col items-center gap-5 bg-linear-to-br from-primary/10 via-card to-card p-6 text-center sm:flex-row sm:items-center sm:p-8 sm:text-left'>
-            <div className='flex size-36 shrink-0 items-center justify-center rounded-2xl border border-border bg-background/80 p-3 shadow-sm sm:size-40'>
-              <img
-                src={clubImg?.url ?? ''}
-                alt={`${club.name} logo`}
-                className='size-full object-contain'
-              />
-            </div>
-            <div className='min-w-0'>
-              <p className='text-xs font-semibold uppercase tracking-[0.16em] text-primary'>
-                Club profile
-              </p>
-              <h1 className='mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl'>
-                {club.name}
-              </h1>
-              <div className='mt-3 flex flex-wrap items-center justify-center gap-3 sm:justify-start'>
-                <CountryImg
-                  countryImg={countryImg}
-                  countryName={country}
-                  size='lg'
+          <main className='overflow-hidden rounded-2xl border border-border bg-card'>
+            <header className='flex flex-col items-center gap-5 bg-linear-to-br from-primary/10 via-card to-card p-6 text-center sm:flex-row sm:items-center sm:p-8 sm:text-left'>
+              <div className='flex size-36 shrink-0 items-center justify-center rounded-2xl border border-border bg-background/80 p-3 shadow-sm sm:size-40'>
+                <img
+                  src={clubImg?.url ?? ''}
+                  alt={`${club.name} logo`}
+                  className='size-full object-contain'
                 />
-                <span className='rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-semibold text-muted'>
-                  {club.confederation}
-                </span>
               </div>
-              {career?.clubId === club.id && (
-                <Link
-                  to='/office'
-                  className='mt-4 inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-primary/50 hover:bg-primary/15'
+              <div className='min-w-0'>
+                <p className='text-xs font-semibold uppercase tracking-[0.16em] text-primary'>
+                  Club profile
+                </p>
+                <h1 className='mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl'>
+                  {club.name}
+                </h1>
+                <div className='mt-3 flex flex-wrap items-center justify-center gap-3 sm:justify-start'>
+                  <CountryImg
+                    countryImg={countryImg}
+                    countryName={country}
+                    size='lg'
+                  />
+                  <span className='rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-semibold text-muted'>
+                    {club.confederation}
+                  </span>
+                </div>
+                {career?.clubId === club.id && (
+                  <Link
+                    to='/office'
+                    className='mt-4 inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-primary/50 hover:bg-primary/15'
+                  >
+                    <BriefcaseBusiness size={16} aria-hidden='true' />
+                    Manage your club
+                  </Link>
+                )}
+              </div>
+            </header>
+
+            <section
+              aria-label='Club information'
+              className='grid gap-3 border-t border-border p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-3'
+            >
+              <DetailCard
+                cardTitle='Short name'
+                cardContent={club.shortName}
+                Icon={Hash}
+              />
+
+              <DetailCard
+                cardTitle='Founded'
+                cardContent={formatDate(club.foundationDate)}
+                Icon={CalendarDays}
+              />
+
+              <Link to={`/stadiums/${club.stadium.id}`}>
+                <DetailCard
+                  cardTitle='Home stadium'
+                  cardContent={club.stadium.name}
+                  Icon={MapPin}
+                />
+              </Link>
+
+              <DetailCard
+                cardTitle='Primary color'
+                cardContent={club.primaryColor}
+              >
+                <span
+                  className='size-10 shrink-0 rounded-lg border border-border'
+                  style={{ backgroundColor: club.primaryColor }}
+                  aria-hidden='true'
+                />
+              </DetailCard>
+
+              <DetailCard
+                cardTitle=' Secondary color'
+                cardContent={club.secondaryColor}
+              >
+                <span
+                  className='size-10 shrink-0 rounded-lg border border-border'
+                  style={{ backgroundColor: club.secondaryColor }}
+                  aria-hidden='true'
+                />
+              </DetailCard>
+
+              <Link to={`/stadiums/${club.stadium.id}`}>
+                <DetailCard
+                  cardTitle='Stadium capacity'
+                  cardContent={formatStadiumCapacity(club.stadium.capacity)}
+                  Icon={Users}
+                />
+              </Link>
+            </section>
+          </main>
+
+          <section aria-labelledby='club-squad-heading'>
+            <div className='mb-4 flex items-end justify-between gap-4'>
+              <div>
+                <p className='text-sm font-medium text-primary'>First team</p>
+                <h2
+                  id='club-squad-heading'
+                  className='mt-1 text-xl font-semibold text-foreground'
                 >
-                  <BriefcaseBusiness size={16} aria-hidden='true' />
-                  Manage your club
-                </Link>
+                  Squad
+                </h2>
+              </div>
+              {squad && !isSquadError && (
+                <span className='rounded-full bg-elevated px-3 py-1 text-xs font-medium text-muted'>
+                  {squad.length} players
+                </span>
               )}
             </div>
-          </header>
 
-          <section
-            aria-label='Club information'
-            className='grid gap-3 border-t border-border p-4 sm:grid-cols-2 sm:p-6 lg:grid-cols-3'
-          >
-            <DetailCard
-              cardTitle='Short name'
-              cardContent={club.shortName}
-              Icon={Hash}
-            />
-
-            <DetailCard
-              cardTitle='Founded'
-              cardContent={formatDate(club.foundationDate)}
-              Icon={CalendarDays}
-            />
-
-            <Link to={`/stadiums/${club.stadium.id}`}>
-              <DetailCard
-                cardTitle='Home stadium'
-                cardContent={club.stadium.name}
-                Icon={MapPin}
-              />
-            </Link>
-
-            <DetailCard
-              cardTitle='Primary color'
-              cardContent={club.primaryColor}
-            >
-              <span
-                className='size-10 shrink-0 rounded-lg border border-border'
-                style={{ backgroundColor: club.primaryColor }}
-                aria-hidden='true'
-              />
-            </DetailCard>
-
-            <DetailCard
-              cardTitle=' Secondary color'
-              cardContent={club.secondaryColor}
-            >
-              <span
-                className='size-10 shrink-0 rounded-lg border border-border'
-                style={{ backgroundColor: club.secondaryColor }}
-                aria-hidden='true'
-              />
-            </DetailCard>
-
-            <Link to={`/stadiums/${club.stadium.id}`}>
-              <DetailCard
-                cardTitle='Stadium capacity'
-                cardContent={formatStadiumCapacity(club.stadium.capacity)}
-                Icon={Users}
-              />
-            </Link>
-          </section>
-        </main>
-
-        <section aria-labelledby='club-squad-heading'>
-          <div className='mb-4 flex items-end justify-between gap-4'>
-            <div>
-              <p className='text-sm font-medium text-primary'>First team</p>
-              <h2
-                id='club-squad-heading'
-                className='mt-1 text-xl font-semibold text-foreground'
-              >
-                Squad
-              </h2>
-            </div>
-            {squad && !isSquadError && (
-              <span className='rounded-full bg-elevated px-3 py-1 text-xs font-medium text-muted'>
-                {squad.length} players
-              </span>
+            {isSquadLoading && (
+              <p className='rounded-xl border border-border bg-surface px-5 py-10 text-center text-sm text-muted'>
+                Loading squad...
+              </p>
             )}
-          </div>
-
-          {isSquadLoading && (
-            <p className='rounded-xl border border-border bg-surface px-5 py-10 text-center text-sm text-muted'>
-              Loading squad...
-            </p>
-          )}
-          {isSquadError && (
-            <p
-              role='alert'
-              className='rounded-xl border border-danger/20 bg-danger/5 px-5 py-8 text-center text-sm text-danger'
-            >
-              Unable to load this club's squad.
-            </p>
-          )}
-          {!careerId && !isSquadLoading && !isSquadError && (
-            <p className='rounded-xl border border-border bg-surface px-5 py-8 text-center text-sm text-muted'>
-              Select a career to view this club's squad.
-            </p>
-          )}
-          {!isSquadLoading && !isSquadError && squad?.length === 0 && (
-            <p className='rounded-xl border border-border bg-surface px-5 py-8 text-center text-sm text-muted'>
-              No players are registered with this club in the selected career.
-            </p>
-          )}
-          {!isSquadLoading && !isSquadError && squad && squad.length > 0 && (
-            <ul className='flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface'>
-              {squad.map((member) => (
-                <li key={member.id}>
-                  <PlayerElement
-                    player={member.player}
-                    jerseyNumber={member.jerseyNumber}
-                    startDate={member.startDate}
-                  />
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+            {isSquadError && (
+              <p
+                role='alert'
+                className='rounded-xl border border-danger/20 bg-danger/5 px-5 py-8 text-center text-sm text-danger'
+              >
+                Unable to load this club's squad.
+              </p>
+            )}
+            {!careerId && !isSquadLoading && !isSquadError && (
+              <p className='rounded-xl border border-border bg-surface px-5 py-8 text-center text-sm text-muted'>
+                Select a career to view this club's squad.
+              </p>
+            )}
+            {!isSquadLoading && !isSquadError && squad?.length === 0 && (
+              <p className='rounded-xl border border-border bg-surface px-5 py-8 text-center text-sm text-muted'>
+                No players are registered with this club in the selected career.
+              </p>
+            )}
+            {!isSquadLoading && !isSquadError && squad && squad.length > 0 && (
+              <ul className='flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface'>
+                {squad.map((member) => (
+                  <li key={member.id}>
+                    <PlayerElement
+                      player={member.player}
+                      jerseyNumber={member.jerseyNumber}
+                      startDate={member.startDate}
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
         </>
       )}
     </EntityDetailsPage>
