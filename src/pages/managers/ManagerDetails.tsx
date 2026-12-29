@@ -208,6 +208,7 @@ const ManagerDetails = () => {
                   countryId={entry.nationalTeam.countryId}
                   startDate={entry.startDate}
                   endDate={entry.endDate}
+                  href={`/national-teams/${entry.nationalTeam.id}`}
                 />
               ))}
             </ul>
