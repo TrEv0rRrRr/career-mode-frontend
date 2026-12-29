@@ -22,6 +22,7 @@ export type EntityArr =
   | Player[]
   | Club[]
   | NationalTeam[]
+  | Stadium[]
   | Competition[]
   | Manager[]
   | undefined;
