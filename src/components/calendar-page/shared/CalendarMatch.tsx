@@ -1,11 +1,11 @@
 import type { Image } from '@/entities/image.ts';
 import type { Match } from '@/entities/match.ts';
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
+import competitionPlaceholder from '@/images/placeholders/competition.png';
 import {
   default as clubPlaceholder,
   default as nationalTeamPlaceholder,
-} from '@/images/placeholders/club.png';
-import competitionPlaceholder from '@/images/placeholders/competition.png';
+} from '@/images/placeholders/team.png';
 import { MatchStatus } from '@/types/enums.ts';
 import { Link } from 'react-router';
 
