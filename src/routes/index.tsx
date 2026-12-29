@@ -14,6 +14,7 @@ import Dashboard from '@/pages/Dashboard.tsx';
 import ManagerDetails from '@/pages/managers/ManagerDetails.tsx';
 import Managers from '@/pages/managers/Managers';
 import MatchDetails from '@/pages/matches/MatchDetails.tsx';
+import NationalTeamDetails from '@/pages/national-teams/NationalTeamDetails.tsx';
 import NotFound from '@/pages/NotFound.tsx';
 import Office from '@/pages/Office';
 import PlayerDetails from '@/pages/players/PlayerDetails.tsx';
@@ -62,6 +63,10 @@ export function AppRoutes() {
             />
             <Route path='/stadiums/:stadiumId' element={<StadiumDetails />} />
             <Route path='/matches/:matchId' element={<MatchDetails />} />
+            <Route
+              path='national-teams/:nationalTeamId'
+              element={<NationalTeamDetails />}
+            />
           </Route>
         </Route>
       </Route>
