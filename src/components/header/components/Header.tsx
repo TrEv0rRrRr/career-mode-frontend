@@ -1,5 +1,5 @@
-import CareersSelector from '../ui/CareersSelector.tsx';
-import ThemeSelector from '../ui/ThemeSelector.tsx';
+import CareersSelector from '../shared/ui/CareersSelector.tsx';
+import ThemeSelector from '../shared/ui/ThemeSelector.tsx';
 
 interface HeaderProps {
   theme: 'dark' | 'light';
