@@ -2,12 +2,13 @@ import type { Manager } from '@/entities/manager.ts';
 import { formatDate } from '@/helpers/formatDate.ts';
 import { getEntityImage } from '@/helpers/getEntityImage.ts';
 import { getPersonAge } from '@/helpers/getPersonAge.ts';
+import useCareerContext from '@/hooks/entities/career/useCareerContext.ts';
 import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
 import { useManager } from '@/hooks/entities/manager/useManager.ts';
 import managerPlaceholder from '@/images/placeholders/manager.png';
-import CountryImg from '@/shared/ui/CountryImg.tsx';
 import EntityDetailsPage from '@/shared/pages/EntityDetailsPage.tsx';
+import CountryImg from '@/shared/ui/CountryImg.tsx';
 import { ImageEntityType } from '@/types/enums.ts';
 import { Cake, CalendarDays, Globe2 } from 'lucide-react';
 import { useParams } from 'react-router';
@@ -16,26 +17,33 @@ const getManagerAge = (manager: Manager) =>
   getPersonAge(manager.birthDate, new Date());
 
 const ManagerDetails = () => {
+  const { careerId } = useCareerContext();
+
   const { managerId } = useParams();
+
   const id = Number(managerId);
+
   const hasValidId = Number.isInteger(id) && id > 0;
 
-  const {
-    data: manager,
-    isLoading,
-    isError,
-  } = useManager(hasValidId ? id : undefined);
+  const { manager } = useManager(hasValidId ? id : undefined, careerId);
+
+  const managerData = manager.data;
+
+  const isLoading = manager.isLoading;
+
+  const isError = manager.isError;
+
   const { countriesQuery, country, countryImg } = useCountries(
-    manager?.countryId,
+    managerData?.countryId,
   );
+
   const { data: managerImages } = useImages(ImageEntityType.MANAGERS);
-  const managerImg = manager
-    ? getEntityImage(managerImages, manager.id)
-    : undefined;
+  const managerImg = manager ? getEntityImage(managerImages, id) : undefined;
+
   const countryDetails = countriesQuery.data?.find(
-    (item) => item.id === manager?.countryId,
+    (item) => item.id === managerData?.countryId,
   );
-  const managerAge = manager ? getManagerAge(manager) : '—';
+  const managerAge = managerData ? getManagerAge(managerData) : '—';
 
   return (
     <EntityDetailsPage entityId={id}>
@@ -60,7 +68,7 @@ const ManagerDetails = () => {
         </p>
       )}
 
-      {manager && (
+      {managerData && (
         <main className='overflow-hidden rounded-2xl border border-border bg-card'>
           <header className='relative isolate overflow-hidden bg-linear-to-br from-primary/15 via-card to-card p-6 sm:p-8'>
             <div
@@ -71,7 +79,7 @@ const ManagerDetails = () => {
               <div className='size-40 shrink-0 overflow-hidden rounded-full border-4 border-background bg-elevated shadow-xl ring-1 ring-border sm:size-48'>
                 <img
                   src={managerImg?.url ?? managerPlaceholder}
-                  alt={`${manager.name} portrait`}
+                  alt={`${managerData.name} portrait`}
                   className='size-full object-cover'
                 />
               </div>
@@ -81,7 +89,7 @@ const ManagerDetails = () => {
                   Manager profile
                 </span>
                 <h1 className='mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl'>
-                  {manager.name}
+                  {managerData.name}
                 </h1>
                 <div className='mt-3 flex flex-wrap items-center justify-center gap-3 sm:justify-start'>
                   <CountryImg
@@ -131,7 +139,7 @@ const ManagerDetails = () => {
                   Date of birth
                 </h2>
                 <p className='mt-1 truncate text-sm font-semibold text-foreground'>
-                  {formatDate(manager.birthDate)}
+                  {formatDate(managerData.birthDate)}
                 </p>
               </div>
             </article>

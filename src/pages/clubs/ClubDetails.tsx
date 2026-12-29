@@ -25,9 +25,17 @@ const ClubDetails = () => {
   const id = Number(clubId);
   const { career, careerId } = useCareerContext();
 
-  const { club, squad, isSquadLoading, isSquadError } = useClub(id, careerId);
+  const { club, squad } = useClub(id, careerId);
 
-  const { country, countryImg } = useCountries(club?.countryId);
+  const clubDate = club.data;
+
+  const squadData = squad.data;
+
+  const isSquadLoading = squad.isLoading;
+
+  const isSquadError = squad.isError;
+
+  const { country, countryImg } = useCountries(clubDate?.countryId);
 
   const { data: clubImages } = useImages(ImageEntityType.CLUBS);
 
@@ -35,14 +43,14 @@ const ClubDetails = () => {
 
   return (
     <EntityDetailsPage entityId={id}>
-      {club && (
+      {clubDate && (
         <>
           <main className='overflow-hidden rounded-2xl border border-border bg-card'>
             <header className='flex flex-col items-center gap-5 bg-linear-to-br from-primary/10 via-card to-card p-6 text-center sm:flex-row sm:items-center sm:p-8 sm:text-left'>
               <div className='flex size-36 shrink-0 items-center justify-center rounded-2xl border border-border bg-background/80 p-3 shadow-sm sm:size-40'>
                 <img
                   src={clubImg?.url ?? ''}
-                  alt={`${club.name} logo`}
+                  alt={`${clubDate.name} logo`}
                   className='size-full object-contain'
                 />
               </div>
@@ -51,7 +59,7 @@ const ClubDetails = () => {
                   Club profile
                 </p>
                 <h1 className='mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl'>
-                  {club.name}
+                  {clubDate.name}
                 </h1>
                 <div className='mt-3 flex flex-wrap items-center justify-center gap-3 sm:justify-start'>
                   <CountryImg
@@ -60,10 +68,10 @@ const ClubDetails = () => {
                     size='lg'
                   />
                   <span className='rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-semibold text-muted'>
-                    {club.confederation}
+                    {clubDate.confederation}
                   </span>
                 </div>
-                {career?.clubId === club.id && (
+                {career?.clubId === clubDate.id && (
                   <Link
                     to='/office'
                     className='mt-4 inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-primary/50 hover:bg-primary/15'
@@ -81,50 +89,50 @@ const ClubDetails = () => {
             >
               <DetailCard
                 cardTitle='Short name'
-                cardContent={club.shortName}
+                cardContent={clubDate.shortName}
                 Icon={Hash}
               />
 
               <DetailCard
                 cardTitle='Founded'
-                cardContent={formatDate(club.foundationDate)}
+                cardContent={formatDate(clubDate.foundationDate)}
                 Icon={CalendarDays}
               />
 
-              <Link to={`/stadiums/${club.stadium.id}`}>
+              <Link to={`/stadiums/${clubDate.stadium.id}`}>
                 <DetailCard
                   cardTitle='Home stadium'
-                  cardContent={club.stadium.name}
+                  cardContent={clubDate.stadium.name}
                   Icon={MapPin}
                 />
               </Link>
 
               <DetailCard
                 cardTitle='Primary color'
-                cardContent={club.primaryColor}
+                cardContent={clubDate.primaryColor}
               >
                 <span
                   className='size-10 shrink-0 rounded-lg border border-border'
-                  style={{ backgroundColor: club.primaryColor }}
+                  style={{ backgroundColor: clubDate.primaryColor }}
                   aria-hidden='true'
                 />
               </DetailCard>
 
               <DetailCard
                 cardTitle=' Secondary color'
-                cardContent={club.secondaryColor}
+                cardContent={clubDate.secondaryColor}
               >
                 <span
                   className='size-10 shrink-0 rounded-lg border border-border'
-                  style={{ backgroundColor: club.secondaryColor }}
+                  style={{ backgroundColor: clubDate.secondaryColor }}
                   aria-hidden='true'
                 />
               </DetailCard>
 
-              <Link to={`/stadiums/${club.stadium.id}`}>
+              <Link to={`/stadiums/${clubDate.stadium.id}`}>
                 <DetailCard
                   cardTitle='Stadium capacity'
-                  cardContent={formatStadiumCapacity(club.stadium.capacity)}
+                  cardContent={formatStadiumCapacity(clubDate.stadium.capacity)}
                   Icon={Users}
                 />
               </Link>
@@ -144,7 +152,7 @@ const ClubDetails = () => {
               </div>
               {squad && !isSquadError && (
                 <span className='rounded-full bg-elevated px-3 py-1 text-xs font-medium text-muted'>
-                  {squad.length} players
+                  {squadData?.length} players
                 </span>
               )}
             </div>
@@ -167,24 +175,27 @@ const ClubDetails = () => {
                 Select a career to view this club's squad.
               </p>
             )}
-            {!isSquadLoading && !isSquadError && squad?.length === 0 && (
+            {!isSquadLoading && !isSquadError && squadData?.length === 0 && (
               <p className='rounded-xl border border-border bg-surface px-5 py-8 text-center text-sm text-muted'>
                 No players are registered with this club in the selected career.
               </p>
             )}
-            {!isSquadLoading && !isSquadError && squad && squad.length > 0 && (
-              <ul className='flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface'>
-                {squad.map((member) => (
-                  <li key={member.id}>
-                    <PlayerElement
-                      player={member.player}
-                      jerseyNumber={member.jerseyNumber}
-                      startDate={member.startDate}
-                    />
-                  </li>
-                ))}
-              </ul>
-            )}
+            {!isSquadLoading &&
+              !isSquadError &&
+              squadData &&
+              squadData.length > 0 && (
+                <ul className='flex flex-col divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface'>
+                  {squadData.map((member) => (
+                    <li key={member.id}>
+                      <PlayerElement
+                        player={member.player}
+                        jerseyNumber={member.jerseyNumber}
+                        startDate={member.startDate}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              )}
           </section>
         </>
       )}

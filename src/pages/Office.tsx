@@ -24,14 +24,19 @@ const Office = () => {
 
   const clubId = career?.clubId;
 
-  const {
-    club,
-    isClubLoading,
-    isClubError,
-    squad,
-    isSquadLoading,
-    isSquadError,
-  } = useClub(clubId, careerId);
+  const { club, squad } = useClub(clubId, careerId);
+
+  const clubDate = club.data;
+
+  const isClubLoading = club.isLoading;
+
+  const isClubError = club.isError;
+
+  const squadData = squad.data;
+
+  const isSquadLoading = squad.isLoading;
+
+  const isSquadError = squad.isError;
 
   const {
     data: seasons,
@@ -45,7 +50,7 @@ const Office = () => {
 
   const { data: playerImages } = useImages(ImageEntityType.PLAYERS);
 
-  const { country, countryImg } = useCountries(club?.countryId);
+  const { country, countryImg } = useCountries(clubDate?.countryId);
 
   const clubImage = getEntityImage(clubImages, clubId ?? 0);
 
@@ -165,10 +170,10 @@ const Office = () => {
         </p>
       )}
 
-      {club && (
+      {clubDate && (
         <>
           <OfficeClubOverview
-            club={club}
+            club={clubDate}
             clubImage={clubImage}
             country={country}
             countryImg={countryImg}
@@ -187,7 +192,7 @@ const Office = () => {
 
           <div className='grid gap-6 xl:grid-cols-2'>
             <OfficeSquadSection
-              squad={squad}
+              squad={squadData}
               isLoading={isSquadLoading}
               isError={isSquadError}
             />

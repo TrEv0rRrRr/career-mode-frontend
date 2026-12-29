@@ -23,20 +23,23 @@ const PlayerDetails = () => {
 
   const hasValidId = Number.isInteger(id) && id > 0;
 
-  const { player, isLoading, isError } = usePlayer(
-    hasValidId ? id : undefined,
-    careerId,
-  );
+  const { player } = usePlayer(hasValidId ? id : undefined, careerId);
 
-  const { country, countryImg } = useCountries(player?.countryId);
+  const playerData = player.data;
+
+  const isLoading = player.isLoading;
+
+  const isError = player.isError;
+
+  const { country, countryImg } = useCountries(playerData?.countryId);
 
   const { data: playerImages } = useImages(ImageEntityType.PLAYERS);
 
-  const playerImg = player
-    ? getEntityImage(playerImages, player.id)
-    : undefined;
+  const playerImg = player ? getEntityImage(playerImages, id) : undefined;
 
-  const playerAge = player ? getPersonAge(player.birthDate, new Date()) : '—';
+  const playerAge = player
+    ? getPersonAge(playerData?.birthDate, new Date())
+    : '—';
 
   return (
     <EntityDetailsPage entityId={id}>
@@ -61,13 +64,13 @@ const PlayerDetails = () => {
         </p>
       )}
 
-      {player && (
+      {playerData && (
         <main className='overflow-hidden rounded-2xl border border-border bg-card'>
           <header className='relative flex flex-col items-center gap-6 bg-linear-to-br from-primary/15 via-card to-card p-6 text-center sm:flex-row sm:items-end sm:p-8 sm:text-left'>
             <div className='flex size-40 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border bg-background/80 p-2 shadow-sm sm:size-48'>
               <img
                 src={playerImg?.url ?? playerPlaceholder}
-                alt={`${player.name} portrait`}
+                alt={`${playerData.name} portrait`}
                 className='size-full object-cover'
               />
             </div>
@@ -77,7 +80,7 @@ const PlayerDetails = () => {
                 Player profile
               </p>
               <h1 className='mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl'>
-                {player.name}
+                {playerData.name}
               </h1>
               <div className='mt-3 flex flex-wrap items-center justify-center gap-3 sm:justify-start'>
                 <CountryImg
@@ -86,10 +89,10 @@ const PlayerDetails = () => {
                   size='lg'
                 />
                 <span className='rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-semibold text-muted'>
-                  {capitalizeString(player.preferredFoot)} foot
+                  {capitalizeString(playerData.preferredFoot)} foot
                 </span>
                 <PlayerPrimaryPosition
-                  playerId={player.id}
+                  playerId={playerData.id}
                   className='rounded-full border border-border bg-background/70 px-3 py-1 text-xs font-semibold text-muted'
                 />
               </div>
@@ -100,10 +103,10 @@ const PlayerDetails = () => {
                 Overall
               </span>
               <span
-                style={{ color: determineOverallTextColor(player.overall) }}
+                style={{ color: determineOverallTextColor(playerData.overall) }}
                 className='mt-1 text-5xl font-bold leading-none tabular-nums'
               >
-                {player.overall}
+                {playerData.overall}
               </span>
             </div>
           </header>
@@ -135,7 +138,7 @@ const PlayerDetails = () => {
                   Date of birth
                 </h2>
                 <p className='mt-1 truncate text-sm font-semibold text-foreground'>
-                  {formatDate(player.birthDate)}
+                  {formatDate(playerData.birthDate)}
                 </p>
               </div>
             </article>
@@ -149,7 +152,7 @@ const PlayerDetails = () => {
                   Height
                 </h2>
                 <p className='mt-1 truncate text-sm font-semibold text-foreground'>
-                  {player.height} m
+                  {playerData.height} m
                 </p>
               </div>
             </article>
@@ -163,7 +166,7 @@ const PlayerDetails = () => {
                   Weight
                 </h2>
                 <p className='mt-1 truncate text-sm font-semibold text-foreground'>
-                  {player.weight} kg
+                  {playerData.weight} kg
                 </p>
               </div>
             </article>
@@ -177,7 +180,7 @@ const PlayerDetails = () => {
                   Preferred foot
                 </h2>
                 <p className='mt-1 truncate text-sm font-semibold text-foreground'>
-                  {capitalizeString(player.preferredFoot)}
+                  {capitalizeString(playerData.preferredFoot)}
                 </p>
               </div>
             </article>
