@@ -42,7 +42,7 @@ export const useNationalTeam = (
   });
 
   return {
-    club: {
+    nationalTeam: {
       data: nationalTeamQuery.data,
       isLoading: nationalTeamQuery.isLoading,
       isError: nationalTeamQuery.isError,
