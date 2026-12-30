@@ -80,17 +80,31 @@ const PlayerElement = ({
         </ul>
       </div>
 
-      {/* Overall */}
-      <div className='flex shrink-0 flex-col items-center justify-center gap-0.5'>
-        <span
-          style={{ color: overallTextColor }}
-          className='text-3xl font-bold leading-none tabular-nums'
-        >
-          {player.overall}
-        </span>
-        <span className='text-[10px] font-bold tracking-widest text-muted'>
-          GLB
-        </span>
+      {/* Player ratings */}
+      <div className='flex shrink-0 items-center gap-3'>
+        <div className='flex flex-col items-center justify-center gap-0.5'>
+          <span
+            style={{ color: overallTextColor }}
+            className='text-3xl font-bold leading-none tabular-nums'
+          >
+            {player.overall}
+          </span>
+          <span className='text-[10px] font-bold tracking-widest text-muted'>
+            GLB
+          </span>
+        </div>
+        <div aria-hidden='true' className='h-8 w-px bg-border' />
+        <div className='flex flex-col items-center justify-center gap-0.5'>
+          <span
+            style={{ color: determineOverallTextColor(player.potential) }}
+            className='text-3xl font-bold leading-none tabular-nums'
+          >
+            {player.potential}
+          </span>
+          <span className='text-[10px] font-bold tracking-widest text-muted'>
+            POT
+          </span>
+        </div>
       </div>
     </EntityElement>
   );

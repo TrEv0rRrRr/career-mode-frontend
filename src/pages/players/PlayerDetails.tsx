@@ -103,16 +103,37 @@ const PlayerDetails = () => {
               </div>
             </div>
 
-            <div className='flex shrink-0 flex-col items-center rounded-2xl border border-border bg-background/80 px-6 py-4'>
-              <span className='text-[10px] font-bold uppercase tracking-[0.18em] text-muted'>
-                Overall
-              </span>
-              <span
-                style={{ color: determineOverallTextColor(playerData.overall) }}
-                className='mt-1 text-5xl font-bold leading-none tabular-nums'
-              >
-                {playerData.overall}
-              </span>
+            <div className='flex shrink-0 items-center gap-5 rounded-2xl border border-border bg-background/80 px-6 py-4'>
+              <div className='flex flex-col items-center'>
+                <span className='text-[10px] font-bold uppercase tracking-[0.18em] text-muted'>
+                  Overall
+                </span>
+                <span
+                  style={{
+                    color: determineOverallTextColor(playerData.overall),
+                  }}
+                  className='mt-1 text-5xl font-bold leading-none tabular-nums'
+                >
+                  {playerData.overall}
+                </span>
+              </div>
+              <div
+                aria-hidden='true'
+                className='h-12 w-px bg-border'
+              />
+              <div className='flex flex-col items-center'>
+                <span className='text-[10px] font-bold uppercase tracking-[0.18em] text-muted'>
+                  Potential
+                </span>
+                <span
+                  style={{
+                    color: determineOverallTextColor(playerData.potential),
+                  }}
+                  className='mt-1 text-5xl font-bold leading-none tabular-nums'
+                >
+                  {playerData.potential}
+                </span>
+              </div>
             </div>
           </header>
 
