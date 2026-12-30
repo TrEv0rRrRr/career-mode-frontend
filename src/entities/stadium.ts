@@ -7,8 +7,8 @@ export interface Stadium {
   countryId: number;
   capacity: number;
   openingDate: Date;
-  homeClub: ClubSummary;
-  homeNationalTeam: NationalTeamSummary;
+  homeClub: ClubSummary | null;
+  homeNationalTeam: NationalTeamSummary | null;
 }
 
 export type StadiumSummary = Omit<
