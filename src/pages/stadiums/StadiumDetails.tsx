@@ -5,13 +5,13 @@ import { useCountries } from '@/hooks/entities/country/useCountries.ts';
 import { useImages } from '@/hooks/entities/image/useImages.ts';
 import { useStadium } from '@/hooks/entities/stadium/useStadium.ts';
 import stadiumPlaceholder from '@/images/placeholders/stadium.png';
-import clubPlaceholder from '@/images/placeholders/team.png';
 import EntityDetailsPage from '@/shared/pages/EntityDetailsPage.tsx';
 import CountryImg from '@/shared/ui/CountryImg.tsx';
 import DetailCard from '@/shared/ui/DetailCard.tsx';
 import { ImageEntityType } from '@/types/enums.ts';
 import { CalendarDays, MapPin, Users } from 'lucide-react';
-import { Link, useParams } from 'react-router';
+import { useParams } from 'react-router';
+import HomeTeamCard from './ui/HomeTeamCard.tsx';
 
 const StadiumDetails = () => {
   const { stadiumId } = useParams();
@@ -33,12 +33,12 @@ const StadiumDetails = () => {
   const stadiumImage = getEntityImage(stadiumImages, id);
   const homeClub = stadium?.homeClub;
   const homeNationalTeam = stadium?.homeNationalTeam;
-  const homeTeam = homeClub ?? homeNationalTeam;
-  const homeTeamImage = homeClub
+  const homeClubImage = homeClub
     ? getEntityImage(clubImages, homeClub.id)?.url
-    : homeNationalTeam
-      ? getEntityImage(nationalTeamImages, homeNationalTeam.id)?.url
-      : undefined;
+    : undefined;
+  const homeNationalTeamImage = homeNationalTeam
+    ? getEntityImage(nationalTeamImages, homeNationalTeam.id)?.url
+    : undefined;
 
   return (
     <EntityDetailsPage entityId={hasValidId ? id : 0}>
@@ -116,61 +116,38 @@ const StadiumDetails = () => {
             </section>
           </main>
 
-          <section aria-labelledby='home-team-heading'>
+          <section aria-labelledby='home-teams-heading'>
             <div className='mb-3'>
               <p className='text-sm font-medium text-primary'>Home ground</p>
               <h2
-                id='home-team-heading'
+                id='home-teams-heading'
                 className='mt-1 text-xl font-semibold text-foreground'
               >
-                Home team
+                Home teams
               </h2>
             </div>
 
-            {homeTeam ? (
-              homeClub ? (
-                <Link
-                  to={`/clubs/${homeClub.id}`}
-                  className='group flex items-center gap-4 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-primary/40 hover:bg-elevated sm:p-5'
-                >
-                  <div className='flex size-14 shrink-0 items-center justify-center rounded-xl bg-white p-2'>
-                    <img
-                      src={homeTeamImage ?? clubPlaceholder}
-                      alt={`${homeClub.name} logo`}
-                      className='size-full object-contain'
-                    />
-                  </div>
-                  <div className='min-w-0 flex-1'>
-                    <p className='text-xs font-medium uppercase tracking-wide text-muted'>
-                      Club
-                    </p>
-                    <p className='mt-1 truncate font-semibold text-foreground group-hover:text-primary'>
-                      {homeClub.name}
-                    </p>
-                  </div>
-                  <span className='text-sm font-medium text-primary'>
-                    View club
-                  </span>
-                </Link>
-              ) : (
-                <article className='flex items-center gap-4 rounded-xl border border-border bg-surface p-4 sm:p-5'>
-                  <div className='flex size-14 shrink-0 items-center justify-center rounded-xl bg-white p-2'>
-                    <img
-                      src={homeTeamImage ?? clubPlaceholder}
-                      alt={`${homeTeam.name} logo`}
-                      className='size-full object-contain'
-                    />
-                  </div>
-                  <div className='min-w-0'>
-                    <p className='text-xs font-medium uppercase tracking-wide text-muted'>
-                      National team
-                    </p>
-                    <p className='mt-1 truncate font-semibold text-foreground'>
-                      {homeNationalTeam?.name}
-                    </p>
-                  </div>
-                </article>
-              )
+            {homeClub || homeNationalTeam ? (
+              <div
+                className={`grid gap-3 ${homeClub && homeNationalTeam ? 'sm:grid-cols-2' : ''}`}
+              >
+                {homeClub && (
+                  <HomeTeamCard
+                    teamType='Club'
+                    teamName={homeClub.name}
+                    imageUrl={homeClubImage}
+                    href={`/clubs/${homeClub.id}`}
+                  />
+                )}
+                {homeNationalTeam && (
+                  <HomeTeamCard
+                    teamType='National team'
+                    teamName={homeNationalTeam.name}
+                    imageUrl={homeNationalTeamImage}
+                    href={`/national-teams/${homeNationalTeam.id}`}
+                  />
+                )}
+              </div>
             ) : (
               <p className='rounded-xl border border-border bg-surface px-4 py-8 text-center text-sm text-muted'>
                 No home team is associated with this stadium.
